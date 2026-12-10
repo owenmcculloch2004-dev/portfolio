@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis Aerospace | Owen McCulloch</title>
+<meta name="description" content="Owen McCulloch at Aegis Aerospace: a flight recorder board, a NASA TechLeap density-sensor proposal, and AI work in a controlled-data environment.">
+<link rel="preload" href="../fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></li></ul>
+</header>
+<main id="main">
+<section class="pband">
+  <div class="txt">
+    <p class="crumb"><a href="projects.html#aegis">Projects</a></p>
+    <h1>Aegis Aerospace</h1>
+    <div class="rule"></div>
+    <p class="role">Electrical Engineering Co-op, Space Flight Systems, at Aegis Aerospace, a NASA contractor flying research payloads on the outside of the International Space Station</p>
+    <p class="when">September 14 to November 20, 2026, Webster, Texas</p>
+  </div>
+  <figure class="ph" style="margin:0"><img src="../img/aegis-owen-flightbox.jpg" alt="Owen in a clean room suit holding SSTEF hardware" style="object-position:50% 40%"><figcaption class="cap">Me in the clean room with SSTEF hardware</figcaption></figure>
+</section><div class="article"><div class="col"><p class="note">For ten weeks I was one of about five electrical engineers on a team that builds and flies experiments outside the ISS. My work there belongs to Aegis and is under NDA, so this page says what I did, not how the hardware works.</p>
+<h2 id="board">A flight recorder board</h2><p>Fault logs on one payload couldn’t show whether firmware or hardware failed first. I designed a replacement recorder board to close that gap. It was built to ride out radiation faults and recover on its own, using commercial parts instead of expensive radiation-hardened ones.</p><p>I drew the full schematic in Altium. I checked every part against NASA’s derating rules, backed each circuit with calculations and SPICE runs, and presented the derating at the critical design review. When I left, the schematic had been through review and the board had not been built yet.</p>
+<h2 id="techleap">A NASA TechLeap proposal</h2><p>NASA’s TechLeap Orbital Clarity Challenge asked for low-cost ways to measure thermospheric density, pressure or drag in low Earth orbit. The sensors had to be cheap enough to fly as hosted payloads across the commercial fleet. Density sets drag, and drag sets where a satellite will be a day from now.</p><p>The sensors already exist. Mass spectrometers have flown on cubesats, but each one is a custom research instrument. NASA puts a single density sensor at $1 million to $10 million. Off-the-shelf ionization gauges and MEMS accelerometers have measured density too, but only on sounding rockets for a few minutes at a time. Nobody I found had packaged a cheap gauge as a drop-in payload that any host satellite could carry. That was the gap I went after.</p></div>
+<figure class="inline" id="gapfig"><svg viewBox="0 0 760 440" role="img" aria-labelledby="gapt gapd" style="width:100%;height:auto;font-family:var(--body)">
+<title id="gapt">Where thermospheric density sensors sit</title><desc id="gapd">A grid with where a sensor has flown across the bottom and what it is built from up the side. Custom research instruments sit at top right, in orbit. Off-the-shelf gauges and accelerometers sit at bottom left, on sounding rockets. The bottom right, off-the-shelf parts flown in orbit on any host satellite, is empty and marked as the gap.</desc>
+<rect x="150" y="20" width="590" height="340" fill="#fbfbf8" stroke="#c9d2dd"/>
+<line x1="445" y1="20" x2="445" y2="360" stroke="#c9d2dd"/><line x1="150" y1="190" x2="740" y2="190" stroke="#c9d2dd"/>
+<text x="297" y="386" text-anchor="middle" font-size="14" fill="#4f5a68">Sounding rocket, minutes of data</text>
+<text x="592" y="386" text-anchor="middle" font-size="14" fill="#4f5a68">Orbit, months of data</text>
+<text x="445" y="420" text-anchor="middle" font-size="15" fill="#1a2330" font-weight="600">Where it has flown</text>
+<text x="138" y="101" text-anchor="end" font-size="14" fill="#4f5a68">Custom research</text><text x="138" y="119" text-anchor="end" font-size="14" fill="#4f5a68">instrument</text>
+<text x="138" y="266" text-anchor="end" font-size="14" fill="#4f5a68">Off-the-shelf</text><text x="138" y="284" text-anchor="end" font-size="14" fill="#4f5a68">parts</text>
+<text x="22" y="190" text-anchor="middle" font-size="15" fill="#1a2330" font-weight="600" transform="rotate(-90 22 190)">Built from</text>
+<circle cx="463" cy="66" r="8" fill="#14243c"/><text x="478" y="62" font-size="14" fill="#1a2330">Mini mass spectrometer</text><text x="478" y="80" font-size="12.5" fill="#4f5a68">NASA Goddard · two cubesats</text><text x="478" y="96" font-size="12.5" fill="#4f5a68">560 g, 1.8 W peak</text>
+<circle cx="463" cy="138" r="8" fill="#14243c"/><text x="478" y="134" font-size="14" fill="#1a2330">Solid-state oxygen sensor</text><text x="478" y="152" font-size="12.5" fill="#4f5a68">TU Dresden · two nanosatellites</text>
+<circle cx="168" cy="232" r="8" fill="#14243c"/><text x="183" y="228" font-size="14" fill="#1a2330">Off-the-shelf ionization gauges</text><text x="183" y="246" font-size="12.5" fill="#4f5a68">Flown on sounding rockets</text>
+<circle cx="168" cy="300" r="8" fill="#14243c"/><text x="183" y="296" font-size="14" fill="#1a2330">MEMS accelerometers and a gauge</text><text x="183" y="314" font-size="12.5" fill="#4f5a68">Embry-Riddle rocket, 2022</text><text x="183" y="330" font-size="12.5" fill="#4f5a68">Density within 10% of the model</text>
+<rect x="465" y="215" width="255" height="120" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-dasharray="7 6" rx="6"/>
+<text x="592" y="260" text-anchor="middle" font-size="15" fill="#1a2330" font-weight="600">The gap I went after</text>
+<text x="592" y="283" text-anchor="middle" font-size="13" fill="#4f5a68">An off-the-shelf gauge packaged</text><text x="592" y="301" text-anchor="middle" font-size="13" fill="#4f5a68">as a drop-in payload for</text><text x="592" y="319" text-anchor="middle" font-size="13" fill="#4f5a68">any host satellite</text>
+</svg><figcaption>Where today’s density sensors sit. Positions are by category, not to scale. Sources are NASA Goddard, TU Dresden and Embry-Riddle publications.</figcaption></figure><div class="col"><p>I ran the proposal for Aegis. I built the market case and a literature review of every density instrument I could find. Then I cold-emailed about ten researchers who had flown these instruments on rockets and satellites, and talked through the problem with three of them. I drafted the work plan around a sensor built from commercial parts, with most of the cost in certification and integration instead of hardware. Phase 1 closed on November 11, 2026.</p>
+<span id="tools"></span><h2 id="ai">AI inside a controlled environment</h2><p>Aegis handles export-controlled data, so most AI tools aren’t allowed near the work. I led the group’s effort to find where AI could still help inside those rules. I built agent tools that checked parts lists and workbooks against the released drawings. I also taught engineers to use AI on their own code and fault tracing.</p>
+<span id="uart"></span><span id="hardware"></span><span id="payload"></span><span id="emi"></span><span id="misse"></span><span id="vacuum"></span><h2 id="smaller">Smaller work</h2><ul class="res"><li>Found why a serial link between two flight computers passed no data. One receive pin had been left off in the Linux device tree, and my one-line fix brought half the link back.</li><li>Wrote the test procedure and kept the run-by-run record for a two-day, three-axis vibration test of 8 flight boards.</li><li>Built 12 dummy-load fixtures for EMI testing, sized with my own power and thermal models.</li><li>Masked boards for conformal coat, staked parts, redlined drawings and wrote test procedures for a university ISS experiment’s flight build.</li><li>Built an AI auditor that checked the company’s quoting workbook and found formula errors in it.</li><li>Wrote a script that turns a purchase request into the file the purchasing system imports.</li><li>Built the flight harness for a suborbital locker experiment.</li><li>Characterized a donated vacuum pump rig and wrote a condition report.</li><li>Built a recorder for public space weather feeds and a solar exposure simulator on my own time. Both are on the <a href="software.html">Software</a> page.</li></ul></div></div>
+</main>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></span><span>Updated December 2026</span></div>
+<script src="../js/site.js"></script>
+</body>
+</html>

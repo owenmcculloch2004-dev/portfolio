@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice Eclipse | Owen McCulloch</title>
+<meta name="description" content="Owen McCulloch on the Rice Eclipse active flight stabilization flight computer: parts, buses, power and the control loop.">
+<link rel="preload" href="../fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></li></ul>
+</header>
+<main id="main">
+<section class="pband">
+  <div class="txt">
+    <p class="crumb"><a href="projects.html#eclipse">Projects</a></p>
+    <h1>Rice Eclipse</h1>
+    <div class="rule"></div>
+    <p class="role">Avionics for Active Flight Stabilization on a Rice Eclipse high-power rocket</p>
+    <p class="when">Fall 2024 to Spring 2026, Houston, Texas</p>
+  </div>
+  <figure class="ph" style="margin:0"><img src="../img/eclipse-runway.jpg" alt="Test rig on a car roof on a runway" style="object-position:50% 60%"><figcaption class="cap">The car-top rig that ran our flight computer down a runway so real airflow loaded the canards</figcaption></figure>
+</section>
+<div class="article"><div class="col">
+<h2>The project</h2>
+<p>Active Flight Stabilization corrects a rocket&#x27;s attitude while it flies. It uses four servo-driven canards, a closed-loop controller and a custom flight computer built on an RP2350A. I was one of a small team on the avionics side.</p>
+</div>
+<div class="col">
+<h2>My part</h2>
+<p>Before we chose parts, I benchmarked the flight computers flown by more than 30 university teams against their published altitude error. That comparison shaped our selection. Then I helped select components, co-authored the schematics and routed traces. I also ran electrical checks and led the comparison of barometers and IMUs.</p></div><div class="bo one"><figure class=""><img src="../img/eclipse-launch-site-prep.jpg" alt="Owen in a NASA jacket working on rocket hardware at the launch site" loading="lazy"><figcaption>Getting a rocket ready on launch day with Rice Eclipse.</figcaption></figure></div><div class="col">
+<p>Giving the microSD card its own SPI port was my call. An SD card can hold its bus busy while it finishes a write. On the IMU&#x27;s bus, that would stall a read the control loop was waiting on.</p>
+<p>The team ran the board on a two-axis stand. We also ran it on a mount on a car roof, driven down a runway so real airflow loaded the canards. We presented the design at a formal review in November 2025, and the program closed in March 2026.</p>
+</div>
+<div class="bo one"><figure><img src="../img/eclipse-afs-placement.jpg" alt="Slide showing the stabilization section inside the rocket body and its flight numbers" loading="lazy"><figcaption>Where the stabilization section sits in the rocket. Four canards near the nose give the most turning force for the least drag.</figcaption></figure></div>
+<div class="col">
+<h2 id="board">The flight computer, part by part</h2>
+<p>The board is round so it drops into a 3 inch body tube. Every part on it has one job in the loop. The table lists each one and why it is there.</p>
+<table class="plain">
+<tr><th>Part</th><th>Job</th></tr>
+<tr><td>RP2350A microcontroller</td><td>Runs the filter, the controller and the servo outputs. Two cores at 150 MHz, with hardware floating point.</td></tr>
+<tr><td>W25Q128JVS 16 MB flash</td><td>Holds the program. The RP2350A has no internal flash.</td></tr>
+<tr><td>12 MHz crystal</td><td>Clock reference for the processor and USB.</td></tr>
+<tr><td>ICM-42688-P IMU</td><td>Gyroscope and accelerometer. Its rotation rates are the main input to the controller.</td></tr>
+<tr><td>MMC5983MA magnetometer</td><td>Gives a heading reference the gyroscope alone cannot hold, since a gyro drifts.</td></tr>
+<tr><td>KX134 high-g accelerometer</td><td>Reads up to 64 g, so the boost phase does not saturate the main IMU&#x27;s accelerometer.</td></tr>
+<tr><td>MS5611 barometer</td><td>Altitude. Used to detect apogee and to keep the system off near the rail.</td></tr>
+<tr><td>LM75B temperature sensor</td><td>Board temperature, logged to explain sensor drift.</td></tr>
+<tr><td>INA226 with a 2 m&Omega; shunt</td><td>Battery voltage and current, so a brownout shows up in the log.</td></tr>
+<tr><td>Four MCS1802 current sensors</td><td>One per servo. A stalled or jammed canard draws more current, which the processor can see.</td></tr>
+<tr><td>TPS2121 power mux</td><td>Picks the battery or USB to feed the 3.3 V rail, with no gap when one drops out.</td></tr>
+<tr><td>AP62150 buck converter</td><td>Steps the 2S battery down to 3.3 V efficiently in flight.</td></tr>
+<tr><td>AMS1117-3.3 regulator</td><td>Makes 3.3 V from USB on the bench, so the board runs without a battery.</td></tr>
+<tr><td>microSD socket</td><td>Flight log. It sits on its own SPI bus.</td></tr>
+<tr><td>XT60, four servo headers, SWD</td><td>Battery in, canard servos out, and a debug port to load code.</td></tr>
+</table>
+<p>There is no radio and no GPS. The board only needs to know its own rotation and the air around it.</p>
+</div>
+<div class="bo one"><figure><img src="../img/eclipse-board.jpg" alt="Annotated render of the AFS flight computer with each part labeled" loading="lazy"><figcaption>The V2 board with each part labeled. Servo headers along the top, sensors on the right, power on the left.</figcaption></figure></div>
+<div class="col">
+<h2 id="buses">How the parts talk</h2>
+<p>The four motion sensors share one SPI bus at up to 24 MHz. Each has its own chip select, so the processor reads one at a time. The IMU also has a data-ready line. It tells the processor a new sample is waiting, so the loop reads fresh data instead of polling.</p>
+<p>The microSD card has a second SPI bus to itself. A card can hold its bus busy for many milliseconds while it finishes a write. On the sensor bus that would stall the read the loop is waiting on.</p>
+<p>The slow parts sit on I2C. That is the temperature sensor and the battery monitor. They change slowly, so a slower bus costs nothing.</p>
+<p>Each servo gets its own PWM pin. Each servo current sensor feeds its own analog input.</p>
+<h2 id="power">Where the power goes</h2>
+<p>The battery enters through the XT60 and passes the INA226 shunt first, so every milliamp the board and servos draw is counted. From there it splits. The servos take battery voltage directly, since they draw the most current and spike when they move. The buck converter makes 3.3 V for the logic.</p>
+<p>On the bench, USB feeds the linear regulator instead. The power mux chooses between the two 3.3 V sources. That lets the team load code and test sensors with no battery connected.</p>
+<h2 id="loop">The control loop</h2>
+<p>The loop runs the same five steps each cycle. It reads the sensors, cleans the data, works out how far off the rocket is, decides how hard to push back, and moves the canards.</p>
+<p>First, a Kalman filter on each axis smooths the gyroscope&#x27;s roll, pitch and yaw rates. Raw gyro data is noisy, and feeding noise to a controller makes the canards twitch.</p>
+<p>Second, the attitude error is the target angle minus the current angle. The target is zero, which means flying straight. The error becomes a desired rotation rate.</p>
+<p>Third, a PD controller turns the rate error into a desired angular acceleration. The proportional term pushes back in proportion to the error. The derivative term damps the motion so the rocket does not overshoot and oscillate. There is no integral term. A rocket&#x27;s flight is short, and an integral term can wind up and overshoot in that time.</p>
+<p>Fourth, Euler&#x27;s rotation equations turn that acceleration into the moment needed, using the rocket&#x27;s inertia on each axis. The equations include the cross terms, where spin on one axis pushes on the others.</p>
+<p>Fifth, the moment becomes four canard angles. The relation is M = qSE&delta;. Here q is dynamic pressure, S is canard area and E is a 3 by 4 matrix for how much each canard turns each axis. Four canards and three axes means the matrix has no plain inverse, so a pseudo-inverse splits the moment across the four canards. Dynamic pressure rises with the square of speed. So the same canard angle has far more effect near top speed than just off the rail.</p>
+</div>
+<div class="bo one"><figure><img src="../img/eclipse-control-law.jpg" alt="Slide with the control law equations, from attitude error to canard deflection" loading="lazy"><figcaption>The control law from the design review. Attitude error, PD control, Euler&#x27;s equations, then canard angles.</figcaption></figure></div>
+<div class="col">
+<h2 id="sim">Testing it before flight</h2>
+<p>The team modeled the rocket in OpenRocket. It predicted a 1,150 m apogee and a top speed of Mach 0.75 on an I280 motor. The control code was then run inside a RocketPy flight sim. A scheduler stepped the sim in fixed time steps and passed the state to the controller each step, then applied the canard angles it returned.</p>
+<p>Three safety rules sit around the loop. The system stays off until the rocket leaves the launch rail. It runs every canard through its full travel before flight, so a jammed servo is caught on the pad. It shuts off at apogee, when the airflow is too slow for the canards to work.</p>
+</div>
+<div class="bo one"><figure><img src="../img/eclipse-rocketpy-sim.jpg" alt="RocketPy three-dimensional flight path plot" loading="lazy"><figcaption>A RocketPy flight path the team used to test the controller in still air.</figcaption></figure></div>
+<div class="col">
+<p>The design was presented at review and run on the stand and the car rig. The filter tuning and controller gains were still being set when the program closed, so this page shows the design, not flight results.</p>
+</div></div>
+<nav class="nextprev" aria-label="More pages"><a href="cubesat.html"><small>Previous</small>Rice CubeSat</a><a class="r" href="ensign.html"><small>Next</small>Ensign Energy</a></nav>
+</main>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></span><span>Updated December 2026</span></div>
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoteline | Owen McCulloch</title>
+<meta name="description" content="Yoteline, Owen McCulloch’s planned company, and Coyote, a tool that checks each part’s symbol and footprint against its own datasheet before a board is made.">
+<link rel="preload" href="../fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></li></ul>
+</header>
+<main id="main">
+<section class="pband">
+  <div class="txt">
+    <p class="crumb"><a href="projects.html#own">Projects</a></p>
+    <h1>Yoteline</h1>
+    <div class="rule"></div>
+    <p class="role">Give it a netlist and it builds the circuit board’s parts library, with every pin, pad and order code proven against the maker’s datasheet. It can also write a netlist or check and clean up an existing one, then runs automated LTspice checks to make design decisions</p>
+    <p class="when">2026 to now, my own project</p>
+  </div>
+  <figure class="ph" style="margin:0"><img src="../img/sw-yoteline-after.jpg" alt="Text render of the self-test result with PASS on each check" style="object-position:50% 30%"><figcaption class="cap">Coyote’s self-test, rendered from the run’s own output</figcaption></figure>
+</section><div class="article"><div class="col">
+<h2 id="why">Why I built it</h2>
+<p>The idea came from working on a small electrical team at Aegis with no dedicated parts librarian, and on student teams where every engineer builds their own parts. The usual workflow runs one way. You draw the schematic, then build or download a symbol and footprint for each part. As AI starts writing schematics and laying out boards, that arrow points both ways. A model can hand you a netlist first, and the library has to be built to match it, so something has to check every pin and pad against the maker&#x27;s datasheet instead of trusting the model.</p>
+<p>Pins are exactly where AI-made designs break. A 2026 study of LLM-generated PCB schematics found that &ldquo;the most common failure modes are (i) misunderstanding the function of a specific pin&rdquo; (<a href="https://arxiv.org/html/2602.00510v1">Zou et al., PCBSchemaGen</a>). A board-level benchmark the same year found that the best model it tested got only 8.15% of its designs fully correct (<a href="https://arxiv.org/html/2603.18102">Qiu et al., HWE-Bench</a>). Yoteline is the deterministic check that sits between the model and the board.</p>
+</div></div><div class="article"><div class="col">
+<h2 id="what">What it does</h2>
+<p>It works as one chain. A netlist goes in, the parts library comes out proven, the netlist itself is checked and cleaned up, and LTspice checks run on the result.</p>
+<ul class="res">
+<li>Reads the netlist and builds the parts library from it. Every order code becomes a symbol and a footprint, and the library is frozen once each field is proven.</li>
+<li>Finds each part’s datasheet. It tries files on disk, then the DigiKey, Mouser, element14, TME and Nexar APIs, then a headless browser, then a small model that picks the likeliest link. Whatever is left goes on a hand-download list.</li>
+<li>Proves the PDF is for the exact order code. The code has to be printed in it, or decoded from the maker’s own how-to-order table with the page cited.</li>
+<li>Reads the pin table twice, from the PDF text layer and by OCR, and compares both to the library pin by pin and pad by pad. A cropped image of the datasheet is saved as proof for each row.</li>
+<li>Reads each part’s values and ratings the same way. Plain code first, then OCR, then a model, and a value only clears when code can find it on the page.</li>
+<li>Marks every field VERIFIED or FLAGGED. Headline counts include verified fields only, and nothing is ever passed on a best guess.</li>
+<li>Sends each flag to a person as a yes or no question, with the exact datasheet spot boxed in red. One click records the answer.</li>
+<li>Hands only the flagged parts to a larger model. Each mistake it catches becomes a plain code rule and a regression test, so the cheap pass catches it next time.</li>
+<li>Writes a netlist, or checks and cleans up an existing one. It finds placed parts with no order code or the wrong symbol and formats the file so it reads cleanly.</li>
+<li>Runs automated LTspice checks on the circuit and uses the results to make design decisions.</li>
+</ul>
+</div>
+<div class="tiles"><div><b>123 of 125</b><span>datasheets found and proven on a real 125-part library</span></div><div><b>$0</b><span>model spend for that run, on about 90 distributor API calls</span></div><div><b>6 of 6</b><span>planted library errors caught by the self-test</span></div><div><b>24/24</b><span>API and self-test checks passing</span></div></div>
+<div class="col">
+<h2 id="caught">What it caught on a real board</h2>
+<p>I ran it on a general-use board I can’t name. It caught 79 issues before the board was built.</p>
+<ul class="res">
+<li>1 error in a maker’s own datasheet. A pinout drawing was labelled for a 48-pin package on a 64-pin chip.</li>
+<li>4 parts with wrong footprints. On a fine-pitch USB bridge the pad spacing alternated between 0.381 and 0.406 mm where the maker specifies 0.4 mm. That left 0.178 mm between pads instead of 0.2 mm, enough to bridge solder and force a new board.</li>
+<li>1 placed part ordered as a different grade from the one the library had proven, so the board was checked against the wrong datasheet.</li>
+<li>53 placements with no order code, 11 symbols named for a different order code and 7 placed parts that had never been checked. The board could not have been ordered as drawn.</li>
+<li>1 missing decoupling network that the maker’s reference circuit calls for.</li>
+<li>1 design problem. A slow interrupt line fed a buffer without Schmitt-trigger inputs. The maker allows 10 ns/V and the line was about 100 to 300 ns/V, an estimate rather than a measurement, which risks false interrupts.</li>
+</ul>
+</div>
+<div class="col"><h2 id="perpart">What each part gets</h2><p>Yoteline catches a wrong pin, pad or order code in a circuit board&#x27;s parts library before the board is built, and every field it passes points to the exact spot in the maker&#x27;s datasheet that proves it. Every part in the library gets its own proof page. Coyote boxes the exact spot in the maker&#x27;s datasheet that settles each field in red, so a pin, a pad or an order code can be checked in seconds. These are real hand checks from a run on public TI and Panasonic parts.</p></div><div class="bo three"><figure class=""><img src="../img/coyote-hc-sn74lvc1g97_pinout.jpg" alt="TI datasheet pinout for a six-pin logic gate with the package outlined in red" loading="lazy"><figcaption>Pinout. Each library pin is matched to the boxed package view, pin by pin.</figcaption></figure><figure class=""><img src="../img/coyote-hc-tcan1051_landpattern.jpg" alt="TI example board layout for an eight-pin VSON package outlined in red" loading="lazy"><figcaption>Land pattern. Pad sizes and pitch are read off the maker&#x27;s board layout and compared to the footprint.</figcaption></figure><figure class=""><img src="../img/coyote-hc-tlv76733_landpattern.jpg" alt="TI land pattern drawing for a voltage regulator package outlined in red" loading="lazy"><figcaption>A regulator&#x27;s land pattern, boxed as the proof for its footprint pads.</figcaption></figure></div><div class="bo two"><figure class=""><img src="../img/coyote-hc-erj2rk_partnumber-decode.jpg" alt="Panasonic how-to-order table with the part number fields outlined in red" loading="lazy"><figcaption>Order code. The resistor&#x27;s full part number is decoded from the maker&#x27;s own ordering table.</figcaption></figure><figure class=""><img src="../img/coyote-hc-erj_packing-code.jpg" alt="Panasonic packing code table with one row outlined in red" loading="lazy"><figcaption>The packing code, the last characters of the order code, proven from the same table.</figcaption></figure></div>
+<div class="bo two"><figure class=""><img src="../img/sw-yoteline-before.jpg" alt="Made-up datasheet pin functions table with ruled cells"><figcaption>A pin table the self-test generates with errors planted in it. It uses made-up data, so no real part is on screen.</figcaption></figure><figure class=""><img src="../img/sw-yoteline-after.jpg" alt="Text render of the self-test result with PASS on each check"><figcaption>The self-test reading back 16 of 16 planted cells in each table style and catching every planted library error.</figcaption></figure></div>
+<div class="col">
+<h2 id="kicad">Building the schematic</h2>
+<p>The next stage takes the checked parts list and netlist and has Claude build the schematic and library in KiCad 10 over MCP, with me approving each flag. A board drawn this way is checked against its own netlist until the diff comes back empty.</p>
+<h2 id="yoteline">Yoteline</h2>
+<p>Yoteline is the company I plan to build on Coyote. It would check a schematic to a rating level, such as a NASA or automotive standard, one requirement at a time. That covers grounding, isolation, fusing, connector pin rules and derating. It would run bring-your-own-key, since distributor terms don’t allow a shared database of their data. Student CubeSat teams are the first users I want.</p>
+<p class="note">The flight recorder board on the <a href="aegis.html">Aegis page</a> was not made with Yoteline. The 75 schematic problems on the <a href="cubesat.html">OwlSat page</a> came from a separate AI review of the KiCad files, not from Coyote.</p>
+</div></div>
+</main>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></span><span>Updated December 2026</span></div>
+<script src="../js/site.js"></script>
+</body>
+</html>

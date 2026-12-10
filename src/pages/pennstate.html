@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penn State | Owen McCulloch</title>
+<meta name="description" content="Owen McCulloch at the Keim Lab, Penn State, summer 2024.">
+<link rel="preload" href="../fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></li></ul>
+</header>
+<main id="main">
+<section class="pband">
+  <div class="txt">
+    <p class="crumb"><a href="projects.html#psu">Projects</a></p>
+    <h1>Penn State</h1>
+    <div class="rule"></div>
+    <p class="role">NSF REU Researcher, the Keim Lab, Penn State, did most of the design and build of a prototype interfacial shear rheometer</p>
+    <p class="when">Summer 2024, State College, Pennsylvania</p>
+  </div>
+  <figure class="ph" style="margin:0"><img src="../img/psu-owen-at-rheometer.jpg" alt="Owen in a lab coat working at his rheometer on an optical table" style="object-position:50% 50%"><figcaption class="cap">The rheometer prototype, a stepper-driven probe on a linear stage under a microscope</figcaption></figure>
+</section>
+<div class="article"><div class="col">
+<h2>The assignment</h2>
+<p>My PI expected students who had taken differential equations. I arrived from community college with calculus as my most advanced class and almost no coding. The assignment was open. Learn interfacial shear rheometry and build a prototype in ten weeks on a $4,000 budget.</p>
+<p>An interfacial shear rheometer measures how stiff and how fluid the thin layer between two fluids is. It drives a probe back and forth at the interface. A camera tracks particles through a microscope, and Python solves for the lag between the drive and the response. That lag gives the storage and loss moduli of films in emulsions, foams and gels. The instrument calibrates against a water-air interface with a known modulus.</p>
+<h2>How I went about it</h2>
+<p>I spent my first two weeks in the library teaching myself differential equations from practice problems, then rheology, then the lab&#x27;s Python.</p>
+<p>Instruments like this usually drive the probe with magnetic coils. The study it was for used magnetic particles that a coil would disturb. So I drove it with a precise linear stage and stepper motors programmed in Python. I sized the probe with back-of-napkin beam theory, then checked the numbers in code for PEEK, plastic and brass tubing.</p>
+<p>I built from lab discards and machine-shop scrap first and bought parts last. I machined slots into the T-slot framing and epoxied parts in place. My code went into the lab&#x27;s Python repository, which was thousands of lines and almost ten years old.</p>
+</div>
+
+
+<div class="col">
+<h2>The build</h2>
+<p>The probe was monofilament thinner than a hair, tied through brass filaments with a glass capillary between them. I made about 100 before one survived handling. I built them under a microscope I repaired from the discard pile and wired with LED lighting.</p>
+<p>The first calibration failed because moving air in the room disturbed the interface. I built an airflow shield from a T-slot cage wrapped in the plastic bags the lab&#x27;s acrylic sheets came in. It had flaps so the microscope could still slide through.</p>
+</div><div class="bo one"><figure class=""><img src="../img/psu-probe-hand-built.jpg" alt="Fingers holding a monofilament probe threaded through thin brass tubing over a lab bench" loading="lazy"><figcaption>Tying one of about 100 probes. The monofilament is thinner than a hair.</figcaption></figure></div><div class="col">
+<h2>Result</h2>
+<p>It calibrated around week seven, three weeks early. I spent under $600 of the $4,000. The results went into the lab&#x27;s NSF grant proposal for the full instrument.</p>
+</div><div class="bo one"><figure><img src="../img/psu-decay-fit.jpg" alt="A Jupyter plot of a slowly decaying oscillation with a fitted curve over about five seconds" loading="lazy"><figcaption>A damped oscillation fitted in the lab&#x27;s Python notebook, July 2024. The fit gives the frequency the calibration uses.</figcaption></figure></div><div class="col"><h2 id="aps">Presenting at APS</h2><p>I wrote the poster and presented it at the American Physical Society summit in Anaheim in March 2025. Two lab members were my co-authors. I placed 2nd of more than 300 presenters.</p><p class="note">Source: <a href="https://takeflightscholars.rice.edu/stories/take-flight-alumnus-wins-research-award">Rice Take Flight, April 1, 2025</a></p>
+</div>
+<div class="bo one"><figure class=""><img src="../img/psu-poster-owen-blur.jpg" alt="Owen with his poster"><figcaption>Presenting at APS in Anaheim.</figcaption></figure></div>
+<div class="col">
+</div></div>
+<nav class="nextprev" aria-label="More pages"><a href="ensign.html"><small>Previous</small>Ensign Energy</a><a class="r" href="software.html"><small>Next</small>Software and AI</a></nav>
+</main>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></span><span>Updated December 2026</span></div>
+<script src="../js/site.js"></script>
+</body>
+</html>
