@@ -550,3 +550,12 @@ a{color:inherit}
 .skillpage li{break-inside:avoid;margin:0 0 9px;font-size:17.5px;line-height:1.45}
 @media (max-width:820px){.skillpage section{grid-template-columns:1fr}}
 @media (max-width:560px){.skillpage ul{columns:1}}
+
+/* sensor gap chart: plain stacked version on phones, where the chart's labels would be unreadable */
+.gap-m{display:none}
+@media (max-width:700px){
+  #gapfig svg{display:none}.gap-m{display:block}
+  .gap-m h3{margin:22px 0 8px;font-size:21px}.gap-m h3:first-child{margin-top:0}
+  .article .gap-m p{margin:0 0 8px;padding:12px 14px;background:#fff;border:1px solid #d3d4cd;font-size:16px;line-height:1.45}
+  .gap-m p b{display:block;color:var(--navy)}.article .gap-m p.gap{border:2px dashed var(--brass)}
+}
