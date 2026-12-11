@@ -136,31 +136,31 @@
       <div class="sl" id="startCalcWrap" style="grid-column:1 / -1;margin-top:2px">
         <span data-es="Calculadora de dosis — sugerida para el sitio elegido (recambio del tanque + decaimiento del cloro)">Dose calculator — suggested for the chosen site (tank turnover + chlorine decay)</span>
         <div id="startCalc" style="font-size:12px;line-height:1.5;background:#111c26;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:5px"></div>
-        <button id="setBothKnobs" style="margin-top:7px" data-es="Poner ambas perillas en el % sugerido">Set both knobs to the suggested %</button>
+        <button id="setBothKnobs" style="margin-top:7px" data-es="⚙ Poner ambas perillas en el % sugerido">⚙ Set both knobs to the suggested %</button>
       </div>
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:16px">
-      <button id="startPlay" style="background:var(--ok);color:#04220f;font-weight:700;padding:10px 26px;font-size:15px;border:none;border-radius:8px;cursor:pointer"><span data-es="Iniciar">Start</span></button>
+      <button id="startPlay" style="background:var(--ok);color:#04220f;font-weight:700;padding:10px 26px;font-size:15px;border:none;border-radius:8px;cursor:pointer">▶ <span data-es="Iniciar">Start</span></button>
     </div>
   </div>
 </div>
 <header>
-  <div><h1>Chlorination simulator</h1>
+  <div><h1>Chlorination simulator — Chlorination Simulation</h1>
     <div class="sub" data-es="Cómo el sistema clora el agua — y qué fácil es que se pase o se quede corto sin que la caja de control se entere. · Isla Urbana">How the system chlorinates the water — and how easily it over- or under-doses without the control box ever knowing. · Isla Urbana</div></div>
 </header>
 <div class="togglebar">
   <span class="tglabel" data-es="Opciones">Toggles</span>
   <span class="seg" id="langSeg"><button data-lang="en" class="on">EN</button><button data-lang="es">ES</button></span>
-  <label class="tgitem"><span data-es="Modo">Mode</span> <select id="modeSel"><option value="0">0 — Diag</option><option value="1" selected>1 — Normal</option><option value="2">2 — Season</option><option value="3">3 — Config</option></select></label>
-  <label class="tgitem"><input type="checkbox" id="chkMeters" checked> <span data-es="Medidores de tanque">Tank meters</span></label>
-  <label class="tgitem"><input type="checkbox" id="chkPartHover" checked> <span data-es="Info al pasar el cursor">Hover part info</span></label>
-  <label class="tgitem"><input type="checkbox" id="chkWeather"> <span data-es="Panel de clima">Weather panel</span></label>
-  <label class="tgitem"><input type="checkbox" id="chkLabels" checked> <span data-es="Etiquetas">Labels</span></label>
-  <label class="tgitem"><input type="checkbox" id="chkTemp" checked> <span data-es="Temperatura">Temperature</span></label>
-  <label class="tgitem"><input type="checkbox" id="chkWeatherFX" checked> <span data-es="Efectos de clima">Weather FX</span></label>
-  <label class="tgitem"><input type="checkbox" id="chkDayNight" checked> <span data-es="Día/noche">Day/night</span></label>
-  <label class="tgitem"><input type="checkbox" id="chkClock" checked> <span data-es="Reloj 24 h">24 h clock</span></label>
-  <details class="mtdrop"><summary><span data-es="Física de bomba">Pump reality</span> ▾</summary>
+  <label class="tgitem"><span data-es="⚙️ Modo">⚙️ Mode</span> <select id="modeSel"><option value="0">0 — Diag</option><option value="1" selected>1 — Normal</option><option value="2">2 — Season</option><option value="3">3 — Config</option></select></label>
+  <label class="tgitem"><input type="checkbox" id="chkMeters" checked> <span data-es="📊 Medidores de tanque">📊 Tank meters</span></label>
+  <label class="tgitem"><input type="checkbox" id="chkPartHover" checked> <span data-es="🔍 Info al pasar el cursor">🔍 Hover part info</span></label>
+  <label class="tgitem"><input type="checkbox" id="chkWeather"> <span data-es="🌦️ Panel de clima">🌦️ Weather panel</span></label>
+  <label class="tgitem"><input type="checkbox" id="chkLabels" checked> <span data-es="🏷️ Etiquetas">🏷️ Labels</span></label>
+  <label class="tgitem"><input type="checkbox" id="chkTemp" checked> <span data-es="🌡️ Temperatura">🌡️ Temperature</span></label>
+  <label class="tgitem"><input type="checkbox" id="chkWeatherFX" checked> <span data-es="🌧️ Efectos de clima">🌧️ Weather FX</span></label>
+  <label class="tgitem"><input type="checkbox" id="chkDayNight" checked> <span data-es="🌙 Día/noche">🌙 Day/night</span></label>
+  <label class="tgitem"><input type="checkbox" id="chkClock" checked> <span data-es="🕐 Reloj 24 h">🕐 24 h clock</span></label>
+  <details class="mtdrop"><summary>🧪 <span data-es="Física de bomba">Pump reality</span> ▾</summary>
     <div class="mtpanel">
       <div class="mtrow" style="max-width:330px;white-space:normal;font-size:11px;line-height:1.4" data-es="Cuatro fallas de ficha técnica, independientes. Ninguna se mide. Usa «solo» para aislar una en una diapositiva.">Four separate datasheet faults, each physically driven. None are measured. Use “only” to isolate one for a slide.</div>
       <div class="mtrow"><input type="checkbox" id="fxVlock" checked><span data-es="Bloqueo por gas — calor">Vapor lock — heat</span><button id="fxVlockOnly" class="fxonly" data-es="solo">only</button></div>
@@ -170,7 +170,7 @@
       <div class="mtrow"><button id="fxAll" data-es="Todo ON">All on</button><button id="fxNone" data-es="Todo OFF">All off</button></div>
     </div>
   </details>
-  <details class="mtdrop"><summary><span data-es="Mantenimiento">Maintenance</span> ▾</summary>
+  <details class="mtdrop"><summary>🔧 <span data-es="Mantenimiento">Maintenance</span> ▾</summary>
     <div class="mtpanel">
       <div class="mtrow"><b data-es="Ajustes">Presets</b><button id="mpPerfect" data-es="Perfecto">Perfect</button><button id="mpSemi" data-es="Semi">Semi-perfect</button><button id="mpNone" data-es="Ninguno">None</button></div>
       <label class="mtrow"><span data-es="Filtros">Filters</span><select id="filterMaint"><option value="perfect" data-es="Perfecto — auto-cambio temprano">Perfect — auto-replace early</option><option value="semi" data-es="Semi — cambia solo muy saturado">Semi — replace only when clogged</option><option value="none" data-es="Sin mantenimiento">No maintenance</option></select></label>
@@ -183,58 +183,58 @@
 <div id="bigOverlay" style="display:none;position:fixed;inset:0;background:rgba(6,10,14,.85);z-index:60;flex-direction:column;padding:24px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
     <div><div id="bigTitle" style="color:#fff;font-size:16px;font-weight:600"></div><div style="color:#9fb0c0;font-size:11px" data-es="rueda = zoom · arrastrar = mover · doble clic = reiniciar">scroll = zoom · drag = pan · double-click = reset</div></div>
-    <button id="bigClose" style="background:#fff;color:#111;font-weight:600;border-color:#fff;padding:8px 16px"><span data-es="Cerrar">Close</span></button>
+    <button id="bigClose" style="background:#fff;color:#111;font-weight:600;border-color:#fff;padding:8px 16px">✕ <span data-es="Cerrar">Close</span></button>
   </div>
   <div style="flex:1;background:#fff;border-radius:12px;padding:10px"><canvas id="bigChart" style="width:100%;height:100%;display:block"></canvas></div>
 </div>
 
 <div id="memOverlay" style="display:none;position:fixed;inset:0;background:rgba(6,10,14,.8);z-index:70;align-items:center;justify-content:center;padding:24px">
   <div style="max-width:520px;width:100%;max-height:80vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:700"><span data-es="Memoria de errores (EEPROM)">Saved error memory (EEPROM)</span></div><button id="memClose" style="padding:6px 14px" data-es="Cerrar">Close</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:700">🗒 <span data-es="Memoria de errores (EEPROM)">Saved error memory (EEPROM)</span></div><button id="memClose" style="padding:6px 14px">✕</button></div>
     <div style="font-size:11px;color:var(--mut);margin-bottom:8px" data-es="Fallas que la caja guardó, con fecha de la simulación. La caja NO registra cloro ni dosis — por eso una mala dosis nunca aparece aquí.">Faults the box saved, with sim date. The box logs NO chlorine/dose events — so a bad dose never appears here.</div>
     <div id="memList" style="font-family:Consolas,monospace;font-size:12px;line-height:1.6"></div>
     <div style="margin-top:10px"><button id="memClear" style="padding:4px 10px;font-size:11px" data-es="Borrar memoria">Clear memory</button></div>
   </div>
 </div>
 <div id="cfgPanel" style="display:none;position:fixed;right:14px;top:118px;width:300px;max-height:78vh;overflow:auto;z-index:55;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.5)">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-weight:700;color:var(--accent)"><span data-es="Modo 3 — Configuración (EEPROM)">Mode 3 — Config (EEPROM)</span></div><button id="cfgClose" style="padding:3px 9px;font-size:11px" data-es="Cerrar">Close</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-weight:700;color:var(--accent)">⚙ <span data-es="Modo 3 — Configuración (EEPROM)">Mode 3 — Config (EEPROM)</span></div><button id="cfgClose" style="padding:3px 9px;font-size:11px">✕</button></div>
   <div style="font-size:10px;color:var(--mut);margin-bottom:6px" data-es="Edita los parámetros guardados del firmware. Aplican en vivo mientras corre la simulación.">Edit the firmware\u2019s saved parameters. They apply live as the sim runs.</div>
   <div id="cfgBody"></div>
 </div>
 <div id="pauseOverlay" style="display:none;position:fixed;inset:0;z-index:38;background:rgba(206,216,226,.045);pointer-events:none"></div>
-<div id="pauseInd" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:45;font-size:96px;color:rgba(210,225,240,.55);pointer-events:none;text-shadow:0 2px 12px #000;transition:opacity 1.4s"></div>
+<div id="pauseInd" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:45;font-size:96px;color:rgba(210,225,240,.55);pointer-events:none;text-shadow:0 2px 12px #000;transition:opacity 1.4s">⏸</div>
 <div id="speedPop" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:46;color:#cfe6ff;font-weight:800;pointer-events:none;text-align:center;text-shadow:0 2px 14px #000"></div>
 <div class="failbar">
   <span class="fblabel" data-es="Provocar una falla:">Trigger a failure:</span>
-  <button class="danger warnbtn" data-fail="hose1" data-es="Manguera cloro 1 cortada">Hose cut — pump 1</button>
-  <button class="danger warnbtn" data-fail="hose2" data-es="Manguera cloro 2 cortada">Hose cut — pump 2</button>
-  <button class="danger warnbtn" data-fail="cpump1" data-es="Bomba cloro 1 muerta">Cl pump 1 dead</button>
-  <button class="danger warnbtn" data-fail="cpump2" data-es="Bomba cloro 2 muerta">Cl pump 2 dead</button>
-  <button class="danger warnbtn" data-fail="wpump" data-es="Bomba de agua muerta">Water pump dead</button>
-  <button class="danger warnbtn" data-fail="clog" data-es="Filtros tapados (ΔP sube)">Clog filters (ΔP rises)</button>
-  <span style="position:relative;display:inline-block"><button class="danger warnbtn" data-fail="sag" data-es="Caída de voltaje">Voltage sag</button>
+  <button class="danger warnbtn" data-fail="hose1" data-es="✂ Manguera cloro 1 cortada">✂ Hose cut — pump 1</button>
+  <button class="danger warnbtn" data-fail="hose2" data-es="✂ Manguera cloro 2 cortada">✂ Hose cut — pump 2</button>
+  <button class="danger warnbtn" data-fail="cpump1" data-es="❌ Bomba cloro 1 muerta">❌ Cl pump 1 dead</button>
+  <button class="danger warnbtn" data-fail="cpump2" data-es="❌ Bomba cloro 2 muerta">❌ Cl pump 2 dead</button>
+  <button class="danger warnbtn" data-fail="wpump" data-es="❌ Bomba de agua muerta">❌ Water pump dead</button>
+  <button class="danger warnbtn" data-fail="clog" data-es="🧱 Filtros tapados (ΔP sube)">🧱 Clog filters (ΔP rises)</button>
+  <span style="position:relative;display:inline-block"><button class="danger warnbtn" data-fail="sag" data-es="⚡ Caída de voltaje">⚡ Voltage sag</button>
   <div id="sagMenu" style="display:none;position:absolute;top:calc(100% + 5px);left:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px;white-space:nowrap;box-shadow:0 5px 14px rgba(0,0,0,.5)">
     <div style="font-size:11px;color:var(--mut);margin-bottom:5px" data-es="Profundidad de la caída de voltaje">Voltage sag depth</div>
     <label style="font-size:11px;color:var(--mut);display:flex;align-items:center;gap:7px"><input type="range" id="sagV" min="14" max="26" step="0.5" value="20" style="width:130px"><span class="v" id="sagVv">20 V</span></label>
   </div></span>
-  <button class="danger warnbtn" data-fail="floatwet" data-es="Flotador alto atascado (marca lleno)">High float stuck (reads full)</button>
-  <button class="danger warnbtn" data-fail="unplug" data-es="Sensor desconectado (flotador bajo)">Sensor unplugged (low float)</button>
-  <button class="danger warnbtn" data-fail="gaugeclog" data-es="Pluviómetro tapado">Rain gauge clogged</button>
-  <button id="btnClearFail" data-es="Reiniciar fallas">Reset failures</button>
+  <button class="danger warnbtn" data-fail="floatwet" data-es="🎈 Flotador alto atascado (marca lleno)">🎈 High float stuck (reads full)</button>
+  <button class="danger warnbtn" data-fail="unplug" data-es="🔌 Sensor desconectado (flotador bajo)">🔌 Sensor unplugged (low float)</button>
+  <button class="danger warnbtn" data-fail="gaugeclog" data-es="🌧 Pluviómetro tapado">🌧 Rain gauge clogged</button>
+  <button id="btnClearFail" data-es="♻️ Reiniciar fallas">♻️ Reset failures</button>
 </div>
 <div class="wrap">
   <div style="display:flex;flex-direction:column;gap:12px">
     <div class="card">
       <h2 data-es="El sistema · el color del agua = cuánto cloro tiene">The system · water color = how much chlorine it has</h2>
       <div class="legend">
-        <span style="color:#4aa3e2">◀ too little → pathogens survive</span><div class="grad"></div><span style="color:#e0342f">too much → harmful, bad taste, byproducts </span>
+        <span style="color:#4aa3e2">◀ too little → pathogens survive</span><div class="grad"></div><span style="color:#e0342f">too much → harmful, bad taste, byproducts ▶</span>
         <span style="color:#2fbf71">■ SAFE per NOM-127-SSA1-2021: 0.2–1.5 mg/L free chlorine</span>
-        <span class="hint">click any pipe or tank to read the chlorine there</span>
+        <span class="hint">🔍 click any pipe or tank to read the chlorine there</span>
       </div>
       <div id="rateBadge" style="position:absolute;right:14px;top:14px;z-index:6;display:none;align-items:center;gap:6px;background:rgba(18,28,38,.9);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:#cfe6ff"><svg id="rateGlyph" width="17" height="12" viewBox="0 0 17 12"><path d="M0,0 L7,6 L0,12 Z" fill="#8fd0ff"/><path d="M8,0 L15,6 L8,12 Z" fill="#8fd0ff"/></svg><span id="rateBadgeTxt">1 s = 1 s</span></div>
       <div id="wxCtl" style="position:absolute;left:14px;top:150px;z-index:6;display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(12,20,28,.82);border:1px solid var(--line);border-radius:9px;padding:6px 7px">
         <div style="display:flex;align-items:center;gap:5px">
-          <button id="wxToggle" title="Weather" style="background:none;border:none;cursor:pointer;font-size:11px;line-height:1;padding:0;color:inherit;text-decoration:underline" data-es="Clima">Weather</button>
+          <button id="wxToggle" title="Weather" style="background:none;border:none;cursor:pointer;font-size:15px;line-height:1;padding:0">🌦️</button>
           <label style="font-size:10px;color:var(--mut);display:flex;align-items:center;gap:3px;cursor:pointer" title="Use the CDMX yearly weather pattern"><input type="checkbox" id="wxCDMX"> CDMX</label>
         </div>
         <div id="wxBody" style="display:flex;flex-direction:column;align-items:center;gap:6px">
@@ -297,7 +297,7 @@
         <div class="row" style="gap:16px"><span style="font-size:11px;color:var(--mut);line-height:1.4" id="roofRef"></span><span style="font-size:11px;color:#4aa3e2;line-height:1.4" id="rainRef"></span></div>
         <div class="row"><button id="btnRecTanks" style="font-size:11px;padding:4px 10px" data-es="⇄ Usar tamaños recomendados de tanques para este techo">⇄ Recommended settling + storage sizes for this roof</button></div>
         <div class="row">
-          <button id="btnPause" data-es="Pausa">Pause</button>
+          <button id="btnPause" data-es="⏸ Pausa">⏸ Pause</button>
           <label class="sl" style="min-width:130px"><span data-es="Velocidad">Speed</span> <span class="v" id="spdV">1 s = 1 s</span><input type="range" id="spd" min="0" max="100" value="0"></label>
         </div>
       </div>
@@ -335,7 +335,7 @@
           <button id="setKnobBtn" style="margin-top:6px" data-es="Poner la Bomba 2 en el % calculado">Set Pump 2 to the calculated %</button>
         </div>
       </div>
-      <div class="note" style="margin-top:8px;color:#e2504a;line-height:1.45"><b><span data-es="No lineal debajo del 10% de la perilla.">Non-linear below 10% knob.</span></b> <span data-es="Debajo de ~10% la salida de la bomba deja de seguir la perilla: los ajustes pequeños no son fiables ni repetibles (ficha). Mantén las dosis por encima del 10%, o diluye el reactivo para que el ajuste necesario quede más alto.">Below ~10% the pump's output stops tracking the dial — small settings are unreliable and unrepeatable (datasheet). Keep doses above 10%, or dilute the reagent so the required setting lands higher.</span></div>
+      <div class="note" style="margin-top:8px;color:#e2504a;line-height:1.45"><b>⚠ <span data-es="No lineal debajo del 10% de la perilla.">Non-linear below 10% knob.</span></b> <span data-es="Debajo de ~10% la salida de la bomba deja de seguir la perilla: los ajustes pequeños no son fiables ni repetibles (ficha). Mantén las dosis por encima del 10%, o diluye el reactivo para que el ajuste necesario quede más alto.">Below ~10% the pump's output stops tracking the dial — small settings are unreliable and unrepeatable (datasheet). Keep doses above 10%, or dilute the reagent so the required setting lands higher.</span></div>
       <div class="note" style="margin-top:10px;line-height:1.5"><b style="color:var(--ink)">How it works:</b> a solenoid diaphragm pump. Each electrical pulse snaps a diaphragm that pushes out one fixed “shot” of chlorine (cc/stroke). The knob only sets <b>how many strokes per minute</b> (% of max). <b>Backpressure:</b> each stroke must push its shot out against the line pressure — higher pressure = less of each shot gets out, so the same % delivers <b>less chlorine</b>. Dose 2 sits after the filters, so as they clog, backpressure rises and the dose quietly drops. Below <b>~10%</b> the pump loses linearity (datasheet) — small settings are unreliable.</div>
     </div>
 
@@ -380,7 +380,7 @@
         <div class="iorow"><span class="iolabel" data-es="RELÉS">RELAYS</span><span class="iochip r" id="ioR_route"><i></i>ROUTE</span><span class="iochip r" id="ioR_divA"><i></i>DIV A</span><span class="iochip r" id="ioR_divB"><i></i>DIV B</span><span class="iochip r" id="ioR_divM"><i></i>DIV M</span><span class="iochip r" id="ioR_pump"><i></i>PUMP</span><span class="iochip r" id="ioR_backup"><i></i>BACKUP</span></div>
         <div class="iorow"><span class="iolabel">BUS</span><span class="iochip d" id="ioDose"><i></i><span id="ioDoseSrc" data-es="DOSIFICA = bus bomba">DOSING = pump bus</span></span><span class="iomono" id="ioBatt">28.0 V · 100%</span><span class="iomono" id="ioState" style="margin-left:8px;color:#7dffa0">Agua</span></div>
       </div>
-      <div style="margin-top:6px"><button id="btnMem" style="padding:4px 10px;font-size:11px" data-es="Ver memoria de errores">Saved errors (memory)</button></div>
+      <div style="margin-top:6px"><button id="btnMem" style="padding:4px 10px;font-size:11px" data-es="🗒 Ver memoria de errores">🗒 Saved errors (memory)</button></div>
       <div class="sysview" id="sysview">The box <b>does not measure chlorine</b>. It can report everything normal while the water leaves out of spec.</div>
     </div>
     <div class="card">
@@ -407,7 +407,7 @@
     <div id="teachBody" style="font-size:14px;line-height:1.6;color:var(--ink)"></div>
     <div style="margin-top:20px;display:flex;gap:12px;align-items:center;justify-content:flex-end">
       <label style="font-size:12px;color:var(--mut);margin-right:auto;cursor:pointer"><input type="checkbox" id="teachToggle" checked> <span data-es="Pausar y explicar momentos clave">Pause &amp; explain key moments</span></label>
-      <button id="teachContinue" style="background:var(--accent);color:#04283f;font-weight:600;border-color:var(--accent);padding:9px 18px">Continue </button>
+      <button id="teachContinue" style="background:var(--accent);color:#04283f;font-weight:600;border-color:var(--accent);padding:9px 18px">Continue ▶</button>
     </div>
   </div>
 </div>
@@ -777,7 +777,7 @@ function drawRipple(g,r,tk,mode,inX){if(!g)return;g.innerHTML='';if(tk.level<0.0
     d+=' L'+x.toFixed(1)+','+yy.toFixed(1);}
   g.appendChild(E('path',{d,fill:'none',stroke:'#dff3ff',opacity:fill?'0.6':'0.4','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
   if(fill&&inX){for(let i=0;i<3;i++){const ph=((AT*3+i*0.55)%1),sy=(y-envA)-ph*11,sx=inX+(i-1)*4;g.appendChild(E('circle',{cx:sx.toFixed(1),cy:sy.toFixed(1),r:(1.6*(1-ph)).toFixed(1),fill:'#dff3ff',opacity:(0.6*(1-ph)).toFixed(2)}));}}}
-function warnMark(x,y){G.warn.appendChild(E('text',{x:x+3,y:y-8,'font-size':14,fill:'#e9a83a','text-anchor':'middle',opacity:(Math.floor(RT*3)%2?1:0.35),'paint-order':'stroke',stroke:'#0c141c','stroke-width':3,'font-weight':700},'!'));}
+function warnMark(x,y){G.warn.appendChild(E('text',{x:x+3,y:y-8,'font-size':14,fill:'#e9a83a','text-anchor':'middle',opacity:(Math.floor(RT*3)%2?1:0.35),'paint-order':'stroke',stroke:'#0c141c','stroke-width':3},'⚠'));}
 function lbl(x,y,t,size,anch,col){const o=$('scene');o.appendChild(E('text',{x,y,'font-size':size||10,fill:col||'#aab8c6','text-anchor':anch||'middle','paint-order':'stroke',stroke:'#0c141c','stroke-width':3},t));}
 
 function raiseLabels(){const o=$('scene');[...o.children].forEach(c=>{if(c.tagName&&c.tagName.toLowerCase()==='text')o.appendChild(c);});if(G.probe)o.appendChild(G.probe);}
@@ -1011,19 +1011,19 @@ function fxBadge(x,y,ic,col,t0){const g=G.failFX,age=RT-t0;
   g.appendChild(E('text',{x,y:y+5,'font-size':15,fill:col,'text-anchor':'middle','paint-order':'stroke',stroke:'#0c141c','stroke-width':3},ic));}
 function drawFailFX(){if(!G.failFX)return;G.failFX.innerHTML='';
   if(S.fail.sag){G.failFX.appendChild(E('rect',{x:0,y:0,width:1110,height:500,fill:'#070a0f',opacity:(0.16+0.12*Math.abs(Math.sin(RT*4))).toFixed(2)}));}
-  const L={hose1:['×','#e2504a','Hose cut · pump 1','Manguera 1 cortada'],
-    hose2:['×','#e2504a','Hose cut · pump 2','Manguera 2 cortada'],
-    cpump1:['×','#e2504a','Cl pump 1 dead','Bomba cloro 1 muerta'],
-    cpump2:['×','#e2504a','Cl pump 2 dead','Bomba cloro 2 muerta'],
-    wpump:['×','#e2504a','Water pump dead','Bomba agua muerta'],
-    sag:['!','#e9a83a','Voltage sag','Caída de voltaje'],
-    floatwet:['!','#e9a83a','High float stuck full','Flotador alto atascado'],
-    unplug:['×','#e2504a','Low float unplugged','Flotador bajo desconectado'],
-    gaugeclog:['!','#e9a83a','Rain gauge clogged','Pluviómetro tapado'],
+  const L={hose1:['✂','#e2504a','Hose cut · pump 1','Manguera 1 cortada'],
+    hose2:['✂','#e2504a','Hose cut · pump 2','Manguera 2 cortada'],
+    cpump1:['✕','#e2504a','Cl pump 1 dead','Bomba cloro 1 muerta'],
+    cpump2:['✕','#e2504a','Cl pump 2 dead','Bomba cloro 2 muerta'],
+    wpump:['✕','#e2504a','Water pump dead','Bomba agua muerta'],
+    sag:['⚡','#e9a83a','Voltage sag','Caída de voltaje'],
+    floatwet:['⚑','#e9a83a','High float stuck full','Flotador alto atascado'],
+    unplug:['⌁','#e2504a','Low float unplugged','Flotador bajo desconectado'],
+    gaugeclog:['☂','#e9a83a','Rain gauge clogged','Pluviómetro tapado'],
     clog:['▦','#e2504a','Filters clogged · ΔP high','Filtros tapados · ΔP alta']};
   const active=[];
   for(const k in L){if(!S.fail[k])continue;const c=L[k];if(k!=='clog'&&k!=='sag')failPositions(k).forEach(pp=>fxBadge(pp[0],pp[1],c[0],c[1],S.fxT[k]||0));active.push(lang==='es'?c[3]:c[2]);}
-  if(active.length){const txt=''+(lang==='es'?'FALLAS ACTIVAS: ':'ACTIVE FAULTS: ')+active.join('   ·   ');const w=txt.length*6.3+18,bx=(525-w/2);
+  if(active.length){const txt='⚠ '+(lang==='es'?'FALLAS ACTIVAS: ':'ACTIVE FAULTS: ')+active.join('   ·   ');const w=txt.length*6.3+18,bx=(525-w/2);
     G.failFX.appendChild(E('rect',{x:bx.toFixed(1),y:16,width:w.toFixed(1),height:22,rx:6,fill:'rgba(46,10,10,0.92)',stroke:'#e2504a','stroke-width':1.5}));
     G.failFX.appendChild(E('text',{x:525,y:31,'font-size':12,fill:'#ffd9d4','text-anchor':'middle','font-weight':'700'},txt));}}
 const CLOUDW=[[86,60,17],[108,52,22],[132,58,16],[112,66,24],[150,62,14]];
@@ -1156,14 +1156,14 @@ if(!S.paused){G.rainDrops.innerHTML='';const _nd=(S.raining&&S.showWeatherFX!==f
   const[ss,sc]=clState(tc);$('tapState').textContent=ss;$('tapState').style.color=sc;
   $('litersBad').textContent=Math.round(S.litersBad).toLocaleString();$('pctBad').textContent=(S.timeTot?Math.round(S.timeBad/S.timeTot*100):0)+'%';
   $('fitness').innerHTML=USES.map(u=>{let ok=ph>=u.ph[0]&&ph<=u.ph[1];if(u.cl)ok=ok&&tc>=u.cl[0]&&tc<=u.cl[1];
-    const okTxt=ok?`<span style="color:#2fbf71">${T2('usable','apta')}</span>`:`<span style="color:#e2504a">${T2('not usable','no apta')}</span>`;
+    const okTxt=ok?`<span style="color:#2fbf71">✔ ${T2('usable','apta')}</span>`:`<span style="color:#e2504a">✗ ${T2('not usable','no apta')}</span>`;
     return `<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #223141"><span>${okTxt} &nbsp;${T2(u.en,u.es)}</span><span style="color:#6a7d8e;white-space:nowrap">${u.src}</span></div>`;}).join('');
   // electronivel splashing risk (water falling near a float while level is near its trigger)
   G.warn.innerHTML='';
   if((S.ffDone||S.backupOn)&&S.sett.level>0.9)warnMark(SETT.x+SETT.w-18,SETT.y+26);
   if(S.pumpOn&&S.finalT.level>0.92)warnMark(TINA.x+TINA.w-18,TINA.y+26);
   const calm=!states.some(x=>x.includes('Bajo')||x.includes('Voltaje')||x.includes('Sucios'));
-  $('sysview').innerHTML=((tc<0.2||tc>1.5)&&calm)?T2('Water leaving the tap is <b style="color:var(--bad)">out of spec</b> and the box reports <b>all normal</b>. Nothing measures chlorine.','El agua que sale de la llave está <b style="color:var(--bad)">fuera de norma</b> y la caja reporta <b>todo normal</b>. Nada mide el cloro.'):T2('The box <b>does not measure chlorine</b>. It can report normal while the water leaves out of spec.','La caja <b>no mide el cloro</b>. Puede reportar normal mientras el agua sale fuera de norma.');
+  $('sysview').innerHTML=((tc<0.2||tc>1.5)&&calm)?T2('⚠ Water leaving the tap is <b style="color:var(--bad)">out of spec</b> and the box reports <b>all normal</b>. Nothing measures chlorine.','⚠ El agua que sale de la llave está <b style="color:var(--bad)">fuera de norma</b> y la caja reporta <b>todo normal</b>. Nada mide el cloro.'):T2('The box <b>does not measure chlorine</b>. It can report normal while the water leaves out of spec.','La caja <b>no mide el cloro</b>. Puede reportar normal mientras el agua sale fuera de norma.');
 }
 
 function fmtL(L){return L>=1e6?(L/1e6).toFixed(2)+' ML':L>=1000?(L/1000).toFixed(1)+' m³':Math.round(L)+' L';}
@@ -1414,9 +1414,9 @@ const TEACH={
   pump:{t:'Water pump ON — single float',b:'The roof tank’s <b>one float</b> dropped below its set point, so the water pump switches on to refill it — and <b style="color:#e0483d">chlorine pump 2</b> is wired to run with it. One float, one on/off point: this is “bang-bang” control, and it’s why the pump can chatter.'},
   backup:{t:'City backup water — not safe by default',b:'The settling tank ran low, so the <b>backup valve opens municipal water</b> to top it up. In Mexico City this water <b>is not reliably safe to drink</b>: it may leave the plant chlorinated, but after old pipes and rooftop tanks it usually arrives with <b>little or no residual</b>. So it <b>must be disinfected by the system</b> — it cannot be trusted as potable — and nothing here measures whether it actually was.'},
   clog:{t:'Dirty filters',b:'The filters have loaded up and the <b>ΔP sensor trips “Dif Filtros Sucios”</b> (red LED 2). This raises backpressure at dose 2, which <b>changes how much chlorine that pump delivers</b> — the dose drifts even though nobody touched the knob.'},
-  outspec:{t:'Out of NOM spec',b:'The water reaching the tap just left the safe <b>0.2–1.5 mg/L</b> band — yet the control box still reads <b>“No errors.”</b> Nothing in the system measures chlorine, so it cannot see this. <b>This is the core problem.</b>'},
-  harm:{t:'Chlorine now harmful',b:'Free chlorine at the tap has passed <b>4 mg/L</b> — above the U.S. EPA maximum (4.0) and the WHO guideline (5.0), and far above the NOM-127 limit of 1.5. At these levels people can get <b>eye, nose and throat irritation and stomach upset</b>, and the water is unsafe to drink. The control box still shows no error.'},
-  phind:{t:'pH too high — unusable for industry',b:'The estimated pH has climbed above <b>8.5</b>. Over-dosing chlorine (sodium hypochlorite, plus the sodium hydroxide in the bleach) drives pH up. That means an over-chlorinated batch is not just unsafe to drink — it can be <b>unusable for the customer’s process</b>: paper water needs pH 6–8, chlorine food-sanitation fails above pH 8.5, and irrigation needs 6.5–8.4. See “Fitness for use.”'},
+  outspec:{t:'⚠ Out of NOM spec',b:'The water reaching the tap just left the safe <b>0.2–1.5 mg/L</b> band — yet the control box still reads <b>“No errors.”</b> Nothing in the system measures chlorine, so it cannot see this. <b>This is the core problem.</b>'},
+  harm:{t:'☠ Chlorine now harmful',b:'Free chlorine at the tap has passed <b>4 mg/L</b> — above the U.S. EPA maximum (4.0) and the WHO guideline (5.0), and far above the NOM-127 limit of 1.5. At these levels people can get <b>eye, nose and throat irritation and stomach upset</b>, and the water is unsafe to drink. The control box still shows no error.'},
+  phind:{t:'⚠ pH too high — unusable for industry',b:'The estimated pH has climbed above <b>8.5</b>. Over-dosing chlorine (sodium hypochlorite, plus the sodium hydroxide in the bleach) drives pH up. That means an over-chlorinated batch is not just unsafe to drink — it can be <b>unusable for the customer’s process</b>: paper water needs pH 6–8, chlorine food-sanitation fails above pH 8.5, and irrigation needs 6.5–8.4. See “Fitness for use.”'},
   splash:{t:'Splashing at the electronivel',b:'Water is falling into a tank right where a float sensor (electronivel) sits, while the level is near that float’s trigger point. The <b>splashing can bob the float</b> and make it report a false “full” or flicker on and off. On the settling tank this can stop rain capture early; on the roof tank it can make the pump switch on and off rapidly (chatter). A known field failure — fixable with a stilling shroud or by repositioning the float.'}
 };
 const TEACH_ES={
@@ -1426,9 +1426,9 @@ const TEACH_ES={
   pump:{t:'Bomba de agua encendida — un solo flotador',b:'El <b>único flotador</b> del tanque de azotea bajó de su punto, así que la bomba de agua enciende para rellenarlo — y la <b style="color:#e0483d">bomba de cloro 2</b> está cableada para correr con ella. Un flotador, un solo punto de encendido/apagado: control “todo-o-nada”, y por eso la bomba puede castañear.'},
   backup:{t:'Agua de red — no potable por defecto',b:'El tanque de sedimentación bajó, así que la <b>válvula de respaldo abre agua de la red</b>. En la CDMX esta agua <b>no es confiablemente potable</b>: puede salir clorada de la planta, pero tras tuberías viejas y tinacos suele llegar con <b>poco o nada de cloro</b>. Por eso <b>el sistema debe desinfectarla</b> — no darla por potable — y nada aquí mide si de verdad se desinfectó.'},
   clog:{t:'Filtros sucios',b:'Los filtros se saturaron y el <b>sensor ΔP dispara “Dif Filtros Sucios”</b> (LED 2 rojo). Esto sube la contrapresión en la dosis 2, lo que <b>cambia cuánto cloro entrega esa bomba</b> — la dosis se desvía aunque nadie tocó la perilla.'},
-  outspec:{t:'Fuera de norma NOM',b:'El agua que llega a la llave acaba de salir de la banda segura <b>0.2–1.5 mg/L</b> — y la caja aún dice <b>“Sin errores.”</b> Nada mide el cloro, así que no puede verlo. <b>Este es el problema central.</b>'},
-  harm:{t:'Cloro ya dañino',b:'El cloro libre en la llave pasó de <b>4 mg/L</b> — por encima del máximo de la EPA (4.0) y de la guía de la OMS (5.0), y muy por encima del límite NOM-127 de 1.5. A estos niveles hay <b>irritación de ojos, nariz y garganta y malestar estomacal</b>, y el agua no es segura para beber. La caja sigue sin marcar error.'},
-  phind:{t:'pH muy alto — inservible para industria',b:'El pH estimado subió por encima de <b>8.5</b>. Sobredosificar cloro (hipoclorito de sodio, más la sosa cáustica del blanqueador) sube el pH. Un lote sobreclorado no sólo es inseguro para beber — puede ser <b>inservible para el proceso del cliente</b>: el papel necesita pH 6–8, la sanitización con cloro falla arriba de pH 8.5, y el riego necesita 6.5–8.4. Ver “Aptitud de uso”.'},
+  outspec:{t:'⚠ Fuera de norma NOM',b:'El agua que llega a la llave acaba de salir de la banda segura <b>0.2–1.5 mg/L</b> — y la caja aún dice <b>“Sin errores.”</b> Nada mide el cloro, así que no puede verlo. <b>Este es el problema central.</b>'},
+  harm:{t:'☠ Cloro ya dañino',b:'El cloro libre en la llave pasó de <b>4 mg/L</b> — por encima del máximo de la EPA (4.0) y de la guía de la OMS (5.0), y muy por encima del límite NOM-127 de 1.5. A estos niveles hay <b>irritación de ojos, nariz y garganta y malestar estomacal</b>, y el agua no es segura para beber. La caja sigue sin marcar error.'},
+  phind:{t:'⚠ pH muy alto — inservible para industria',b:'El pH estimado subió por encima de <b>8.5</b>. Sobredosificar cloro (hipoclorito de sodio, más la sosa cáustica del blanqueador) sube el pH. Un lote sobreclorado no sólo es inseguro para beber — puede ser <b>inservible para el proceso del cliente</b>: el papel necesita pH 6–8, la sanitización con cloro falla arriba de pH 8.5, y el riego necesita 6.5–8.4. Ver “Aptitud de uso”.'},
   splash:{t:'Salpicadura en el electronivel',b:'Está cayendo agua a un tanque justo donde se ubica un flotador (electronivel), mientras el nivel está cerca del punto de disparo. La <b>salpicadura puede sacudir el flotador</b> y hacer que reporte un falso “lleno” o parpadee. En el tanque de sedimentación esto puede cortar la captación antes de tiempo; en el de azotea puede hacer que la bomba encienda y apague rápido. Falla conocida de campo — se corrige con un tubo tranquilizador o reubicando el flotador.'}
 };
 const _shown=new Set();
@@ -1437,9 +1437,9 @@ function teach(key){
   if(_shown.has(key))return;
   if($('teachOverlay').style.display==='flex')return;
   const m=(lang==='es'?TEACH_ES:TEACH)[key];if(!m)return;
-  _shown.add(key);$('teachTitle').textContent=m.t;$('teachBody').innerHTML=m.b;$('teachOverlay').style.display='flex';S.paused=true;$('btnPause').textContent=T2('Resume','Seguir');
+  _shown.add(key);$('teachTitle').textContent=m.t;$('teachBody').innerHTML=m.b;$('teachOverlay').style.display='flex';S.paused=true;$('btnPause').textContent=T2('▶ Resume','▶ Seguir');
 }
-$('teachContinue').onclick=()=>{$('teachOverlay').style.display='none';S.paused=false;$('btnPause').textContent=T2('Pause','Pausa');};
+$('teachContinue').onclick=()=>{$('teachOverlay').style.display='none';S.paused=false;$('btnPause').textContent=T2('⏸ Pause','⏸ Pausa');};
 
 let _lm='',_le=null,_ln=1;
 function log(m,c){const l=$('log');
@@ -1503,7 +1503,7 @@ function roofRefText(){const m=S.roof,es=lang==='es';let d;
   return (es?d[1]:d[0])+' — '+m+(es?' m² de techo':' m² roof')+' · ≈'+interior+(es?' m² interior (1 piso)':' m² interior (1 storey)')+' · '+(es?'válvula ':'valve ')+valveSize(m);
 }
 function updateRoofRef(){const el=$('roofRef');if(el)el.textContent='▸ '+roofRefText();}
-function updateRainRef(){const el=$('rainRef');if(el)el.textContent=''+rainClass(S.rainInt)+(S.rainMode==='year'?(lang==='es'?' · patrón anual CDMX':' · CDMX yearly pattern'):'');}
+function updateRainRef(){const el=$('rainRef');if(el)el.textContent='☔ '+rainClass(S.rainInt)+(S.rainMode==='year'?(lang==='es'?' · patrón anual CDMX':' · CDMX yearly pattern'):'');}
 function updateRainSlider(){const el=$('rainInt');if(!el)return;const d=S.rainMode==='year';el.disabled=d;const lab=el.closest('label');if(lab)lab.style.opacity=d?0.45:1;}
 function applyRoofRange(){const r=roofRange(),el=$('roof');el.min=r.min;el.max=r.max;el.step=r.step;
   S.roof=Math.min(Math.max(Math.round(S.roof/r.step)*r.step,r.min),r.max);el.value=S.roof;
@@ -1582,7 +1582,7 @@ function cfgShow(on){const cp=$('cfgPanel');if(!cp)return;if(on){buildCfg();cp.s
 $('modeSel').onchange=e=>{S.mode=+e.target.value;cfgShow(S.mode===3);const msg={0:T2('Mode 0 - Diagnostics: read-only carousel, no dosing.','Modo 0 - Diagnostico: carrusel, sin dosificar.'),1:T2('Mode 1 - Normal automatic operation.','Modo 1 - Operacion normal.'),2:T2('Mode 2 - Seasonal (RTC). NOTE: exact firmware behavior UNCONFIRMED; modeled as warm-season dose compensation.','Modo 2 - Estacional (RTC). NOTA: comportamiento del firmware NO confirmado; modelado como compensacion de dosis en epoca calida.'),3:T2('Mode 3 - Configuration (EEPROM parameters).','Modo 3 - Configuracion (parametros EEPROM).')}[S.mode];if(msg)log(msg,S.mode===2?'a':'');};
 if($('cfgClose'))$('cfgClose').onclick=()=>{$('modeSel').value='1';S.mode=1;cfgShow(false);};
 $('cSpeed').oninput=e=>{$('cSpeedV').textContent=tcLabel(tcFromSlider(+e.target.value));};
-$('btnPause').onclick=e=>{S.paused=!S.paused;e.target.textContent=S.paused?T2('Resume','Seguir'):T2('Pause','Pausa');};
+$('btnPause').onclick=e=>{S.paused=!S.paused;e.target.textContent=S.paused?T2('▶ Resume','▶ Seguir'):T2('⏸ Pause','⏸ Pausa');};
 function tcFromSlider(v){return Math.pow(604800,v/100);}
 function tcLabel(tc){if(tc<1.5)return '1 s = 1 s';if(tc<90)return '1 s = '+Math.round(tc)+' s';if(tc<5400)return '1 s = '+Math.round(tc/60)+' min';if(tc<80000)return '1 s = '+(tc/3600).toFixed(1)+' h';if(tc<540000)return '1 s = '+(tc/86400).toFixed(1)+' d';return '1 s = 1 '+(lang==='es'?'semana':'week');}
 $('spd').oninput=e=>{S.tc=tcFromSlider(+e.target.value);$('spdV').textContent=tcLabel(S.tc);};
@@ -1609,7 +1609,7 @@ $('btnRecTanks').onclick=()=>{const rec=recTanks();
 function fillStoreSizes(){const t=S.storeType,sel=$('storeSize');if(!sel)return;sel.innerHTML='';STORE[t].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v.toLocaleString()+' L';sel.appendChild(op);});if(!STORE[t].includes(S.finalT.cap))S.finalT.cap=(t==='roof'?2500:2800);sel.value=S.finalT.cap;}
 $('storeType').onchange=e=>{S.storeType=e.target.value;fillStoreSizes();applyStoreSize();buildScene();};
 $('storeSize').onchange=e=>{S.finalT.cap=+e.target.value;applyStoreSize();buildScene();};
-document.querySelectorAll('[data-fail]').forEach(b=>b.onclick=()=>{const k=b.dataset.fail;S.fail[k]=!S.fail[k];if(S.fail[k])S.fxT[k]=RT;b.classList.toggle('active',S.fail[k]);if(k==='sag'&&$('sagMenu'))$('sagMenu').style.display=S.fail[k]?'block':'none';log((S.fail[k]?'FAILURE on: ':'Failure off: ')+b.textContent.trim(),'bad');});
+document.querySelectorAll('[data-fail]').forEach(b=>b.onclick=()=>{const k=b.dataset.fail;S.fail[k]=!S.fail[k];if(S.fail[k])S.fxT[k]=RT;b.classList.toggle('active',S.fail[k]);if(k==='sag'&&$('sagMenu'))$('sagMenu').style.display=S.fail[k]?'block':'none';log((S.fail[k]?'⚠ FAILURE on: ':'Failure off: ')+b.textContent.trim(),'bad');});
 $('sagV').oninput=e=>{S.sagV=+e.target.value;$('sagVv').textContent=S.sagV+' V';};
 $('btnClearFail').onclick=()=>{for(const k in S.fail)S.fail[k]=false;S.filterClog=0;S.filters={paper:0,carbon:0,polish:0};S._clogTest=0;if($('sagMenu'))$('sagMenu').style.display='none';document.querySelectorAll('[data-fail]').forEach(b=>b.classList.remove('active'));log('Failures reset','ok');};
 function setMaint(f,c){S.filterMaint=f;S.clMaint=c;S.autoFilter=f!=='none';S.autoCl=c!=='none';if($('filterMaint'))$('filterMaint').value=f;if($('clMaint'))$('clMaint').value=c;}
@@ -1666,7 +1666,7 @@ function renderCalc(knob,tgt,calcId,btnId,store,pump){
    `<div style="color:var(--mut)">${lang==='es'?'Agua':'Water'} <b style="color:var(--ink)">${Q.toLocaleString()} L/h</b> · ${lang==='es'?'bidón':'jug'} <b>${S.stockPct}%</b> → ${av.toFixed(0)} g/L · ${pb.toFixed(1)} bar → 100% = <b>${max100.toFixed(1)} L/h</b></div>`+
    `<div style="margin-top:4px;padding:6px 8px;background:#12202c;border-radius:8px">`+
     `<div>${tgt.toFixed(1)} × ${Q.toLocaleString()} ÷ (${av.toFixed(0)}×1000) = <b>${need.toFixed(3)} L/h</b> → ${lang==='es'?'perilla':'knob'} = <b style="color:${lin?'#e2504a':'#2fbf71'}">${needPct.toFixed(1)}%</b></div>`+
-    (lin?`<div style="color:#e2504a">${lang==='es'?'debajo de 10% — zona no lineal / no fiable (ficha)':'below 10% — non-linear / unreliable zone (datasheet)'}</div>`:'')+
+    (lin?`<div style="color:#e2504a">⚠ ${lang==='es'?'debajo de 10% — zona no lineal / no fiable (ficha)':'below 10% — non-linear / unreliable zone (datasheet)'}</div>`:'')+
    `</div>`+
    `<div style="margin-top:4px">${alab}: <b style="color:${clState(actual)[1]}">${actual.toFixed(2)} mg/L</b>${actual>1.5?' <span style="color:#e2504a">'+(lang==='es'?'(exceso)':'(over)')+'</span>':actual<0.2?' <span style="color:#4aa3e2">'+(lang==='es'?'(bajo)':'(under)')+'</span>':''}</div>`;
 }
@@ -1679,8 +1679,8 @@ function pumpRender(){
 }
 
 S.expand=null;S.zoomWin=null;
-document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{S.expand=b.dataset.expand;S.zoomWin=null;S._prevPaused=S.paused;S.paused=true;{const pb=$('btnPause');if(pb)pb.textContent=T2('Resume','Seguir');}$('bigTitle').textContent=b.dataset.expand==='cl'?T2('Chlorine at the tap (mg/L, log)','Cloro en la llave (mg/L, log)'):b.dataset.expand==='ph'?T2('pH at the tap over time','pH en la llave'):T2('Water: usage vs rain (L/h)','Agua: consumo vs lluvia (L/h)');$('bigOverlay').style.display='flex';});
-$('bigClose').onclick=()=>{S.expand=null;S.zoomWin=null;$('bigOverlay').style.display='none';S.paused=!!S._prevPaused;{const pb=$('btnPause');if(pb)pb.textContent=S.paused?T2('Resume','Seguir'):T2('Pause','Pausa');}};
+document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{S.expand=b.dataset.expand;S.zoomWin=null;S._prevPaused=S.paused;S.paused=true;{const pb=$('btnPause');if(pb)pb.textContent=T2('▶ Resume','▶ Seguir');}$('bigTitle').textContent=b.dataset.expand==='cl'?T2('Chlorine at the tap (mg/L, log)','Cloro en la llave (mg/L, log)'):b.dataset.expand==='ph'?T2('pH at the tap over time','pH en la llave'):T2('Water: usage vs rain (L/h)','Agua: consumo vs lluvia (L/h)');$('bigOverlay').style.display='flex';});
+$('bigClose').onclick=()=>{S.expand=null;S.zoomWin=null;$('bigOverlay').style.display='none';S.paused=!!S._prevPaused;{const pb=$('btnPause');if(pb)pb.textContent=S.paused?T2('▶ Resume','▶ Seguir'):T2('⏸ Pause','⏸ Pausa');}};
 (function(){const cv=$('bigChart');if(!cv)return;
   const full=()=>{const t0=(S.tStart||0);return {t0,t1:Math.max(t0+0.5,S.t)};};
   cv.addEventListener('wheel',e=>{e.preventDefault();const f=full(),fs=f.t1-f.t0,w=S.zoomWin||f,r=cv.getBoundingClientRect();const fx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));const ct=w.t0+(w.t1-w.t0)*fx;let span=(w.t1-w.t0)*(e.deltaY<0?0.8:1.25);span=Math.max(Math.min(0.2,fs),Math.min(fs,span));let t0=ct-span*fx,t1=t0+span;if(t0<f.t0){t0=f.t0;t1=f.t0+span;}if(t1>f.t1){t1=f.t1;t0=f.t1-span;}if(t0<f.t0)t0=f.t0;S.zoomWin=(span>=fs-1e-6)?null:{t0,t1};},{passive:false});
@@ -1698,7 +1698,7 @@ window.addEventListener('keydown',e=>{
   if(tag==='input'||tag==='select'||tag==='textarea')return;
   const menuOpen=$('startMenu')&&$('startMenu').style.display!=='none'&&$('startMenu').style.display!=='';
   const teachOpen=$('teachOverlay')&&$('teachOverlay').style.display==='flex';
-  if(e.code==='Space'||e.key===' '){e.preventDefault();if(menuOpen||teachOpen)return;S.paused=!S.paused;const b=$('btnPause');if(b)b.textContent=S.paused?T2('Resume','Seguir'):T2('Pause','Pausa');return;}
+  if(e.code==='Space'||e.key===' '){e.preventDefault();if(menuOpen||teachOpen)return;S.paused=!S.paused;const b=$('btnPause');if(b)b.textContent=S.paused?T2('▶ Resume','▶ Seguir'):T2('⏸ Pause','⏸ Pausa');return;}
   if(e.shiftKey&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();const spd=$('spd');if(!spd)return;let v=+spd.value+(e.code==='ArrowRight'?6:-6);v=Math.max(0,Math.min(100,v));spd.value=v;S.tc=tcFromSlider(v);$('spdV').textContent=tcLabel(S.tc);showSpeedPop(e.code==='ArrowRight'?1:-1,tcLabel(S.tc));}
 });
 
@@ -1767,7 +1767,7 @@ $('startPlay').onclick=()=>{
   if($('wxCDMX')){$('wxCDMX').checked=(S.rainMode==='year');if($('wxVal'))$('wxVal').textContent=(S.rainMode==='year')?'CDMX':(S.rainMode==='on'?String(S.rainInt)+'mm':'sun');if($('wxSlider'))$('wxSlider').disabled=(S.rainMode==='year');}
   const v=S.tc<=1?0:Math.round(100*Math.log(S.tc)/Math.log(604800));$('spd').value=v;$('spdV').textContent=tcLabel(S.tc);
   renderHouse();buildScene();
-  $('startMenu').style.display='none';S.paused=false;$('btnPause').textContent=T2('Pause','Pausa');
+  $('startMenu').style.display='none';S.paused=false;$('btnPause').textContent=T2('⏸ Pause','⏸ Pausa');
 };
 $('startMenu').style.display='flex';document.querySelector('.preset[data-preset="smallhome"]').classList.add('sel');
 function startCfg(){return (_preset==='custom')?{site:$('cSite').value,roof:+$('cRoof').value,occ:+$('cOcc').value,sett:+$('cSett').value,storeType:$('cStoreType').value,store:+$('cStoreSize').value}:PRESETS[_preset];}
@@ -1788,12 +1788,12 @@ function updateStartCalc(){
   h.push('<div style="color:var(--mut)">'+(es?'Consumo':'Use')+' <b style="color:var(--ink)">'+D.toLocaleString()+' L/'+(es?'día':'day')+'</b> · '+(es?'recambio':'turnover')+' — '+(es?'sedim.':'settling')+' <b>'+dd(tauS)+'</b> · '+(es?'tratada':'treated')+' <b>'+dd(tauT)+'</b></div>');
   h.push('<div style="margin-top:4px;color:var(--mut)">'+(es?'Perilla':'Knob')+' % = (C · Q) ÷ ('+(es?'cloro disp.':'avail. Cl')+' '+av.toFixed(0)+' g/L × 1000 × '+F.toFixed(1)+' L/h) × 100 &nbsp;<span style="opacity:.65">Q = '+Q.toLocaleString()+' L/h</span></div>');
   h.push('<div style="margin-top:6px;display:flex;gap:14px;flex-wrap:wrap">'+
-    '<div style="flex:1;min-width:150px"><b style="color:#ff8f5e">'+(es?'Bomba 1 · sedimentación':'Pump 1 · settling')+'</b><br>'+(es?'objetivo':'target')+' <b>'+C1.toFixed(2)+' mg/L</b>'+capTag(cap1)+' → <b style="color:'+(lin1?'#e2504a':'#2fbf71')+'">'+k1.toFixed(1)+'%</b>'+'</div>'+
-    '<div style="flex:1;min-width:150px"><b style="color:#d14d78">'+(es?'Bomba 2 · llave':'Pump 2 · tap')+'</b><br>'+(es?'objetivo':'target')+' <b>'+C2.toFixed(2)+' mg/L</b>'+capTag(cap2)+' → <b style="color:'+(lin2?'#e2504a':'#2fbf71')+'">'+k2.toFixed(1)+'%</b>'+'</div></div>');
-  if(cap1||cap2) h.push('<div style="margin-top:5px;color:#e2504a">'+(es?'El agua se guarda tanto que ni la dosis máxima segura (1.5 mg/L) mantiene el residual — la perilla sola no puede compensar.':'Water sits so long that even the max safe dose (1.5 mg/L) can\'t hold a residual — the open-loop knob alone can\'t compensate.')+'</div>');
-  if(lin1||lin2) h.push('<div style="margin-top:5px;color:#e2504a">'+(es?'Debajo de ~10% la bomba pierde linealidad (ficha): diluye el bidón para subir el ajuste.':'Below ~10% the pump loses linearity (datasheet): dilute the jug to raise the setting.')+'</div>');
+    '<div style="flex:1;min-width:150px"><b style="color:#ff8f5e">'+(es?'Bomba 1 · sedimentación':'Pump 1 · settling')+'</b><br>'+(es?'objetivo':'target')+' <b>'+C1.toFixed(2)+' mg/L</b>'+capTag(cap1)+' → <b style="color:'+(lin1?'#e2504a':'#2fbf71')+'">'+k1.toFixed(1)+'%</b>'+(lin1?' ⚠':'')+'</div>'+
+    '<div style="flex:1;min-width:150px"><b style="color:#d14d78">'+(es?'Bomba 2 · llave':'Pump 2 · tap')+'</b><br>'+(es?'objetivo':'target')+' <b>'+C2.toFixed(2)+' mg/L</b>'+capTag(cap2)+' → <b style="color:'+(lin2?'#e2504a':'#2fbf71')+'">'+k2.toFixed(1)+'%</b>'+(lin2?' ⚠':'')+'</div></div>');
+  if(cap1||cap2) h.push('<div style="margin-top:5px;color:#e2504a">⚠ '+(es?'El agua se guarda tanto que ni la dosis máxima segura (1.5 mg/L) mantiene el residual — la perilla sola no puede compensar.':'Water sits so long that even the max safe dose (1.5 mg/L) can\'t hold a residual — the open-loop knob alone can\'t compensate.')+'</div>');
+  if(lin1||lin2) h.push('<div style="margin-top:5px;color:#e2504a">⚠ '+(es?'Debajo de ~10% la bomba pierde linealidad (ficha): diluye el bidón para subir el ajuste.':'Below ~10% the pump loses linearity (datasheet): dilute the jug to raise the setting.')+'</div>');
   el.innerHTML=h.join('');
-  const bt=$('setBothKnobs'); if(bt) bt.textContent=(es?'Poner perillas: P1 '+k1.toFixed(1)+'% · P2 '+k2.toFixed(1)+'%':'Set knobs: P1 '+k1.toFixed(1)+'% · P2 '+k2.toFixed(1)+'%');
+  const bt=$('setBothKnobs'); if(bt) bt.textContent=(es?'⚙ Poner perillas: P1 '+k1.toFixed(1)+'% · P2 '+k2.toFixed(1)+'%':'⚙ Set knobs: P1 '+k1.toFixed(1)+'% · P2 '+k2.toFixed(1)+'%');
 }
 function drawMenuKnobs(){drawKnob('knobSvgS1',S.knob1,'#ff8f5e');drawSeg7('segSvgS1',fmtKnob(S.knob1),'#ff8f5e');drawKnob('knobSvgS2',S.knob2,'#d14d78');drawSeg7('segSvgS2',fmtKnob(S.knob2),'#d14d78');}
 setupKnob('knobSvgS1',v=>{S.knob1=v;drawMenuKnobs();});setupKnob('knobSvgS2',v=>{S.knob2=v;drawMenuKnobs();});
