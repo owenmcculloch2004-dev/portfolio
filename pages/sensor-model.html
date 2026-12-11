@@ -1,0 +1,560 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><title>Sensor model</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* embed for the portfolio: only the exploded 3D view and the side cut show */
+html,body{background:#ffffff!important}
+.wrap{max-width:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.stage{display:contents}
+.stage>div+div,.steps,.cap,.ctl,#species,.parts,.ghead,.real{display:none!important}
+.stage>div{padding:6px;border:0}
+.sec{margin:0}.hw{display:block}.hwfig{border:0;padding:6px}
+@media (max-width:700px){.wrap{grid-template-columns:1fr}}
+</style>
+<style>
+/* Layout: one big guided stage. 3D exploded sensor on the left, live gauge graph on the right, numbered steps and one caption underneath. Square corners only. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --ink:#0f1a24; --muted:#4a5866; --line:#c3ccd5;
+  --metal:#9aa7b4; --metal-dk:#5a6977; --o:#c2410c; --n2:#0b7a70; --sig:#1d4ed8; --glow:#e89a00; --hi:#1d4ed8;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1117; --panel:#131b24; --ink:#e8eef4; --muted:#a4b3c2; --line:#2a3847;
+  --metal:#4f5e6d; --metal-dk:#8798a9; --o:#fb923c; --n2:#2dd4bf; --sig:#6ea0ff; --glow:#fbbf24; --hi:#7fb0ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1117; --panel:#131b24; --ink:#e8eef4; --muted:#a4b3c2; --line:#2a3847;
+  --metal:#4f5e6d; --metal-dk:#8798a9; --o:#fb923c; --n2:#2dd4bf; --sig:#6ea0ff; --glow:#fbbf24; --hi:#7fb0ff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:18px;padding-block:24px 40px;display:grid;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.1;margin:2px 0 0;text-wrap:balance}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:2px;display:grid;grid-template-columns:1.25fr 1fr;min-width:0}
+.stage>div{min-width:0;padding:12px}
+.stage>div+div{border-left:1px solid var(--line)}
+@media (max-width:880px){.stage{grid-template-columns:1fr}.stage>div+div{border-left:0;border-top:1px solid var(--line)}}
+canvas{display:block;width:100%;max-width:100%}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ghead h2{font-family:var(--f-display);font-size:16px;margin:0}
+.ghead span{font-size:12.5px;color:var(--muted)}
+.real{font-size:13.5px;color:var(--muted);margin-top:6px}
+.real b{color:var(--ink);font-weight:600;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps button{font:500 13px var(--f-body);text-align:left;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:8px 10px;cursor:pointer;display:grid;gap:0;position:relative;overflow:hidden}
+.steps button .n{font-family:var(--f-mono);font-size:11px}
+.steps button .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--hi);width:0}
+.steps button[aria-current=step]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.cap{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--hi);border-radius:2px;padding:14px 16px;display:grid;gap:4px}
+.cap h3{margin:0;font-family:var(--f-display);font-size:20px}
+.cap p{margin:0;font-size:17px;max-width:75ch}
+.ctl{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:14px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:12px 14px}
+@media (max-width:880px){.ctl{grid-template-columns:1fr}}
+.row{display:grid;gap:2px;min-width:0}
+.row label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:500}
+.row output{font-family:var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--sig)}
+.pb{display:flex;gap:6px}
+.pb button{font:500 13px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:2px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.foot{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.foot a{color:var(--sig)}
+.sec{display:grid;gap:12px;margin-top:10px}
+.sechead{display:grid;gap:4px}
+.sechead h2{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,3vw,28px);margin:0;text-wrap:balance}
+.sechead p{margin:0;max-width:80ch;font-size:15.5px}
+.hw{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
+@media (max-width:880px){.hw{grid-template-columns:1fr}}
+.hwfig,.spfig{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:12px;min-width:0;display:grid;gap:8px}
+.parts{display:grid;gap:4px}
+.parts button{display:grid;grid-template-columns:7.5em 1fr;gap:10px;text-align:left;font:400 13.5px/1.4 var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:7px 10px;cursor:pointer}
+.parts button b{font-family:var(--f-mono);font-weight:600;font-size:12.5px;color:var(--muted)}
+.parts button[data-on]{border-color:var(--hi);box-shadow:inset 4px 0 0 var(--hi)}
+.parts button[data-on] b{color:var(--hi)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px;color:var(--muted)}
+.figs div{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:7px 10px}
+.figs b{color:var(--ink);font-family:var(--f-mono);font-weight:600}
+@media (max-width:700px){.figs{grid-template-columns:1fr 1fr}}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:880px){.sp{grid-template-columns:1fr}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:500px){.row2{grid-template-columns:1fr}}
+.small{font-size:12.5px;color:var(--muted);margin:0;max-width:110ch}
+.fitout{margin:0;font-size:14px}
+.fitout b{color:var(--hi)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jump a{font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:5px 10px}
+.jump a:hover{border-color:var(--ink)}
+</style>
+<script>window.__PH={"key": "", "host": "https://us.i.posthog.com", "version": "1796994759-adfa"};</script><script src="../js/track.js" defer></script>
+</head><body>
+
+<div class="wrap">
+
+  <div class="stage" id="walk">
+    <div><canvas id="v3" height="470" aria-label="Exploded 3D view of the sensor with air particles"></canvas></div>
+    <div>
+      <div class="ghead"><h2>Pressure gauge reading</h2><span>last 2 s = one turn · dashed lines = where spikes sit with no wind</span></div>
+      <canvas id="gr" height="330" aria-label="Live gauge pressure graph with four spikes per turn"></canvas>
+      <div class="real" id="real"></div>
+    </div>
+  </div>
+
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <div class="cap" aria-live="polite"><h3 id="capT"></h3><p id="capP"></p></div>
+
+  <div class="ctl">
+    <div class="pb"><button type="button" id="play">Pause</button><button type="button" id="restart">Restart</button></div>
+    <div class="row"><label for="wd">Side wind <output id="wdo"></output></label><input id="wd" type="range" min="-300" max="300" step="10" value="0"></div>
+    <div class="row"><label for="tk">Air temperature <output id="tko"></output></label><input id="tk" type="range" min="600" max="1600" step="20" value="1000"></div>
+    <div class="row"><label for="dn">Air density <output id="dno"></output></label><input id="dn" type="range" min="0.3" max="2" step="0.05" value="1"></div>
+  </div>
+
+    <section class="sec" id="hardware">
+    
+    <div class="hw">
+      <div class="hwfig"><canvas id="xs" height="430" aria-label="Side cross-section of the sensor with patent reference numerals"></canvas>
+        </div>
+      <div class="parts" id="parts">
+        <button type="button" data-p="lid"><b>301 · 814</b><span><strong>Lid with slits</strong> (prototype calls it the outer aperture). Fixed, faces the ram flow.</span></button>
+        <button type="button" data-p="slit"><b>304</b><span><strong>Four slits</strong> A B C D, 90° apart. Each lets one thin beam through.</span></button>
+        <button type="button" data-p="gap"><b>—</b><span><strong>Beam height</strong>, the gap between the slits and the spinning plate. Wind drifts the beam sideways across this gap.</span></button>
+        <button type="button" data-p="plate"><b>303 · 806</b><span><strong>Aperture plate</strong> with its gear rim. Spins once every 2 s.</span></button>
+        <button type="button" data-p="hole"><b>306</b><span><strong>Aperture opening</strong>, the one hole, offset from center. In this cut it only shows up as it passes under A or C.</span></button>
+        <button type="button" data-p="drive"><b>804 · 314 · 810</b><span><strong>Spur gear and brushless DC motor with gearbox</strong> that turn the plate.</span></button>
+        <button type="button" data-p="cover"><b>302 · 812</b><span><strong>Gear cover</strong> over the drive.</span></button>
+        <button type="button" data-p="home"><b>—</b><span><strong>Home indicator</strong>. Marks where the plate is in its turn so each spike can be matched to its slit. Mentioned, not numbered.</span></button>
+        <button type="button" data-p="outer"><b>308</b><span><strong>Outer chamber</strong> under the plate. Each puff lands here first.</span></button>
+        <button type="button" data-p="inner"><b>310</b><span><strong>Inner chamber</strong>. Gas leaks in from the outer chamber and this is where pressure is read.</span></button>
+        <button type="button" data-p="gauge"><b>312 · 808</b><span><strong>Ion gauge</strong>. Turns gas pressure into a current. Type and model not stated in the patent.</span></button>
+        <button type="button" data-p="base"><b>802</b><span><strong>Sensor base</strong> holding all of it. Whole unit sized for a 10 cm CubeSat.</span></button>
+      </div>
+    </div>
+    </section>
+
+  <section class="sec" id="species">
+    
+    <div class="sp">
+      <div class="spfig"><canvas id="ch" height="330" aria-label="Particles leaking between the outer and inner chamber after a puff"></canvas>
+        </div>
+      <div class="spfig"><canvas id="cv" height="330" aria-label="Gauge response split into oxygen and nitrogen parts with a fitted curve"></canvas>
+        <div class="row2">
+          <div class="row"><label for="sfo">True oxygen share <output id="sfoo"></output></label><input id="sfo" type="range" min="30" max="98" step="1" value="85"></div>
+          <div class="row"><label for="stk">Temperature <output id="stko"></output></label><input id="stk" type="range" min="600" max="1600" step="20" value="1000"></div>
+        </div>
+        <p class="fitout" id="fitout"></p>
+      </div>
+    </div>
+    
+  </section>
+
+  </div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const STEPS=[
+ {t:'Air hits the sensor',p:'The satellite moves at 7.6 km/s, so the thin air up there hits the front of the sensor like rain hitting a roof.',hi:'ram',wind:0,temp:1000,dens:1},
+ {t:'Four slots make four beams',p:'A fixed lid has four slots, A B C and D. Air that hits a slot goes through as a thin beam and lands on the plate underneath.',hi:'lid',wind:0,temp:1000,dens:1},
+ {t:'One spinning hole',p:'The plate has one hole and spins once every 2 seconds. When the hole passes under a beam, a puff of air drops into the pressure gauge and the graph spikes. Four slots, four spikes per turn.',hi:'hole',wind:0,temp:1000,dens:1},
+ {t:'Wind moves the spikes',p:'A side wind tilts every beam so it lands off to the side. Now the hole reaches beam A early and beam C late, while B and D stay on time. That timing difference is the wind measurement.',hi:'wind',wind:200,temp:1000,dens:1},
+ {t:'Shape and height',p:'Hotter air spreads each beam wider, so the spikes get wider. More air makes taller spikes. Oxygen atoms are lighter than nitrogen and spread more, so the spike shape also gives the oxygen to nitrogen mix.',hi:'shape',wind:200,temp:1500,dens:1.6},
+ {t:'Try it',p:'Move the sliders. Watch where the beams land on the plate and how the spikes move against the dashed lines, which mark where they sit with no wind.',hi:'none'}
+];
+const DUR=10;
+let step=0, stepT=0, auto=true, play=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P={wind:0,temp:1000,dens:1,fO:0.85}; // current (smoothed)
+const U={wind:0,temp:1000,dens:1};          // user sliders
+
+// steps UI
+const nav=$('steps');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="n">${i+1}</span>${s.t}<i class="bar"></i>`;b.onclick=()=>{go(i);auto=i<STEPS.length-1;};nav.appendChild(b);});
+function go(i){step=i;stepT=0;[...nav.children].forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.querySelector('.bar').style.width=j<i?'100%':'0';});
+  $('capT').textContent=`${i+1}. ${STEPS[i].t}`;$('capP').textContent=STEPS[i].p;
+  if(i===STEPS.length-1){U.wind=+$('wd').value;U.temp=+$('tk').value;U.dens=+$('dn').value;}}
+$('play').onclick=()=>{play=!play;$('play').textContent=play?'Pause':'Play';last=performance.now();};
+$('restart').onclick=()=>{auto=true;go(0);if(!play){play=true;$('play').textContent='Pause';}};
+['wd','tk','dn'].forEach(id=>$(id).addEventListener('input',()=>{U.wind=+$('wd').value;U.temp=+$('tk').value;U.dens=+$('dn').value;auto=false;if(step!==STEPS.length-1)go(STEPS.length-1);labels();}));
+function labels(){$('wdo').textContent=(U.wind>0?'+':U.wind<0?'−':'')+Math.abs(U.wind)+' m/s';$('tko').textContent=U.temp+' K';$('dno').textContent=U.dens.toFixed(2)+'×';}
+function target(){const s=STEPS[step];return s.wind===undefined?U:{wind:s.wind,temp:s.temp,dens:s.dens};}
+
+// ---------- model ----------
+const TURN=2.0, OMEGA=2*Math.PI/TURN, SPEED=0.32;          // sim seconds per turn, playback speed
+const R=1, LZ=1.7, HOLE_U=0.16, HOLE_V=0.085, SLOT_L=0.30, SLOT_W=0.06;
+const SL=[{id:'A',phi:Math.PI/2},{id:'B',phi:Math.PI},{id:'C',phi:1.5*Math.PI},{id:'D',phi:0}];
+const VRAM=7600, EXW=5; // visual wind exaggeration (20x angle vs assumed real geometry)
+const wrap=x=>{x=(x+Math.PI)%(2*Math.PI);if(x<0)x+=2*Math.PI;return x-Math.PI;};
+const vth=(T,m)=>Math.sqrt(1.380649e-23*T/(m*1.66054e-27));
+const tilt=()=>P.wind/VRAM*EXW;               // lateral units per unit drop (x direction)
+const spreadS=m=>LZ*vth(P.temp,m)/VRAM*0.9;   // visual lateral sigma at the plate
+function landAngle(k){const sl=SL[k],d=LZ*tilt(),tg=-Math.sin(sl.phi);return sl.phi+d*tg/R;}
+function signalAt(th){let s=0;const w0=0.07;
+  for(let k=0;k<4;k++){const a=wrap(th-landAngle(k))*R;
+    for(const [f,m] of [[P.fO,16],[1-P.fO,28]]){const sg=Math.hypot(spreadS(m),w0);s+=f*Math.exp(-0.5*(a/sg)**2)*(w0/sg);}}
+  return s*P.dens;}
+
+// ---------- canvas setup ----------
+let col={};
+function readCol(){const cs=getComputedStyle(document.documentElement);['bg','panel','ink','muted','line','metal','metal-dk','o','n2','sig','glow','hi'].forEach(k=>col[k]=cs.getPropertyValue('--'+k).trim());}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readCol);
+new MutationObserver(readCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const cv={};['v3','gr'].forEach(id=>{const c=$(id);cv[id]={c,x:c.getContext('2d'),w:300,h:+c.getAttribute('height')};});
+function size(){const d=window.devicePixelRatio||1;for(const k in cv){const o=cv[k],w=o.c.clientWidth||300;o.w=w;o.c.width=Math.round(w*d);o.c.height=Math.round(o.h*d);o.c.style.height=o.h+'px';o.x.setTransform(d,0,0,d,0,0);}}
+new ResizeObserver(size).observe(document.querySelector('.wrap'));
+function rgba(hex,a){if(!hex||hex[0]!=='#')return hex;let h=hex.slice(1);if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+const F=(s,w=400)=>`${w} ${s}px "IBM Plex Mono", ui-monospace, monospace`;
+const FB=(s,w=600)=>`${w} ${s}px "IBM Plex Sans", "Segoe UI", Arial, sans-serif`;
+
+// ---------- 3D projection ----------
+const AZ=-0.62, EL=0.36;
+let S3={cx:0,cy:0,s:60};
+function pr(x,y,z){const xr=x*Math.cos(AZ)-y*Math.sin(AZ),yr=x*Math.sin(AZ)+y*Math.cos(AZ);
+  return [S3.cx+xr*S3.s, S3.cy-(z*Math.cos(EL)+yr*Math.sin(EL))*S3.s];}
+function poly(g,pts,fill,stroke,lw){g.beginPath();pts.forEach((p,i)=>{const q=pr(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1;g.stroke();}}
+function rectAt(phi,r0,r1,hw,z){const c=Math.cos(phi),s=Math.sin(phi),tx=-s,ty=c;
+  return [[r0*c+tx*hw,r0*s+ty*hw,z],[r1*c+tx*hw,r1*s+ty*hw,z],[r1*c-tx*hw,r1*s-ty*hw,z],[r0*c-tx*hw,r0*s-ty*hw,z]];}
+
+// ---------- particles ----------
+const parts=[];
+function gauss(){return Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(2*Math.PI*Math.random());}
+function spawnRain(n){for(let i=0;i<n;i++)parts.push({x:(Math.random()*2-1)*1.5,y:(Math.random()*2-1)*1.5,z:3.3+Math.random()*0.3,sx:tilt(),sy:0,o:Math.random()<P.fO,st:'rain',life:1});}
+function spawnBeam(n){for(let i=0;i<n;i++){const k=Math.floor(Math.random()*4),sl=SL[k],r=R-SLOT_L/2+Math.random()*SLOT_L,t=(Math.random()*2-1)*SLOT_W;
+  const c=Math.cos(sl.phi),s=Math.sin(sl.phi);const o=Math.random()<P.fO;const sp=spreadS(o?16:28)/LZ;
+  parts.push({x:r*c-s*t,y:r*s+c*t,z:LZ,sx:tilt()+gauss()*sp,sy:gauss()*sp,o,st:'beam',life:1});}}
+let gaugeLvl=0, flash=0;
+function stepParts(dt,th){
+  const fall=4.2*dt;
+  for(const p of parts){
+    if(p.st==='rain'||p.st==='beam'){const nz=p.z-fall;p.x+=p.sx*fall;p.y+=p.sy*fall;p.z=nz;
+      if(p.st==='rain'&&p.z<=LZ){p.z=LZ;p.st='dead';}
+      if(p.st==='beam'&&p.z<=0){p.z=0;const cx=R*Math.cos(th),cy=R*Math.sin(th),dx=p.x-cx,dy=p.y-cy;
+        const u=dx*Math.cos(th)+dy*Math.sin(th),v=-dx*Math.sin(th)+dy*Math.cos(th);
+        if(Math.abs(u)<HOLE_U&&Math.abs(v)<HOLE_V){p.st='in';flash=1;}else{p.st='land';p.life=1.2;}}}
+    else if(p.st==='in'){p.z-=fall*0.7;p.x+=(0-p.x)*0.06;p.y+=(0-p.y)*0.06;if(p.z<-1.25){p.life=0;gaugeLvl=Math.min(1,gaugeLvl+0.02);}}
+    else{p.life-=dt*(p.st==='land'?0.9:2.5);}
+  }
+  for(let i=parts.length-1;i>=0;i--)if(parts[i].life<=0)parts.splice(i,1);
+  if(parts.length>2600)parts.splice(0,parts.length-2600);
+}
+
+// ---------- 3D draw ----------
+function callout(g,x,y,ty,txt,on){const W=cv.v3.w,sm=W<560;g.font=FB(sm?11:(on?14:13),on?700:500);const tw=g.measureText(txt).width,tx=W-tw-8;
+  g.strokeStyle=on?col.hi:rgba(col.muted,.6);g.lineWidth=on?2:1;g.beginPath();g.moveTo(x,y);g.lineTo(tx-5,ty);g.stroke();
+  g.fillStyle=on?col.hi:col.muted;g.fillRect(x-3,y-3,6,6);g.textAlign='left';g.fillStyle=on?col.ink:col.muted;g.fillText(txt,tx,ty+4);}
+function draw3D(th,sigNow){
+  const o=cv.v3,g=o.x,W=o.w,H=o.h;g.clearRect(0,0,W,H);
+  S3.s=Math.min(W/(W<560?6.2:5.4),H/5.6);S3.cx=W*(W<560?0.40:0.45);S3.cy=H*0.60;
+  const hi=STEPS[step].hi;
+  // gauge box + chamber (back)
+  const box=(h,z0,z1,fill,stroke)=>{const c=[[-h,-h],[h,-h],[h,h],[-h,h]];
+    poly(g,c.map(q=>[q[0],q[1],z0]),fill,stroke);[[0,1],[1,2],[2,3],[3,0]].forEach(([a,b])=>poly(g,[[c[a][0],c[a][1],z0],[c[b][0],c[b][1],z0],[c[b][0],c[b][1],z1],[c[a][0],c[a][1],z1]],fill,stroke));};
+  box(1.35,-0.95,-0.12,rgba(col.metal,.08),rgba(col.muted,.45));
+  // gauge
+  const gz0=-1.95,gz1=-1.2,gh=0.42;box(gh,gz0,gz1,rgba(col.metal,.25),col['metal-dk']);
+  const lv=gz0+(gz1-gz0)*Math.min(1,gaugeLvl);
+  poly(g,[[-gh,-gh,lv],[gh,-gh,lv],[gh,-gh,gz0],[-gh,-gh,gz0]],rgba(col.sig,.75));
+  poly(g,[[gh,-gh,lv],[gh,gh,lv],[gh,gh,gz0],[gh,-gh,gz0]],rgba(col.sig,.55));
+  // disk
+  const ring=[];for(let i=0;i<72;i++){const a=i/72*2*Math.PI;ring.push([1.32*Math.cos(a),1.32*Math.sin(a),0]);}
+  poly(g,ring,rgba(col['metal-dk'],.55),col['metal-dk'],1.5);
+  for(let k=0;k<6;k++){const a=th+k*Math.PI/3+Math.PI/6;const p0=pr(0.25*Math.cos(a),0.25*Math.sin(a),0),p1=pr(0.6*Math.cos(a),0.6*Math.sin(a),0);g.strokeStyle=rgba(col.panel,.55);g.lineWidth=2;g.beginPath();g.moveTo(...p0);g.lineTo(...p1);g.stroke();}
+  // landing patches
+  for(let k=0;k<4;k++){const a=landAngle(k),sg=(P.fO*spreadS(16)+(1-P.fO)*spreadS(28));
+    for(let j=3;j>=1;j--)poly(g,rectAt(a,R-SLOT_L/2-0.04,R+SLOT_L/2+0.04,SLOT_W+sg*j*0.8,0),rgba(P.fO>.5?col.o:col.n2,.09));}
+  // hole
+  const on=Math.min(1,sigNow/(P.dens*1.0));
+  if(on>0.08){g.shadowColor=col.glow;g.shadowBlur=24*on;}
+  poly(g,rectAt(th,R-HOLE_U,R+HOLE_U,HOLE_V,0),on>0.08?rgba(col.glow,.4+.6*on):col.bg,col.ink,1.6);g.shadowBlur=0;
+  // particles below lid
+  const dot=(p,a)=>{const q=pr(p.x,p.y,p.z);g.fillStyle=rgba(p.o?col.o:col.n2,a);g.fillRect(q[0]-1.6,q[1]-1.6,3.2,3.2);};
+  for(const p of parts)if(p.z<LZ-0.001||p.st==='land')dot(p,Math.max(0,Math.min(1,p.life))*(p.st==='land'?0.55:0.95));
+  // lid
+  const L=1.5,lt=0.08;const top=[[-L,-L,LZ],[L,-L,LZ],[L,L,LZ],[-L,L,LZ]];
+  poly(g,[[-L,-L,LZ-lt],[L,-L,LZ-lt],[L,-L,LZ],[-L,-L,LZ]],rgba(col['metal-dk'],.9));
+  poly(g,[[L,-L,LZ-lt],[L,L,LZ-lt],[L,L,LZ],[L,-L,LZ]],rgba(col['metal-dk'],.75));
+  poly(g,top,rgba(col.metal,.88),hi==='lid'?col.hi:col['metal-dk'],hi==='lid'?2.5:1.2);
+  SL.forEach((sl,k)=>{poly(g,rectAt(sl.phi,R-SLOT_L/2,R+SLOT_L/2,SLOT_W,LZ),col.bg,col.ink,1.2);
+    const q=pr(1.27*Math.cos(sl.phi),1.27*Math.sin(sl.phi),LZ);g.font=FB(14,700);g.fillStyle=col.ink;g.textAlign='center';g.fillText(sl.id,q[0],q[1]+5);});
+  // particles above lid
+  for(const p of parts)if(p.z>=LZ-0.001&&p.st!=='land')dot(p,p.st==='dead'?Math.max(0,p.life)*0.5:0.9);
+  // wind arrow
+  if(Math.abs(P.wind)>5){const len=P.wind/300*1.3,z=3.0,y=-1.7;const a0=pr(-len/2,y,z),a1=pr(len/2,y,z);
+    g.strokeStyle=col.sig;g.fillStyle=col.sig;g.lineWidth=3;g.beginPath();g.moveTo(...a0);g.lineTo(...a1);g.stroke();
+    const ang=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]);g.beginPath();g.moveTo(...a1);g.lineTo(a1[0]-11*Math.cos(ang-.45),a1[1]-11*Math.sin(ang-.45));g.lineTo(a1[0]-11*Math.cos(ang+.45),a1[1]-11*Math.sin(ang+.45));g.closePath();g.fill();
+    g.font=FB(13,700);g.textAlign='center';g.fillText('side wind',(a0[0]+a1[0])/2,Math.min(a0[1],a1[1])-10);}
+  // callouts
+  const c1=pr(0.9,1.2,3.2),c2=pr(1.5,0.3,LZ),c3=pr(1.32*Math.cos(-0.3),1.32*Math.sin(-0.3),0),c4=pr(gh,0,(gz0+gz1)/2);
+  callout(g,c1[0],c1[1],26,'Air in at 7.6 km/s',hi==='ram');
+  callout(g,c2[0],c2[1],c2[1]-6,'Fixed lid, 4 slots',hi==='lid'||hi==='wind');
+  callout(g,c3[0],c3[1],c3[1]+16,'Spinning plate, 1 hole',hi==='hole'||hi==='wind');
+  callout(g,c4[0],c4[1],c4[1]+10,'Pressure gauge',hi==='hole'||hi==='shape');
+}
+
+// ---------- graph ----------
+const hist=[];let simT=0;
+function drawGraph(){
+  const o=cv.gr,g=o.x,W=o.w,H=o.h;g.clearRect(0,0,W,H);
+  const l=16,r=10,t=34,b=26,pw=W-l-r,ph=H-t-b,t1=simT,t0=t1-TURN;
+  const X=s=>l+(s-t0)/TURN*pw;const yMax=2.3,Y=v=>t+ph-Math.min(v,yMax)/yMax*ph;
+  g.strokeStyle=col.line;g.lineWidth=1;g.beginPath();g.moveTo(l,t+ph);g.lineTo(l+pw,t+ph);g.stroke();
+  g.font=F(11);g.fillStyle=col.muted;g.textAlign='left';g.fillText('2 s ago',l,H-8);g.textAlign='right';g.fillText('now',l+pw,H-8);
+  // no-wind reference lines
+  const hi=STEPS[step].hi;
+  for(let k=0;k<4;k++){let n=Math.ceil((t0*OMEGA-SL[k].phi)/(2*Math.PI));for(;;n++){const tr=(SL[k].phi+2*Math.PI*n)/OMEGA;if(tr>t1)break;
+    const x=X(tr);g.setLineDash([4,4]);g.strokeStyle=rgba(col.muted,.7);g.beginPath();g.moveTo(x,t-6);g.lineTo(x,t+ph);g.stroke();g.setLineDash([]);
+    g.font=FB(14,700);g.fillStyle=col.ink;g.textAlign='center';g.fillText(SL[k].id,x,t-12);
+    // early / late arrow
+    const ta=(landAngle(k)+2*Math.PI*n)/OMEGA,xa=X(ta);
+    if(Math.abs(xa-x)>5&&(hi==='wind'||hi==='shape'||hi==='none')){const yy=t+10;g.strokeStyle=col.hi;g.fillStyle=col.hi;g.lineWidth=2;g.beginPath();g.moveTo(x,yy);g.lineTo(xa,yy);g.stroke();
+      const d=Math.sign(xa-x);g.beginPath();g.moveTo(xa,yy);g.lineTo(xa-7*d,yy-5);g.lineTo(xa-7*d,yy+5);g.closePath();g.fill();
+      g.font=FB(12,600);g.textAlign=d<0?'right':'left';g.fillText(d<0?'early':'late',xa+(d<0?-4:4),yy+4);}}}
+  // trace
+  g.strokeStyle=col.sig;g.lineWidth=2.2;g.beginPath();let f=true;
+  for(const [ts,v] of hist){if(ts<t0)continue;const x=X(ts),y=Y(v);f?g.moveTo(x,y):g.lineTo(x,y);f=false;}g.stroke();
+  // fill under
+  g.lineTo(X(t1),t+ph);g.lineTo(l,t+ph);g.closePath();g.fillStyle=rgba(col.sig,.10);g.fill();
+  // now marker
+  const last=hist[hist.length-1];if(last){g.fillStyle=col.glow;g.fillRect(X(t1)-4,Y(last[1])-4,8,8);}
+}
+function realText(){
+  const k=0.4/VRAM/Math.PI*1000; // ms of shift per m/s, assuming 8 mm gap / 20 mm track
+  const dtA=P.wind*k;
+  const wO=Math.hypot(0.4*vth(P.temp,16)/VRAM, 0.06)/Math.PI*1000*2.355, wN=Math.hypot(0.4*vth(P.temp,28)/VRAM,0.06)/Math.PI*1000*2.355;
+  const ms=x=>Math.abs(x).toFixed(1);
+  $('real').innerHTML=Math.abs(P.wind)<5
+   ? `With no wind the spikes are exactly 0.5 s apart. Real scale, each spike lasts about <b>${ms(P.fO*wO+(1-P.fO)*wN)} ms</b>.`
+   : `Real scale, slot A comes <b>${ms(dtA)} ms ${dtA>0?'early':'late'}</b> and slot C <b>${ms(dtA)} ms ${dtA>0?'late':'early'}</b>, so A to C is off by <b>${ms(2*dtA)} ms</b> for a <b>${Math.abs(Math.round(P.wind))} m/s</b> wind. Spikes last about <b>${ms(P.fO*wO+(1-P.fO)*wN)} ms</b>.`;
+}
+
+// ---------- loop ----------
+let last=performance.now(),th=0;
+function frame(now){
+  const dtr=Math.min(0.05,(now-last)/1000);last=now;
+  if(play){
+    // step timing
+    if(auto&&step<STEPS.length-1){stepT+=dtr;const bar=nav.children[step].querySelector('.bar');bar.style.width=Math.min(100,stepT/DUR*100)+'%';if(stepT>=DUR)go(step+1);}
+    const tg=target(),a=1-Math.exp(-dtr*1.6);P.wind+=(tg.wind-P.wind)*a;P.temp+=(tg.temp-P.temp)*a;P.dens+=(tg.dens-P.dens)*a;
+    const dts=dtr*SPEED,n=8;
+    for(let i=0;i<n;i++){simT+=dts/n;th=OMEGA*simT;hist.push([simT,signalAt(th)]);}
+    while(hist.length&&hist[0][0]<simT-TURN-0.05)hist.shift();
+    spawnRain(Math.round(60*dtr*P.dens*3));spawnBeam(Math.round(260*dtr*P.dens));
+    stepParts(dtr,th);
+    gaugeLvl+=(signalAt(th)/2.3-gaugeLvl)*Math.min(1,dtr*6);
+  }
+  const s=signalAt(th);
+  draw3D(th,s);drawGraph();realText();
+  requestAnimationFrame(frame);
+}
+readCol();labels();size();go(0);
+// warm up so the first frame is complete
+for(let i=0;i<300;i++){simT+=TURN/300;th=OMEGA*simT;hist.push([simT,signalAt(th)]);}
+for(let i=0;i<60;i++){spawnRain(3);spawnBeam(5);stepParts(1/60,th);}
+if(!play)$('play').textContent='Play';
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let col={};
+function readCol(){const cs=getComputedStyle(document.documentElement);['bg','panel','ink','muted','line','metal','metal-dk','o','n2','sig','glow','hi'].forEach(k=>col[k]=cs.getPropertyValue('--'+k).trim());}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readCol);
+new MutationObserver(readCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function rgba(hex,a){if(!hex||hex[0]!=='#')return hex;let h=hex.slice(1);if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+const FB=(s,w=600)=>`${w} ${s}px "IBM Plex Sans", "Segoe UI", Arial, sans-serif`;
+const FM=(s,w=500)=>`${w} ${s}px "IBM Plex Mono", ui-monospace, monospace`;
+const cv={};['xs','ch','cv'].forEach(id=>{const c=$(id);cv[id]={c,x:c.getContext('2d'),w:300,h:+c.getAttribute('height')};});
+function size(){const d=window.devicePixelRatio||1;for(const k in cv){const o=cv[k],w=o.c.clientWidth||300;o.w=w;o.c.width=Math.round(w*d);o.c.height=Math.round(o.h*d);o.c.style.height=o.h+'px';o.x.setTransform(d,0,0,d,0,0);}}
+new ResizeObserver(size).observe(document.querySelector('.wrap'));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ================= hardware cross-section =================
+let HL=null;
+document.querySelectorAll('#parts button').forEach(b=>{
+  const on=()=>{HL=b.dataset.p;document.querySelectorAll('#parts button').forEach(x=>x.toggleAttribute('data-on',x===b));};
+  b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('click',on);
+});
+document.getElementById('parts').addEventListener('mouseleave',()=>{HL=null;document.querySelectorAll('#parts button').forEach(x=>x.removeAttribute('data-on'));});
+
+const OMEGA=Math.PI, SPEED=0.32; // rad per sim second (2 s turn), playback speed
+let tx=0;
+const xparts=[];
+function geomXS(W){const s=Math.min(1,W/560);const X=f=>f*W;
+  return {s,
+    lid:[X(.05),56,X(.66),14], slitA:X(.19), slitC:X(.52), slitW:12*Math.max(.7,s),
+    plate:[X(.07),122,X(.64),10], gearX:X(.73), gearY:127, gearR:17*Math.max(.75,s),
+    cover:[X(.665),90,X(.795),62], motor:[X(.68),168,X(.78),96],
+    base:[X(.03),140,X(.81),270], outer:[X(.07),140,X(.64),88], port:[X(.335),228,X(.385),30],
+    inner:[X(.20),258,X(.52),112], gauge:[X(.26),290,X(.46),62], home:[X(.025),112,X(.065),26]};}
+function hatch(g,x,y,w,h){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.strokeStyle=rgba(col.muted,.25);g.lineWidth=1;for(let i=-h;i<w;i+=9){g.beginPath();g.moveTo(x+i,y+h);g.lineTo(x+i+h,y);g.stroke();}g.restore();}
+function badge(g,x,y,txt,on){g.font=FM(11,600);const w=g.measureText(txt).width+8;g.fillStyle=on?col.hi:col.panel;g.strokeStyle=on?col.hi:col.ink;g.lineWidth=1;g.fillRect(x,y,w,16);g.strokeRect(x,y,w,16);g.fillStyle=on?col.panel:col.ink;g.textAlign='left';g.fillText(txt,x+4,y+12);}
+function outline(g,r,on){if(!on)return;g.strokeStyle=col.hi;g.lineWidth=3;g.strokeRect(r[0]-3,r[1]-3,r[2]-r[0]+6,r[3]+6);}
+function drawXS(dt){
+  const o=cv.xs,g=o.x,W=o.w,H=o.h;g.clearRect(0,0,W,H);const G=geomXS(W);
+  const th=OMEGA*tx; // hole angle; A at 90°, C at 270°
+  const near=a=>{let d=((th-a)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;return d;};
+  const dA=near(Math.PI/2),dC=near(1.5*Math.PI),open=0.16;
+  // ram arrows
+  g.strokeStyle=rgba(col.muted,.8);g.fillStyle=rgba(col.muted,.8);g.lineWidth=1.5;
+  for(let x=G.lid[0]+14;x<G.lid[2];x+=26){g.beginPath();g.moveTo(x,8);g.lineTo(x,36);g.stroke();g.beginPath();g.moveTo(x,42);g.lineTo(x-4,34);g.lineTo(x+4,34);g.closePath();g.fill();}
+  g.font=FB(12,600);g.fillStyle=col.ink;g.textAlign='left';g.fillText('ram flow',G.lid[2]+8,26);
+  // base with cavities
+  const B=G.base;g.fillStyle=rgba(col.metal,.35);g.fillRect(B[0],B[1],B[2]-B[0],B[3]);hatch(g,B[0],B[1],B[2]-B[0],B[3]);
+  const cut=(r,f)=>{g.fillStyle=f;g.fillRect(r[0],r[1],r[2]-r[0],r[3]);};
+  cut(G.outer,col.panel);cut(G.port,col.panel);cut(G.inner,col.panel);
+  g.strokeStyle=col.ink;g.lineWidth=1.2;[G.outer,G.inner].forEach(r=>g.strokeRect(r[0],r[1],r[2]-r[0],r[3]));
+  g.strokeRect(B[0],B[1],B[2]-B[0],B[3]);
+  // gauge
+  const Gg=G.gauge;g.fillStyle=rgba(col.sig,.15);g.fillRect(Gg[0],Gg[1],Gg[2]-Gg[0],Gg[3]);g.strokeStyle=col.sig;g.lineWidth=1.5;g.strokeRect(Gg[0],Gg[1],Gg[2]-Gg[0],Gg[3]);
+  g.font=FB(12,600);g.fillStyle=col.ink;g.textAlign='center';g.fillText('ion gauge',(Gg[0]+Gg[2])/2,Gg[1]+Gg[3]/2-2);g.font=FB(11,400);g.fillStyle=col.muted;g.fillText('reads pressure in 310',(Gg[0]+Gg[2])/2,Gg[1]+Gg[3]/2+14);
+  // gas particles
+  const sigA=Math.abs(dA)<open,sigC=Math.abs(dC)<open;
+  if(!reduce){[[sigA,G.slitA],[sigC,G.slitC]].forEach(([on,x])=>{if(on)for(let i=0;i<3;i++)xparts.push({x:x+(Math.random()-.5)*8,y:G.lid[1],vx:(Math.random()-.5)*20,vy:160,ph:0,life:1,o:Math.random()<.85});});
+    for(const p of xparts){p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.ph===0&&p.y>=G.outer[1]+6){p.ph=1;p.vx=(Math.random()-.5)*160;p.vy=(Math.random()-.2)*110;}
+      if(p.ph===1){if(p.x<G.outer[0]+3||p.x>G.outer[2]-3)p.vx*=-1;if(p.y<G.outer[1]+3)p.vy=Math.abs(p.vy);
+        if(p.y>G.outer[1]+G.outer[3]-3){if(p.x>G.port[0]&&p.x<G.port[2]){p.ph=2;}else p.vy=-Math.abs(p.vy);}p.life-=dt*0.35;}
+      if(p.ph===2){if(p.x<G.inner[0]+3||p.x>G.inner[2]-3)p.vx*=-1;if(p.y>G.inner[1]+G.inner[3]-3)p.vy=-Math.abs(p.vy);if(p.y<G.inner[1]&&!(p.x>G.port[0]&&p.x<G.port[2]))p.vy=Math.abs(p.vy);p.life-=dt*0.3;}}
+    for(let i=xparts.length-1;i>=0;i--)if(xparts[i].life<=0)xparts.splice(i,1);
+    if(xparts.length>500)xparts.splice(0,xparts.length-500);
+    for(const p of xparts){g.fillStyle=rgba(p.o?col.o:col.n2,Math.min(1,p.life*1.4));g.fillRect(p.x-1.5,p.y-1.5,3,3);}}
+  // beams lid->plate
+  [[G.slitA,sigA],[G.slitC,sigC]].forEach(([x,on])=>{g.fillStyle=rgba(col.o,on?.35:.14);g.fillRect(x-G.slitW/2,G.lid[1]+G.lid[3],G.slitW,G.plate[1]-G.lid[1]-G.lid[3]);});
+  // lid with slits
+  const L=G.lid;g.fillStyle=col.metal;g.strokeStyle=col.ink;g.lineWidth=1.2;
+  const segs=[[L[0],G.slitA-G.slitW/2],[G.slitA+G.slitW/2,G.slitC-G.slitW/2],[G.slitC+G.slitW/2,L[2]]];
+  segs.forEach(([a,b])=>{g.fillRect(a,L[1],b-a,L[3]);g.strokeRect(a,L[1],b-a,L[3]);});
+  g.font=FB(13,700);g.fillStyle=col.ink;g.textAlign='center';g.fillText('A',G.slitA,L[1]-6);g.fillText('C',G.slitC,L[1]-6);
+  // plate with opening
+  const Pp=G.plate,hw=9;g.fillStyle=col['metal-dk'];
+  const holes=[];if(sigA)holes.push(G.slitA+dA*60);if(sigC)holes.push(G.slitC+dC*60);
+  let x0=Pp[0];holes.sort((a,b)=>a-b).forEach(hx=>{g.fillRect(x0,Pp[1],hx-hw-x0,Pp[3]);x0=hx+hw;});g.fillRect(x0,Pp[1],Pp[2]-x0,Pp[3]);
+  holes.forEach(hx=>{g.fillStyle=rgba(col.glow,.85);g.fillRect(hx-hw,Pp[1],2*hw,Pp[3]);});
+  // gear rim teeth on plate end
+  g.fillStyle=col['metal-dk'];for(let y=Pp[1]-6;y<Pp[1]+Pp[3]+6;y+=5)g.fillRect(Pp[2],y,6,3);
+  // spur gear (rotating)
+  const gx=G.gearX,gy=G.gearY,gr=G.gearR,ga=-th*3;g.save();g.translate(gx,gy);g.rotate(ga);g.fillStyle=col['metal-dk'];
+  for(let k=0;k<12;k++){g.save();g.rotate(k*Math.PI/6);g.fillRect(gr-2,-3,7,6);g.restore();}
+  g.fillRect(-gr,-gr,2*gr,2*gr);g.fillStyle=col.panel;g.fillRect(-4,-4,8,8);g.restore();
+  // motor
+  const M=G.motor;g.fillStyle=rgba(col.metal,.6);g.fillRect(M[0],M[1],M[2]-M[0],M[3]);g.strokeStyle=col.ink;g.strokeRect(M[0],M[1],M[2]-M[0],M[3]);
+  g.strokeStyle=col.ink;g.lineWidth=3;g.beginPath();g.moveTo(gx,gy+gr);g.lineTo(gx,M[1]);g.stroke();
+  g.font=FB(11,600);g.fillStyle=col.ink;g.textAlign='center';g.fillText('motor +',(M[0]+M[2])/2,M[1]+M[3]/2-4);g.fillText('gearbox',(M[0]+M[2])/2,M[1]+M[3]/2+10);
+  // gear cover
+  const C=G.cover;g.setLineDash([5,4]);g.strokeStyle=col.ink;g.lineWidth=1.2;g.strokeRect(C[0],C[1],C[2]-C[0],C[3]);g.setLineDash([]);
+  // home sensor
+  const Hm=G.home;g.fillStyle=rgba(col.sig,.5);g.fillRect(Hm[0],Hm[1],Hm[2]-Hm[0],Hm[3]);g.strokeStyle=col.ink;g.lineWidth=1;g.strokeRect(Hm[0],Hm[1],Hm[2]-Hm[0],Hm[3]);
+  // gap dimension
+  const gxd=G.slitA+G.slitW/2-14;g.strokeStyle=col.muted;g.lineWidth=1;g.beginPath();g.moveTo(gxd+20,L[1]+L[3]);g.lineTo(gxd+20,Pp[1]);g.stroke();
+  g.font=FB(11,500);g.fillStyle=col.muted;g.textAlign='left';g.fillText('beam height',gxd+25,(L[1]+L[3]+Pp[1])/2+4);
+  // leak arrows
+  g.font=FB(11,400);g.fillStyle=col.muted;g.textAlign='right';g.fillText('some gas leaks back out',G.outer[2]-6,G.outer[1]+16);
+  // highlights
+  const H_=HL;const R=(r)=>[r[0],r[1],r[2],r[3]];
+  if(H_==='lid')outline(g,R(L),1);
+  if(H_==='slit'){[G.slitA,G.slitC].forEach(x=>{g.strokeStyle=col.hi;g.lineWidth=3;g.strokeRect(x-G.slitW/2-3,L[1]-3,G.slitW+6,L[3]+6);});}
+  if(H_==='gap')outline(g,[L[0],L[1]+L[3],L[2],Pp[1]-L[1]-L[3]],1);
+  if(H_==='plate')outline(g,[Pp[0],Pp[1]-6,Pp[2]+6,Pp[3]+12],1);
+  if(H_==='hole'){g.strokeStyle=col.hi;g.lineWidth=3;(holes.length?holes:[G.slitA+dA*60]).forEach(hx=>{if(hx>Pp[0]&&hx<Pp[2])g.strokeRect(hx-hw-3,Pp[1]-3,2*hw+6,Pp[3]+6);});}
+  if(H_==='drive'){outline(g,[gx-gr-6,gy-gr-6,gx+gr+6,2*gr+12],1);outline(g,R(M),1);}
+  if(H_==='cover')outline(g,R(C),1);
+  if(H_==='home')outline(g,R(Hm),1);
+  if(H_==='outer')outline(g,R(G.outer),1);
+  if(H_==='inner')outline(g,R(G.inner),1);
+  if(H_==='gauge')outline(g,R(Gg),1);
+  if(H_==='base')outline(g,R(B),1);
+  // numeral badges
+  badge(g,L[0],L[1]-22,'301',H_==='lid');badge(g,G.slitC+10,L[1]-22,'304',H_==='slit');
+  badge(g,Pp[0]+4,Pp[1]-20,'303',H_==='plate');
+  badge(g,(G.slitA+G.slitC)/2-14,Pp[1]-20,'306',H_==='hole');
+  badge(g,gx-14,gy-gr-24,'804',H_==='drive');badge(g,M[0]+4,M[1]+M[3]-22,'314',H_==='drive');
+  badge(g,C[2]-34,C[1]-18,'302',H_==='cover');badge(g,Hm[0],Hm[1]-18,'home',H_==='home');
+  badge(g,G.outer[0]+6,G.outer[3]+G.outer[1]-22,'308',H_==='outer');
+  badge(g,G.inner[0]+6,G.inner[1]+6,'310',H_==='inner');
+  badge(g,Gg[2]-34,Gg[1]+Gg[3]+6,'312',H_==='gauge');
+  badge(g,B[0]+6,B[1]+B[3]-22,'802',H_==='base');
+}
+
+// ================= speciation =================
+const S={fO:.85,T:1000};
+const box={};
+function geomCH(W,H){const ox0=24,ox1=W-24,oy0=40,oy1=Math.round(H*.52),ix0=W*.28,ix1=W*.72,iy0=oy1+18,iy1=H-24;
+  return {ox0,ox1,oy0,oy1,ix0,ix1,iy0,iy1,px0:W*.46,px1:W*.54,lk:16};}
+const cp=[];let puffT=0,gaugeO=0,gaugeN=0;
+const vrel=m=>Math.sqrt(S.T/1000*16/m);
+function puff(G){const n=140;for(let i=0;i<n;i++){const isO=Math.random()<S.fO,m=isO?16:28,v=150*vrel(m)*(0.6+0.8*Math.random()),a=Math.PI/2+(Math.random()-.5)*1.6;
+  cp.push({x:(G.ox0+G.ox1)/2+(Math.random()-.5)*10,y:G.oy0+2,vx:v*Math.cos(a),vy:v*Math.sin(a),o:isO,inn:false});}}
+function stepCH(dt){const o=cv.ch,G=geomCH(o.w,o.h);puffT-=dt;if(puffT<=0){puff(G);puffT=2.8;}
+  let nO=0,nN=0;
+  for(let i=cp.length-1;i>=0;i--){const p=cp[i];p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(!p.inn){
+      if(p.y<G.oy0){if(p.x<G.ox0+G.lk||p.x>G.ox1-G.lk){cp.splice(i,1);continue;}p.y=G.oy0;p.vy=Math.abs(p.vy);}
+      if(p.x<G.ox0){p.x=G.ox0;p.vx=Math.abs(p.vx);} if(p.x>G.ox1){p.x=G.ox1;p.vx=-Math.abs(p.vx);}
+      if(p.y>G.oy1){if(p.x>G.px0&&p.x<G.px1){p.inn=true;p.y=G.iy0+1;}else{p.y=G.oy1;p.vy=-Math.abs(p.vy);}}
+    }else{
+      if(p.y<G.iy0){if(p.x>G.px0&&p.x<G.px1){p.inn=false;p.y=G.oy1-1;}else{p.y=G.iy0;p.vy=Math.abs(p.vy);}}
+      if(p.x<G.ix0){p.x=G.ix0;p.vx=Math.abs(p.vx);} if(p.x>G.ix1){p.x=G.ix1;p.vx=-Math.abs(p.vx);}
+      if(p.y>G.iy1){p.y=G.iy1;p.vy=-Math.abs(p.vy);}
+      p.o?nO++:nN++;}
+    if(p.inn){p.x=Math.min(G.ix1,Math.max(G.ix0,p.x));p.y=Math.min(G.iy1,Math.max(G.iy0-2,p.y));}
+    else{p.x=Math.min(G.ox1,Math.max(G.ox0,p.x));if(!(p.x>G.px0&&p.x<G.px1))p.y=Math.min(G.oy1,p.y);}
+    // diffuse walls: small random turn
+    if(Math.random()<0.02){const sp=Math.hypot(p.vx,p.vy),a=Math.random()*2*Math.PI;p.vx=sp*Math.cos(a);p.vy=sp*Math.sin(a);}
+  }
+  gaugeO+=(nO-gaugeO)*Math.min(1,dt*8);gaugeN+=(nN-gaugeN)*Math.min(1,dt*8);
+}
+function drawCH(){const o=cv.ch,g=o.x,W=o.w,H=o.h,G=geomCH(W,H);g.clearRect(0,0,W,H);
+  g.fillStyle=rgba(col.metal,.35);g.fillRect(G.ox0-10,G.oy0-10,G.ox1-G.ox0+20,G.iy1-G.oy0+20);
+  g.fillStyle=col.panel;g.fillRect(G.ox0,G.oy0,G.ox1-G.ox0,G.oy1-G.oy0);g.fillRect(G.ix0,G.iy0,G.ix1-G.ix0,G.iy1-G.iy0);g.fillRect(G.px0,G.oy1,G.px1-G.px0,G.iy0-G.oy1);
+  // plate on top with leak gaps at edges
+  g.fillStyle=col['metal-dk'];g.fillRect(G.ox0+G.lk,G.oy0-10,G.ox1-G.ox0-2*G.lk,10);
+  g.font=FB(12,600);g.fillStyle=col.ink;g.textAlign='left';g.fillText('308 outer chamber',G.ox0+6,G.oy0+16);g.fillText('310 inner chamber',G.ix0+6,G.iy0+16);
+  g.font=FB(11,400);g.fillStyle=col.muted;g.textAlign='center';g.fillText('puff in',(G.ox0+G.ox1)/2,G.oy0-14);
+  g.textAlign='left';g.fillText('leaks out',G.ox0-6,G.oy0-14);g.textAlign='right';g.fillText('leaks out',G.ox1+6,G.oy0-14);
+  for(const p of cp){g.fillStyle=p.o?col.o:col.n2;g.fillRect(p.x-1.6,p.y-1.6,3.2,3.2);}
+  // gauge bars
+  const bx=G.ix1+12,bw=Math.max(10,(W-G.ix1-40)/2),bh=G.iy1-G.iy0,sc=bh/70;
+  const bar=(x,v,c,l)=>{g.strokeStyle=col.line;g.strokeRect(x,G.iy0,bw,bh);g.fillStyle=c;const h=Math.min(bh,v*sc);g.fillRect(x,G.iy1-h,bw,h);g.font=FB(11,600);g.fillStyle=col.ink;g.textAlign='center';g.fillText(l,x+bw/2,G.iy1+16);};
+  if(W>420){bar(bx,gaugeO,col.o,'O');bar(bx+bw+6,gaugeN,col.n2,'N₂');}
+}
+// analytic two-chamber response per gas
+function response(m,n=240,tmax=10){const v=vrel(m),kx=1.1*v,ko=0.55*v,dt=tmax/n;let a=1,b=0;const out=new Float64Array(n);
+  for(let i=0;i<n;i++){out[i]=b;for(let s=0;s<10;s++){const h=dt/10,da=-ko*a-kx*(a-b),db=kx*(a-b);a+=da*h;b+=db*h;}}return out;}
+let FIT=null;
+function fit(){const rO=response(16),rN=response(28),n=rO.length;let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const tot=new Float64Array(n),meas=new Float64Array(n);let mx=0;
+  for(let i=0;i<n;i++){tot[i]=S.fO*rO[i]+(1-S.fO)*rN[i];mx=Math.max(mx,tot[i]);}
+  for(let i=0;i<n;i++){const gs=Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*Math.PI*rnd());meas[i]=tot[i]+0.012*mx*gs;}
+  let a11=0,a12=0,a22=0,b1=0,b2=0;for(let i=0;i<n;i++){a11+=rO[i]*rO[i];a12+=rO[i]*rN[i];a22+=rN[i]*rN[i];b1+=rO[i]*meas[i];b2+=rN[i]*meas[i];}
+  const det=a11*a22-a12*a12;let A=(b1*a22-b2*a12)/det,Bq=(a11*b2-a12*b1)/det;A=Math.max(0,A);Bq=Math.max(0,Bq);
+  FIT={rO,rN,tot,meas,A,B:Bq,share:A/(A+Bq),mx};
+  $('fitout').innerHTML=`Fit says <b>${Math.round(FIT.share*100)}% oxygen</b>, true value ${Math.round(S.fO*100)}%. Oxygen peaks earlier and drains faster than nitrogen, which is what lets the fit pull them apart.`;
+}
+function drawCV(){const o=cv.cv,g=o.x,W=o.w,H=o.h;g.clearRect(0,0,W,H);if(!FIT)return;
+  const l=40,r=12,t=14,b=30,pw=W-l-r,ph=H-t-b,n=FIT.rO.length,yMax=FIT.mx*1.18;
+  const X=i=>l+i/(n-1)*pw,Y=v=>t+ph-v/yMax*ph;
+  g.strokeStyle=col.line;g.lineWidth=1;g.beginPath();g.moveTo(l,t);g.lineTo(l,t+ph);g.lineTo(l+pw,t+ph);g.stroke();
+  g.font=FB(11,400);g.fillStyle=col.muted;g.textAlign='center';g.fillText('time after the puff →',l+pw/2,H-8);
+  g.save();g.translate(14,t+ph/2);g.rotate(-Math.PI/2);g.fillText('gauge reading',0,0);g.restore();
+  const line=(f,c,w,dash)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();for(let i=0;i<n;i++){const x=X(i),y=Y(f(i));i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.setLineDash([]);};
+  line(i=>S.fO*FIT.rO[i],col.o,2.2);line(i=>(1-S.fO)*FIT.rN[i],col.n2,2.2);
+  g.fillStyle=rgba(col.ink,.55);for(let i=0;i<n;i+=3)g.fillRect(X(i)-1.5,Y(FIT.meas[i])-1.5,3,3);
+  line(i=>FIT.A*FIT.rO[i]+FIT.B*FIT.rN[i],col.ink,2,[6,4]);
+  // legend
+  const lg=[[col.o,'O part'],[col.n2,'N₂ part'],[col.ink,'gauge (dots), fit (dashed)']];let lx=l+pw-8;g.textAlign='right';g.font=FB(11,600);
+  lg.forEach(([c,txt],k)=>{const y=t+12+k*16;g.fillStyle=col.ink;g.fillText(txt,lx-16,y+4);g.fillStyle=c;g.fillRect(lx-10,y-3,10,6);});
+}
+function lbl(){$('sfoo').textContent=Math.round(S.fO*100)+'%';$('stko').textContent=S.T+' K';}
+$('sfo').addEventListener('input',e=>{S.fO=+e.target.value/100;lbl();fit();});
+$('stk').addEventListener('input',e=>{S.T=+e.target.value;lbl();fit();});
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!reduce){tx+=dt*SPEED;stepCH(dt*0.9);}
+  drawXS(reduce?0:dt);drawCH();drawCV();requestAnimationFrame(frame);}
+readCol();size();lbl();fit();
+if(!reduce){const G=geomCH(cv.ch.w,cv.ch.h);puff(G);for(let i=0;i<40;i++)stepCH(1/60);}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

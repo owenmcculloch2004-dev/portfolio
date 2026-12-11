@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software and AI | Owen McCulloch</title>
+<meta name="description" content="Owen McCulloch: a literature review agent, a circuit board parts checker, locked-down MCP servers for AI agents, and space weather tools.">
+<link rel="stylesheet" href="../css/site.css?v=13">
+<style>
+/* software page: clips and shots span the full project width so nothing sits lopsided */
+.proj .sw-clip{max-width:none;margin:34px 0 0}
+.proj .sw-clip video{aspect-ratio:auto;border-radius:0;background:#000}
+.proj .sw-clip figcaption{color:var(--muted);font-size:15px}
+.proj{padding-top:56px;padding-bottom:56px}
+.grp p{max-width:690px}
+figcaption code{font-size:.92em}
+/* desktop: text left, numbers in a fixed right column with rules so every project's figures line up */
+.proj .top{grid-template-columns:minmax(0,1fr) 300px;gap:20px 64px}
+.proj .nums{gap:0;border-top:2px solid var(--navy);margin-top:62px;position:sticky;top:96px}
+.proj .nums li{padding:16px 0 16px;border-bottom:1px solid #d6d6cf}
+.proj .nums b{font-variant-numeric:tabular-nums;font-size:30px}
+.proj .nums span{line-height:1.45}
+/* media: never taller than the screen, never upscaled past its pixels */
+.proj .shot,.proj .sw-clip{margin:40px 0 0}
+.proj .shot img{max-height:82vh;width:auto;max-width:100%;display:block}
+.proj .shot.native{max-width:712px}
+.proj .shot.native img{width:100%}
+.proj .sw-clip{max-width:880px}
+.proj .sw-clip video{max-height:78vh;width:100%;object-fit:contain;border:1px solid #cfd0c9}
+.proj .shot figcaption,.proj .sw-clip figcaption{max-width:880px}
+@media (max-width:900px){
+  .proj .top{grid-template-columns:1fr}
+  .proj .nums{margin-top:8px;position:static}
+  .proj .shot img{max-height:none;width:100%}
+}
+</style>
+<script>window.__PH={"key": "", "host": "https://us.i.posthog.com", "version": "1796994759-adfa"};</script><script src="../js/track.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="software.html" aria-current="page">Software</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation research</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></li></ul>
+</header>
+<main id="main">
+<section class="pband">
+  <div class="txt">
+    <p class="crumb"><a href="projects.html#own">Projects</a></p>
+    <h1>Software and AI</h1>
+    <div class="rule"></div>
+    <p class="role">Software I wrote in 2026. Three are my own projects. Two came out of my co-op and are shown here on public data only. One keeps my student satellite team&#x27;s chat on record.</p>
+    <p class="when">Fall 2026</p>
+  </div>
+  <figure class="ph" style="margin:0"><img src="../img/sw-litmap-graph.jpg" alt="Citation graph of 667 papers from a Literature Mapper run" style="object-position:50% 50%"><figcaption class="cap">Literature Mapper after a finished run: 2,692 records cut to 667 papers in a citation graph.</figcaption></figure>
+</section>
+
+<div class="grp"><h2>My own projects</h2></div>
+
+<section class="proj" id="litlab">
+<div class="top"><div><h3>Literature Mapper</h3><p class="kind">Literature review agent that runs on my PC</p>
+<p>When I have to learn a new field fast, search gives me a pile with no order. One arXiv query on the run shown matched 14,118 papers and said nothing about which ones mattered.</p>
+<p>Literature Mapper is an eleven-stage pipeline. Plain Python does every step that has one right answer. A language model does the reading. The output shows me which questions people argue about, which groups cite each other and which papers everyone builds on. That map is fuzzy, so I use it to pick what to read and then read those papers myself.</p>
+<p>On the run shown I typed one topic: frontier AI research from 2022 on. The pipeline split that into 24 queries across 12 families and pulled 2,692 records. Merging left 2,446 unique, and a pool of 713 went to two model screeners. They kept 667 papers, and the pipeline mapped 2,122 citation links between them. Sixty got a close read, and every quote in those notes matched its source word for word.</p>
+<p>I check the screeners with Cohen&#x27;s kappa. Each one judges the same papers without seeing the other&#x27;s calls, and kappa measures how much they agree beyond chance. Zero is chance and one is perfect. On the 148 papers both read they scored 0.783, which counts as substantial agreement.</p>
+<p>A verify stage matched 25 of 25 paper identifiers in code. Then a fresh model spot-checked the written review. It backed 16 of 24 sampled sentences and flagged 5 as unsupported.</p></div>
+<ul class="nums"><li><b>2,692 to 667</b><span>records screened down to papers I can trace</span></li><li><b>0.783</b><span>agreement (kappa) between two model screeners on 148 papers</span></li><li><b>$2.05</b><span>list-price cost of the whole run, 69 model calls</span></li></ul></div>
+<figure class="shot native"><img src="../img/sw-litmap-graph.jpg" alt="Citation graph from a finished Literature Mapper run" loading="lazy"><figcaption>The citation graph from the finished run: 667 papers and the citation links between them.</figcaption></figure>
+</section>
+
+<span id="coyote"></span><section class="proj" id="yoteline">
+<div class="top"><div><h3><a href="yoteline.html">Yoteline</a></h3><p class="kind">Parts library checker for circuit boards</p>
+<p>A wrong pin or pad in a board&#x27;s parts library usually shows up after the board is built. Checking by hand means reading every datasheet line by line.</p>
+<p>Yoteline takes a netlist and builds the board&#x27;s parts library. It finds each part&#x27;s datasheet, proves the exact order code and checks every pin and pad against it. A field passes only on an exact match it can cite. Anything else comes to me flagged, with the datasheet spot boxed in red.</p>
+<p>It also checks a schematic against a space or automotive rating, with rules such as fusing, tested on errors I planted in known-good boards.</p><p>On a real board I can&#x27;t name, it caught 79 issues before the board was built. 8 were real design catches, including an error in the maker&#x27;s own datasheet. The other 71 were placements with no order code, the wrong symbol or no check. Details are on the <a href="yoteline.html">Yoteline page</a>.</p></div>
+<ul class="nums"><li><b>79</b><span>issues caught on a real board before it was built</span></li><li><b>123 of 125</b><span>parts matched to datasheets through distributor APIs on a real 125-part library</span></li><li><b>6 of 6</b><span>planted library errors caught by its self-test</span></li></ul></div>
+<figure class="shot"><img src="../img/sw-yoteline-after.jpg" alt="Coyote self-test output: table extraction checks, six planted library errors all caught, eight regression cases passing" loading="lazy"><figcaption>The self-test for Coyote, the checking engine inside Yoteline, on a made-up library. It reads back 16 of 16 cells in each of three datasheet table styles, catches all six errors I planted (swapped, renamed and deleted pins, a renumbered pad, a pad moved 0.3&nbsp;mm and a pad widened 0.3&nbsp;mm) and passes 8 regression cases.</figcaption></figure>
+</section>
+
+<span id="mcp"></span><span id="hub"></span><section class="proj" id="agents">
+<div class="top"><div><h3>Agent stack</h3><p class="kind">Locked-down MCP servers for my own AI agents</p>
+<p>My AI agents work on my CAD, messages and notes every day. The stock MCP servers they talk through gave them far more reach than the job needed. The Fusion 360 bridge ran any Python it was handed. The WhatsApp server had 27 tools, and some could send, edit and delete messages.</p>
+<p>I rewrote or hardened those servers. Fusion went to 9 allowed operations, with sandboxed export paths and an audit log. Arbitrary Python stays off unless I switch it on. WhatsApp lost its send, edit, delete and group tools and gained a drafts-only tool. Every message it returns is wrapped as untrusted text.</p>
+<p>Hub is my own local MCP server and the gate in front of all of it. It starts agent sessions under a named profile, denies anything not on that profile&#x27;s list and reports it back. Spending is capped at $20 a day and $5 a session, with at most 4 sessions at once.</p>
+<p>Hub is also the only way my Grok agent can reach my machine. It listens on localhost only, behind a Tailscale Funnel reverse proxy for HTTPS. Every call passes a token check, a per-minute rate limit and a kill switch, and leaves a JSON audit line.</p></div>
+<ul class="nums"><li><b>27 to 20</b><span>WhatsApp tools, with send, edit and delete removed</span></li><li><b>$20 / day</b><span>hard spend cap in Hub, $5 per session, 4 sessions at most</span></li><li><b>50 of 50</b><span>Hub unit tests passing</span></li></ul></div>
+<figure class="shot"><img src="../img/sw-agents-hub.jpg" alt="Hub limits file and a passing run of 50 unit tests" loading="lazy"><figcaption>Hub&#x27;s limits file and test run. The caps in the text are the real config values, and all 50 of Hub&#x27;s unit tests pass.</figcaption></figure>
+<figure class="shot"><img src="../img/sw-agents-after.jpg" alt="Text render of the hardened Fusion, WhatsApp and Altium tool lists and test results" loading="lazy"><figcaption>The tool lists my hardened servers actually register. Fusion 360 shows 9 tools and adds <code>fusion_execute</code> only when I set an environment flag. Of its 21 tests, 20 pass and 1 is skipped. WhatsApp lists its 20 remaining tools.</figcaption></figure>
+</section>
+
+<div class="grp"><h2>Built during my co-op</h2><p>Shown here on public data only.</p></div>
+
+<span id="spvsim"></span><section class="proj" id="rad">
+<div class="top"><div><h3>ISS radiation tracker</h3><p class="kind">Radiation exposure model on public data</p>
+<p>The model walks the ISS&#x27;s public NASA position data minute by minute. For each minute it works out whether the station is inside the South Atlantic Anomaly (SAA) or under the outer radiation belt horns. It also flags when solar protons get past Earth&#x27;s magnetic cutoff and reach the station.</p>
+<p>Over 345 days it logged 4,138 SAA passes, 4,711 horn passes and 21 solar proton access events. Using the same AP8 boundary as my radiation research (&gt;10 MeV protons above 1 p/cm&#178;/s), the station spends 8.19% of the day in the SAA at solar maximum, about 118 minutes.</p>
+<p>The viewer lays the model over public NOAA GOES, GFZ Kp and OMNI2 data. Every series is labeled with its source and whether it was recorded or simulated.</p></div>
+<ul class="nums"><li><b>345</b><span>days of ISS track modeled minute by minute</span></li><li><b>4,138</b><span>South Atlantic Anomaly passes logged</span></li><li><b>21</b><span>solar proton access events</span></li></ul></div>
+<figure class="shot"><img src="../img/sw-rad-after.jpg" alt="Plot builder with proton flux, Kp, Dst, cutoff rigidity and McIlwain L for January 2026" loading="lazy"><figcaption>The plot builder on the January 18 to 21, 2026 solar storm. Top to bottom: measured GOES proton flux, Kp and Dst, then the station&#x27;s modeled magnetic cutoff and McIlwain L. The banner stays on because the ISS rows are modeled, and the legend names each series&#x27; source.</figcaption></figure>
+<figure class="clip-one sw-clip"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/iss-tle.jpg" aria-label="ISS orbit viewer stepping through one orbit"><source src="../vid/iss-tle.mp4" type="video/mp4"></video><figcaption>My ISS orbit viewer on public orbit data, stepping through one orbit. It shows the station&#x27;s attitude in 3D next to its current orbit elements.</figcaption></figure>
+</section>
+
+<section class="proj" id="feeds">
+<div class="top"><div><h3>Feed pipeline</h3><p class="kind">Space weather and ISS recorder with a replay viewer</p>
+<p>NOAA&#x27;s public space weather folder is a bare list of JSON files that only ever shows right now.</p>
+<p>I wrote a Python recorder that polls 35 public space weather and ISS feeds from NOAA, NASA and CelesTrak. It hashes each file it saves and writes a manifest line for it, so the archive can be checked later. One scheduled job restarted the recorder if it died. Another compacted the archive each night.</p>
+<p>Across a five-week span it captured data on 27 of the 35 days. The nightly compaction, running from October 28 to November 18, completed all 34 of its runs without a failure.</p>
+<p>A read-only viewer sits on top. Set it to any past moment and it redraws its screens from the saved files only. A guard stops it from connecting to anything.</p>
+<p id="radzip">The nightly job packs each finished UTC day into compressed tar.xz files, one per feed. Before it logs a file as packed, it reads the archive back and checks the file&#x27;s SHA-256 against the original. It never deletes or overwrites the originals. The first run took 32,448 files and 10.72 GB down to 59.3 MB.</p>
+<p>I also wrote a cloud copy. A GitHub Actions job runs every 2 hours, collects the same public feeds into a Cloudflare R2 bucket and publishes a status page to Cloudflare Pages. A weekly audit re-hashes a random 2% of the stored files. I tested it against a local folder. The PC-to-cloud upload never got its access token, so it has not uploaded anything.</p></div>
+<ul class="nums"><li><b>35</b><span>public feeds polled and hashed</span></li><li><b>27 of 35</b><span>days with data across a five-week span</span></li><li><b>34 for 34</b><span>nightly compaction runs, none failed</span></li><li><b>10.72 GB to 59.3 MB</b><span>first compaction run, 32,448 files, each re-checked</span></li></ul></div>
+<figure class="clip-one sw-clip"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/spvsim.jpg" aria-label="The replay viewer redrawing recorded space weather data"><source src="../vid/spvsim.mp4" type="video/mp4"></video><figcaption>The viewer replaying October 21 and 22 from saved files: proton and electron flux, Kp and Dst. The yellow banner marks it as a replay. Gaps where the recorder was down stay blank.</figcaption></figure>
+<figure class="clip-one sw-clip"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/radzip-run.jpg" aria-label="Replay of the compaction job log and the packed files for one day"><source src="../vid/radzip-run.mp4" type="video/mp4"></video><figcaption>Replay of the compaction log: all 34 nightly runs from October 28 to November 18, the last three weeks of the recording span, with files in, size before and after, and failures. Then the packed files for October 22 and one of its manifest lines.</figcaption></figure>
+<figure class="shot"><img src="../img/radzip-log.jpg" alt="Table of 34 compaction runs with file counts, sizes before and after, and zero failures" loading="lazy"><figcaption>Every compaction run, from its run log. Thinned counts are Sun images cut to 1 in 5 after 7 days.</figcaption></figure>
+<figure class="shot"><img src="../img/radzip-zip.jpg" alt="Packed tar.xz files for October 22, the contents of one, and its SHA-256 manifest line" loading="lazy"><figcaption>One day packed: 45 compressed containers, 6.4 MB in all. Each original file gets a manifest line with its SHA-256 and a verified flag.</figcaption></figure>
+</section>
+
+<div class="grp"><h2>For my student satellite team</h2></div>
+
+<section class="proj" id="logger">
+<div class="top"><div><h3>OwlSat chat archiver</h3><p class="kind">Unattended Discord logger on a 10-minute schedule</p>
+<p>OwlSat runs on Discord, and decisions were getting lost in scrollback.</p>
+<p>I wrote an Apps Script job that pulls every new message into a log the team can search. A cron trigger runs it every 10 minutes, with a Windows scheduled task as the fallback.</p>
+<p>Each run takes a hosted script lock, so two runs never overlap. It saves a cursor after every page, so a rerun loses or doubles nothing. It waits out rate limits for as long as the server asks, retries server errors, and stops itself before the platform&#x27;s 6-minute limit so the next run can pick up.</p>
+<p>The same feed now drives a task bot. AI reads each new message and decides whether to add a task to the team&#x27;s tracker or update one already there. The <a href="cubesat.html">OwlSat page</a> shows the tracker.</p></div>
+<ul class="nums"><li><b>10 min</b><span>between runs, with a Windows task as fallback</span></li><li><b>6 min</b><span>platform run limit; each run stops short and hands off</span></li></ul></div>
+</section>
+
+<div class="grp"><p>The CubeSat console pair is on the <a href="cubesat.html">Rice CubeSat page</a>.</p></div>
+<nav class="nextprev" aria-label="More pages"><a href="pennstate.html"><small>Previous</small>Penn State</a><a class="r" href="mittic.html"><small>Next</small>NASA MITTIC</a></nav>
+</main>
+<section class="contact-solo" id="contact" aria-labelledby="contact-h">
+  <div class="inner">
+    <h2 id="contact-h">Want to build with me?</h2>
+    <p class="role hook">I want forward-deployed engineering, applied AI or space hardware work. Email me or message me on LinkedIn.</p>
+    <div class="rule"></div>
+    <p class="cta">Contact me here.</p>
+    <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+    <p class="small">Houston, Texas.</p>
+  </div>
+</section>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></span><span>Updated December 2026</span></div>
+<script src="../js/site.js"></script>
+</body>
+</html>

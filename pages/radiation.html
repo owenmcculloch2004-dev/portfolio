@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiation research | Owen McCulloch</title>
+<meta name="description" content="Owen McCulloch's literature research on how commercial memory and storage fail from radiation in low Earth orbit, with modeled AP8/AE8 numbers for the ISS orbit.">
+<link rel="stylesheet" href="../css/site.css?v=13">
+<style>
+.evmap{max-width:980px;margin:8px auto 28px;padding:0 var(--pad,24px);overflow-x:auto}
+.evmap table{border-collapse:separate;border-spacing:3px;width:100%;min-width:560px;font-size:15px}
+.evmap caption{text-align:left;font-weight:600;padding:0 0 8px}
+.evmap th{text-align:left;font-weight:600;padding:8px 10px;white-space:nowrap}
+.evmap thead th{text-align:center}
+.evmap abbr{text-decoration:none;border-bottom:1px dotted currentColor;cursor:help}
+.evmap td{text-align:center;padding:10px 6px;border-radius:4px;color:#1a2330}
+.evmap .l3{background:#1f4e79;color:#fff}
+.evmap .l2{background:#7fa6c9}
+.evmap .l1{background:#d6e2ee}
+.evmap .l0{background:#f4f4f1;color:#5c6169}
+.evmap .gap{outline:2px dashed #a8391a;outline-offset:-4px}
+.botwo{max-width:980px;margin:8px auto 24px;padding:0 var(--pad,24px)}.botwo img{width:100%;height:auto;display:block}.botwo figcaption{font-size:14px;color:var(--ink-3,#5c6169);margin-top:6px}
+.article .evmap,.article .botwo{padding:0}.article .evkey{font-size:14px;margin:12px 0 0}.evkey .k.l0{border:1px solid var(--line)}
+.evkey{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;font-size:14px}
+.evkey .k{padding:4px 10px;border-radius:4px}
+.evkey .k.gap{background:#fff}
+@media (max-width:700px){.botwo{margin-left:0;margin-right:0}.botwo figure{margin:0}.evmap table{min-width:0;font-size:13px;table-layout:fixed;border-spacing:2px}.evmap th{white-space:normal;padding:7px 3px 7px 0}.evmap thead th{padding:7px 0}.evmap thead th:first-child{width:31%;text-align:left}.evmap td{padding:9px 0}.evmap .xs{display:none}}
+@media (min-width:1100px){.article .col .clips{width:1000px;margin-left:calc(50% - 500px);grid-template-columns:1fr 1fr;gap:28px}}
+.article .col li{font-size:19px;line-height:1.6}
+.evmap td,.evkey .k{border-radius:0}
+.article .tiles.rtiles{margin:40px auto 8px;max-width:1100px}
+.article .col h2{margin-top:56px}
+.article .botwo{max-width:1180px;margin:32px auto 36px}
+.botwo img{max-height:calc(100vh - 140px);width:auto;max-width:100%;margin:0 auto}
+.botwo figcaption{max-width:690px;margin:10px auto 0;font-size:15px;line-height:1.5}
+.article>details.tech{max-width:690px;margin-left:auto;margin-right:auto}
+.article .evmap{max-width:980px}
+@media (max-width:700px){.article .tiles.rtiles{margin:28px 0 0}.botwo img{max-height:none;width:100%}}
+.reading{padding-left:1.1em}.reading li{margin:0 0 10px;font-size:17px;line-height:1.5}.article h3{margin:28px 0 8px;font-size:22px}
+</style>
+<script>window.__PH={"key": "", "host": "https://us.i.posthog.com", "version": "1796994759-adfa"};</script><script src="../js/track.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="software.html">Software</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html" aria-current="page">Radiation research</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></li></ul>
+</header>
+<main id="main">
+<section class="pband">
+  <div class="txt">
+    <p class="crumb"><a href="projects.html#aegis">Projects</a></p>
+    <h1>Radiation research</h1>
+    <div class="rule"></div>
+    <p class="role">What the published test data says about commercial memory and storage in low Earth orbit, and where it runs out</p>
+    <p class="when">Fall 2026, two literature searches I ran while working on space-rated computing</p>
+  </div>
+  <figure class="ph" style="margin:0"><img src="../img/saa-map-hero.jpg" alt="Map of modeled proton flux above 10 MeV at 420 km over the Atlantic, with the ISS ground track and the South Atlantic Anomaly labeled" style="object-position:50% 50%"><figcaption class="cap">Proton flux above 10 MeV at 420 km from my AP8 model run, with the ISS ground track. The bright patch is the South Atlantic Anomaly.</figcaption></figure>
+</section>
+<div class="article"><div class="col">
+<p>Commercial chips are cheap and dense, so more satellites fly them. Their makers don&#8217;t radiation-test them. A board designer has to piece together from scattered papers how a part will fail and how often. I ran two literature searches to do that for memory and storage.</p>
+<p>In low Earth orbit the flash cells are rarely what kills storage. The controller is. It hangs, and only a full power cycle brings it back. A board needs a way to power-cycle each storage device, an external watchdog and a fallback boot image.</p>
+</div>
+<div class="tiles rtiles"><div><b>118 min</b><span>a day inside the South Atlantic Anomaly at solar max, 8.2% of the orbit</span></div><div><b>13</b><span>anomaly passes a day at solar max, 10 at solar min</span></div><div><b>8.8</b><span>protons above 10 MeV per cm² per second, orbit average at solar max</span></div><div><b>~90%</b><span>of Linux failures in a 2025 i.MX 8M Plus proton test ran through the eMMC path</span></div></div>
+<div class="col">
+<p class="note">The flux numbers on this page are modeled with AP8 and AE8, not measured. SAA here means AP8 proton flux above 10 MeV over 1 per cm² per second. Figures from papers are as their authors reported them.</p>
+
+<h2 id="question">The question I started from</h2>
+<p>On a commercial Linux computer flying in low Earth orbit, the soldered eMMC kept working after the removable microSD cards had failed. Both hold NAND flash behind a small controller, so on radiation alone I expected them to fail at similar rates. I wanted to know whether radiation explained the difference, and what a board designer should do about it.</p>
+<p>That split into two searches.</p>
+<ul>
+<li>The memory search asked how each kind of memory fails in orbit. It covered SRAM, DRAM, MRAM, FRAM, and SLC, MLC and TLC NAND flash, each against bit upsets, multi-bit upsets, functional interrupts, latch-up and total dose.</li>
+<li>The COTS search asked who has radiation-tested commercial Linux boards and their storage. It looked for SD cards, eMMC, NAND and SPI flash on boards like the BeagleBone and the i.MX family, what killed them, and what flight teams do to keep them alive.</li>
+</ul>
+
+<h2 id="findings">What the literature says</h2>
+<ol>
+<li>Total dose is unlikely to decide it in low Earth orbit. The yearly dose behind normal shielding at station altitude is small next to the total-dose levels where storage parts start failing in ground tests.</li>
+<li>Bit errors in the flash array are rarely what kills a drive. SLC holds more margin than MLC or TLC, and at this dose error correction absorbs most flips in either.</li>
+<li>Reboots have to be part of the test. NASA Goddard&#8217;s 2024 total-dose tests of industrial SSDs found problems that only showed up once the drive was power-cycled in the beam.</li>
+<li>The controller is what kills managed storage. In a 2025 proton test of an NXP i.MX 8M Plus running Linux, about 90% of failures ran through the eMMC storage path. In one, the eMMC controller stayed busy through every driver reset.</li>
+<li>MRAM cells don&#8217;t flip. Commercial MRAM parts still show functional interrupts, and one newer part latched up, all from the CMOS around the cells. I wrote that up on the <a href="mram.html">MRAM page</a>.</li>
+<li>Nobody has published radiation data for the eMMC parts or card controllers on common commercial boards.</li>
+</ol>
+
+<h2 id="map">Where the evidence is</h2>
+<p>Each cell rates how much published heavy-ion and proton ground-test data I found for that memory and that effect. Darker means more. A dashed outline marks a gap in data from real hardware in orbit.</p>
+</div>
+<div class="evmap scroll"><table>
+<caption>Published radiation test data by memory type and effect</caption>
+<thead><tr><th scope="col">Memory</th><th scope="col"><abbr title="Single-event upset, one bit flips">SEU</abbr></th><th scope="col"><abbr title="Multiple-bit upset, one particle flips several bits">MBU</abbr></th><th scope="col"><abbr title="Single-event functional interrupt, the chip hangs or resets">SEFI</abbr></th><th scope="col"><abbr title="Single-event latch-up, a parasitic path shorts the supply">SEL</abbr></th><th scope="col"><abbr title="Total ionizing dose, slow damage that builds up over the mission">TID</abbr></th></tr></thead>
+<tbody>
+<tr><th scope="row">SRAM, planar</th><td class="l3">Lots</td><td class="l3">Lots</td><td class="l1">Little</td><td class="l3">Lots</td><td class="l3">Lots</td></tr>
+<tr><th scope="row">DRAM</th><td class="l3">Lots</td><td class="l2">Some</td><td class="l3">Lots</td><td class="l2">Some</td><td class="l2">Some</td></tr>
+<tr><th scope="row">MRAM</th><td class="l2">Some</td><td class="l1">Little</td><td class="l2">Some</td><td class="l2">Some</td><td class="l2">Some</td></tr>
+<tr><th scope="row">FRAM</th><td class="l2">Some</td><td class="l1">Little</td><td class="l2">Some</td><td class="l2">Some</td><td class="l2">Some</td></tr>
+<tr><th scope="row">NAND, SLC</th><td class="l3">Lots</td><td class="l2">Some</td><td class="l3">Lots</td><td class="l2">Some</td><td class="l3">Lots</td></tr>
+<tr><th scope="row">NAND, MLC</th><td class="l3">Lots</td><td class="l2">Some</td><td class="l2">Some</td><td class="l2">Some</td><td class="l2">Some</td></tr>
+<tr><th scope="row">NAND, TLC and 3D</th><td class="l2">Some</td><td class="l1">Little</td><td class="l1">Little</td><td class="l1">Little</td><td class="l2">Some</td></tr>
+<tr><th scope="row">SD and eMMC controllers</th><td class="l1">Little</td><td class="l0">None</td><td class="l2 gap">Some<span class="xs">, none from orbit</span></td><td class="l1">Little</td><td class="l1">Little</td></tr>
+<tr><th scope="row">FinFET SRAM</th><td class="l2 gap">Some<span class="xs">, none from LEO</span></td><td class="l2 gap">Some<span class="xs">, none from LEO</span></td><td class="l1">Little</td><td class="l1">Little</td><td class="l2">Some</td></tr>
+</tbody></table>
+<p class="evkey"><span class="k l3">Lots</span><span class="k l2">Some</span><span class="k l1">Little</span><span class="k l0">None</span><span class="k gap">Gap in flight data</span></p></div>
+<div class="col">
+<p>Bit-level effects in mature memories are well covered, because an array is easy to test. Write a pattern, irradiate it, read it back and count errors. Functional interrupts are harder. They live in a controller&#8217;s state machines and firmware tables, and they show up as a hang or a device that stops answering. A packaged SD card or eMMC mixes controller and flash responses, and almost no data separates the two in orbit.</p>
+
+<h2 id="conclusion">What I concluded</h2>
+<p>Public lab data can&#8217;t separate a soldered eMMC from an industrial SLC card on radiation alone. If anything, the cell physics favors the SLC card. The difference seen in orbit most likely comes from things that aren&#8217;t radiation at all. SD cards corrupt their internal mapping tables when power drops mid-write. They sit in a spring socket. Card grade varies from lot to lot.</p>
+<p>The biggest unknown is the controller&#8217;s process node. An older, larger node needs more charge to upset and ignores low-energy protons, so a less dense eMMC controller could explain the result on its own. Nobody publishes those nodes.</p>
+<p>Either way, recovery matters more than the raw error rate, so the board fixes from the summary above still apply. The <a href="aegis.html">flight recorder board</a> spends much of its design on sensing, power cycling and watchdogs for this reason.</p>
+
+<h2 id="next">What would settle it</h2>
+<ul>
+<li>Line up every storage failure in flight telemetry against the orbit. Failures in anomaly passes point to trapped protons, failures at high latitude to cosmic rays, and failures right after resets to power-loss corruption.</li>
+<li>Cut power thousands of times mid-write on an eMMC and an industrial SLC card. That tests the most likely failure without a beam.</li>
+<li>Decap one eMMC and one card controller and measure the node. A 6T SRAM cell is about 140 F&#178;, so the node is roughly the square root of the measured cell area over 140.</li>
+<li>Run a heavy-ion test with the controller die and the flash dies exposed separately, so each gets its own cross-section curve.</li>
+</ul>
+
+<h2 id="method">How I ran it</h2>
+<p>I used AI to sweep the literature fast, then read the papers that mattered myself. The sweep ran as teams of agents in three waves. The first gathered sources on parts, environment, test data and silicon structure. The second scored each storage option with a small failure-rate model and had one agent argue against the result. The third checked every claim against its source.</p>
+<p>I ran the model on my own PC and checked that it reproduced the agents&#8217; numbers. An independent reviewer then checked the model and the citations, and I fixed what it found before writing this page.</p>
+<p>Alongside the review I wrote a recorder that saves public NOAA proton, electron and X-ray feeds every 5 minutes and packs them each night with checksums. It is on the <a href="software.html#radzip">software page</a>. The flux numbers here come from AP8 and AE8, not from that archive.</p>
+
+<h2 id="numbers">The environment, in numbers</h2>
+<p>I ran the AP8 and AE8 trapped-particle models along a 420 km, 51.6 degree orbit for one day at 10 second steps.</p>
+</div>
+<div class="tiles"><div><b>8.2%</b><span>of the day inside the anomaly at solar max, 118 minutes. 8.6% and 124 minutes at solar min</span></div><div><b>742</b><span>peak protons above 10 MeV per cm² per second on the track at solar max</span></div><div><b>926</b><span>electrons above 1 MeV per cm² per second, averaged over the orbit at solar max</span></div><div><b>0</b><span>median flux on the track for both protons and electrons. The dose arrives in short spikes</span></div></div>
+<div class="botwo"><figure><picture><source media="(max-width:700px)" srcset="../img/flux-6h-phone.jpg"><img src="../img/b_flux_vs_time_6h.jpg" alt="Two-panel plot of modeled flux over the first six hours of the orbit. Top, protons above 10 MeV on a linear axis: one spike near 290 at 1.4 hours and a small one near 15 at 3 hours. Bottom, the same protons and electrons above 1 MeV on a log axis."></picture><figcaption>The first six hours of modeled flux along the orbit, solar max. The first pass cuts the core of the anomaly and peaks near 290 protons per cm² per second for about 10 minutes. The next only grazes its edge. The rest of the time the flux is close to zero.</figcaption></figure></div>
+<details class="tech"><summary>Technical notes and sources</summary><p>All numbers: omnidirectional integral flux, trapped protons (AP8) and electrons (AE8), computed with IRBEM <code>fly_in_nasa_aeap1</code> through spacepy 0.7.0 (IGRF field at epoch 2026-11-01 12:00 UT), at 420 km altitude unless stated. Label on every plot: "Model: AP8MAX / AE8MAX via IRBEM (spacepy), epoch 2026-11". Flux units: p cm^-2 s^-1 (&gt; 10 MeV) and e cm^-2 s^-1 (&gt; 1 MeV).</p><h4>Why the SAA exists</h4><p>A trapped particle bounces between mirror points along a field line, where the mirror point is set by conservation of the first adiabatic invariant: it reflects where B = B_m = B_eq / sin^2(alpha_eq). Earth's field is not a centered dipole. The best-fit dipole is displaced roughly 500 km from Earth's centre toward the western Pacific and tilted about 10 degrees from the rotation axis, and the non-dipole terms add a large weak-field patch, so the field magnitude at a given altitude is lowest, well below the value at the same altitude and magnetic latitude elsewhere, over the South Atlantic and southern South America. A proton on a drift shell whose mirror field B_m falls inside this weak-field region mirrors at a lower altitude there than it does at other longitudes; the inner-belt population that elsewhere mirrors above ~1000 km therefore dips into LEO over the South Atlantic. Particles whose mirror points over the anomaly fall deep into the dense atmosphere are removed within a drift period (the drift loss cone), so what an ISS-altitude spacecraft sees is the population that only reaches ~400 km over the anomaly and spends the rest of each drift orbit much higher, where atmospheric loss is negligible. The result is a localized flux enhancement at 400 km and a westward-drifting, slowly deepening anomaly (the weak-field region moves and the minimum is deepening on decade timescales). In AP8 this appears naturally because the model is tabulated in (B/B0, L) coordinates and the only longitude dependence enters through the real-field evaluation of B and L at each location. The electron horns at high latitude (plot sheet, bottom) are the outer-belt population whose drift shells reach 400 km at L ~ 3-6, and the electron enhancement in the south Atlantic is the low-altitude end of the same drift-shell effect.</p><h4>Computed environment numbers (24 h, 10 s cadence)</h4><div class="scroll"><table><tr><th>Quantity</th><th>AP8/AE8 MAX</th><th>AP8/AE8 MIN</th></tr><tr><td>SAA definition</td><td>AP8 &gt; 10 MeV flux &gt; 1 p cm^-2 s^-1</td><td>same</td></tr><tr><td>Fraction of time in SAA</td><td>8.19% (118 min/day)</td><td>8.63% (124 min/day)</td></tr><tr><td>SAA passes per 24 h (contiguous runs)</td><td>13</td><td>10</td></tr><tr><td>Orbit-averaged protons &gt; 10 MeV</td><td>8.84 p cm^-2 s^-1</td><td>16.9 p cm^-2 s^-1</td></tr><tr><td>Orbit-averaged electrons &gt; 1 MeV</td><td>926 e cm^-2 s^-1</td><td>408 e cm^-2 s^-1</td></tr><tr><td>Peak proton flux on the track</td><td>742</td><td>1421</td></tr><tr><td>Peak proton flux on the 1-deg map (420 km)</td><td>784 at (-35, -36)</td><td>1456 at (-36, -36)</td></tr><tr><td>Peak electron flux on the track / on the map</td><td>5.3e4 / 7.3e4</td><td>2.2e4 / 4.3e4</td></tr></table></div>
+<p>Median flux on the track is zero for both species at this threshold, i.e. the environment is dominated by short, intense excursions rather than a steady level. Solar maximum lowers trapped protons (atmospheric expansion) and raises outer-belt electrons.</p><h4>Limitations of AP8/AE8</h4><ul><li>Static maps: no dynamics. Real electron flux in the outer belt varies by orders of magnitude over hours to days with geomagnetic storms; AE8 has no notion of this.</li><li>Only two solar-cycle states (MIN and MAX) and no interpolation or uncertainty; the AP8 MIN/MAX maps are for epochs 1964 and 1970 respectively, and AE8 maps for 1964 and 1967, built from 1960s-1970s instruments with known contamination and calibration problems. Using today's IGRF field to place them (done here) moves the anomaly relative to the 1970 map and is itself an approximation.</li><li>Known to under- and over-estimate at LEO: the proton flux in the SAA at low altitude is sensitive to the secular drift and to atmospheric density, neither of which AP8 represents; later models (AP9/AE9, Ginet et al. 2013) report differences of a factor of a few at LEO and substantially higher outer-belt electron flux than AE8 at the extremes.</li><li>Omnidirectional integral flux only: no pitch-angle (east-west asymmetry of the proton flux at LEO), no spectra beyond integral values, no trapped-ion or secondary (albedo, neutron) component and no GCR or SEP contribution.</li><li>Integral thresholds (&gt; 10 MeV protons, &gt; 1 MeV electrons) are convenient; they are not the same as the energy that drives a given effect (&gt; ~30-50 MeV for most proton SEE and displacement damage through shielding, &gt; 1-2 MeV for deep dielectric charging).</li></ul><h4>Sources</h4><ul><li>Sawyer, D. M. and Vette, J. I., "AP-8 Trapped Proton Environment for Solar Maximum and Solar Minimum", NSSDC/WDC-A-R&amp;S 76-06, NASA Goddard, 1976 (and Vette, J. I., "The AE-8 Trapped Electron Model Environment", NSSDC/WDC-A-R&amp;S 91-24, 1991).</li><li>Ginet, G. P. et al., "AE9, AP9 and SPM: New Models for Specifying the Trapped Energetic Particle and Space Plasma Environment", Space Science Reviews 179, 579-615, 2013.</li><li>Tools: IRBEM-Lib (Boscher et al.), SpacePy (Morley et al.) - <code>spacepy.irbempy</code>.</li></ul>
+<p>Generated with <code>data/make_data.py</code>, <code>data/make_plots.py</code>; summary values in <code>data/env_summary.json</code>.</p></details>
+<div class="col">
+<h2 id="reading">Papers to read</h2><p>I found these with <a href="software.html#litlab">Literature Mapper</a>, my literature review pipeline. For space memory radiation effects it ranked 12,661 records by how the field cites them, and the written review cites 612. Every cited identifier was checked against its DOI or archive record. These twelve are where I would start.</p><h3>How one particle upsets a chip</h3><ul class="reading"><li>P. E. Dodd and L. W. Massengill (2003). <a href="https://doi.org/10.1109/tns.2003.813129" target="_blank" rel="noopener">Basic mechanisms and modeling of single-event upset in digital microelectronics</a>. <i>IEEE Transactions on Nuclear Science</i>.</li><li>D. Binder, E. C. Smith and A. B. Holman (1975). <a href="https://doi.org/10.1109/tns.1975.4328188" target="_blank" rel="noopener">Satellite anomalies from galactic cosmic rays</a>. <i>IEEE Transactions on Nuclear Science</i>.</li><li>A. J. Tylka et al. (1997). <a href="https://doi.org/10.1109/23.659030" target="_blank" rel="noopener">CREME96: A revision of the Cosmic Ray Effects on Micro-Electronics code</a>. <i>IEEE Transactions on Nuclear Science</i>.</li><li>L. Artola et al. (2011). <a href="https://doi.org/10.1109/tns.2011.2172220" target="_blank" rel="noopener">In-flight SEU/MCU sensitivity of commercial nanometric SRAMs: operational estimations</a>. <i>IEEE Transactions on Nuclear Science</i>.</li></ul><h3>Latch-up in commercial parts</h3><ul class="reading"><li>J. R. Schwank et al. (2006). <a href="https://doi.org/10.1109/tns.2006.884059" target="_blank" rel="noopener">Effects of angle of incidence on proton and neutron-induced single-event latchup</a>. <i>IEEE Transactions on Nuclear Science</i>.</li><li>S. Vartanian et al. (2020). <a href="https://doi.org/10.1109/redw51883.2020.9325824" target="_blank" rel="noopener">Single event latchup results for COTS devices used on SmallSat missions</a>. <i>IEEE Radiation Effects Data Workshop</i>.</li><li>S. M. Guertin, M. Amrbar and S. Vartanian (2015). <a href="https://doi.org/10.1109/redw.2015.7336730" target="_blank" rel="noopener">Radiation test results for common CubeSat microcontrollers and microprocessors</a>. <i>IEEE Radiation Effects Data Workshop</i>.</li></ul><h3>Flash storage and its controller</h3><ul class="reading"><li>S. Gerardin, M. Bagatin, A. Paccagnella et al. (2013). <a href="https://doi.org/10.1109/tns.2013.2254497" target="_blank" rel="noopener">Radiation effects in flash memories</a>. <i>IEEE Transactions on Nuclear Science</i>.</li><li>F. Irom and D. N. Nguyen (2007). <a href="https://doi.org/10.1109/tns.2007.909984" target="_blank" rel="noopener">Single event effect characterization of high density commercial NAND and NOR nonvolatile flash memories</a>. <i>IEEE Transactions on Nuclear Science</i>.</li><li>E. P. Wilcox, M. B. Joplin and M. D. Berg (2023). <a href="https://doi.org/10.1109/redw61050.2023.10265834" target="_blank" rel="noopener">Single-event effects response of 96- and 176-layer 3D NAND flash memories</a>. <i>IEEE Radiation Effects Data Workshop</i>.</li><li>M. Henkel et al. (2024). <a href="https://doi.org/10.1109/aero58975.2024.10521125" target="_blank" rel="noopener">Mitigating and recovering from radiation induced faults in non-hardened spacecraft flash memory</a>. <i>IEEE Aerospace Conference</i>.</li><li>M. Bagatin, S. Gerardin, A. Paccagnella et al. (2018). <a href="https://doi.org/10.1109/tns.2018.2878911" target="_blank" rel="noopener">Total ionizing dose effects in 3-D NAND flash memories</a>. <i>IEEE Transactions on Nuclear Science</i>.</li></ul><details class="tech"><summary>Other sources used on this page</summary><ul><li>J. L. Barth, C. S. Dyer and E. G. Stassinopoulos, "Space, atmospheric, and terrestrial radiation environments," IEEE Trans. Nucl. Sci., vol. 50, no. 3, 2003.</li><li>D. M. Sawyer and J. I. Vette, "AP-8 trapped proton environment for solar maximum and solar minimum," NSSDC/WDC-A-R&amp;S 76-06, NASA GSFC, 1976.</li><li>J. I. Vette, "The AE-8 trapped electron model environment," NSSDC/WDC-A-R&amp;S 91-24, NASA GSFC, 1991.</li><li>G. P. Ginet et al., "AE9, AP9 and SPM: New models for specifying the trapped energetic particle and space plasma environment," Space Sci. Rev., vol. 179, 2013.</li><li>NASA Electronic Parts and Packaging Program (NEPP) test reports on commercial memories and flash storage.</li></ul></details>
+<p>How these risks shaped a real board is on the <a href="aegis.html">Aegis page</a>, and how MRAM fits in is on the <a href="mram.html">MRAM page</a>.</p>
+</div></div>
+
+</main>
+<section class="contact-solo" id="contact" aria-labelledby="contact-h">
+  <div class="inner">
+    <h2 id="contact-h">Want to build with me?</h2>
+    <p class="role hook">I want forward-deployed engineering, applied AI or space hardware work. Email me or message me on LinkedIn.</p>
+    <div class="rule"></div>
+    <p class="cta">Contact me here.</p>
+    <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+    <p class="small">Houston, Texas.</p>
+  </div>
+</section>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></span><span>Updated December 2026</span></div>
+<script src="../js/site.js"></script>
+</body>
+</html>
