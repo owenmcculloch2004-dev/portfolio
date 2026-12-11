@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Owen McCulloch</title>
 <meta name="description" content="Every project Owen McCulloch has built, grouped by job, with what he did on each.">
-<link rel="stylesheet" href="../css/site.css?v=9">
+<link rel="stylesheet" href="../css/site.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
-  <ul id="navlist"><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation research</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li></ul>
+  <ul id="navlist"><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="software.html">Software</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation research</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li></ul>
 </header>
 <main id="main">
 <section class="work"><div class="wrap">
@@ -45,9 +45,10 @@
 </section>
 <section class="job" id="eclipse"><header><h2>Rice Eclipse</h2><p class="jrole">Avionics</p><p class="jwhen">Houston · Oct 2024 to Mar 2026</p><p class="jsum">High-power rocketry team.</p></header>
 <article class="prow"><div class="pthumb"><img src="../img/eclipse-board.jpg" alt="The flight computer board" loading="lazy"></div><div class="pbody"><h3>AFS V2.0 flight stabilization computer</h3><ul><li>Picked components and co-authored the schematics. RP2350A with IMU, magnetometer, barometer and accelerometer.</li><li>Four servo drivers, current sensing and a power path.</li><li>Wrote firmware for my own SD-card SPI port.</li><li>Simulated a PD control loop in RocketPy with safety logic.</li></ul><ul class="tags"><li>RP2350</li><li>Sensor fusion</li><li>SPI</li><li>RocketPy</li><li>Schematic capture</li></ul><p class="more"><a href="eclipse.html">Eclipse page</a></p></div></article>
-<article class="prow"><div class="pthumb"><img src="../img/eclipse-lab-owen.jpg" alt="Owen in a respirator in the Rice Eclipse lab holding a rocket airframe section" loading="lazy" style="object-position:30% 40%"></div><div class="pbody"><h3>Test stand and benchmark</h3><ul><li>Built a 2-axis test stand and ran a car-top runway test.</li><li>Compared barometers and IMUs and benchmarked 30+ university teams.</li></ul><ul class="tags"><li>Test fixtures</li><li>Sensor characterization</li></ul></div></article>
+<article class="prow nopic"><div class="pbody"><h3>Sensor benchmark</h3><ul><li>Compared barometers and IMUs and benchmarked 30+ university teams.</li></ul><ul class="tags"><li>Sensor characterization</li></ul></div></article>
 </section>
 <section class="job" id="own"><header><h2>My own builds</h2><p class="jrole">Personal projects</p><p class="jwhen">2024 to now</p><p class="jsum">Things I built on my own time.</p></header>
+<article class="prow"><div class="pthumb"><img src="../img/eclipse-lab-owen.jpg" alt="Owen in a respirator building the airframe of his Level 1 rocket" loading="lazy" style="object-position:30% 40%"></div><div class="pbody"><h3>Level 1 certification rocket</h3><ul><li>Built my own Level 1 high-power rocket. Fog scrubbed the launch, so it never flew.</li></ul><ul class="tags"><li>High-power rocketry</li><li>Airframe build</li></ul></div></article>
 <article class="prow"><div class="pthumb"><img src="../img/hob-car.jpg" alt="Owen&#x27;s white 1994 Ford Thunderbird parked on red dirt in West Texas" loading="lazy"></div><div class="pbody"><h3>1994 Thunderbird</h3><ul><li><span class="wip">In progress</span> Mapping and digitizing its ECU.</li><li>Repaired a dash flex circuit by soldering and fixed the cooling system.</li></ul><ul class="tags"><li>ECU</li><li>Soldering</li><li>Automotive repair</li></ul></div></article>
 <article class="prow"><div class="pthumb"><img src="../img/coyote-hc-sn74lvc1g97_pinout.jpg" alt="Coyote hand check with a TI pinout boxed in red as proof for the library symbol" loading="lazy"></div><div class="pbody"><h3>Yoteline</h3><ul><li>Built Coyote, the engine behind Yoteline. It finds each part’s datasheet, confirms the exact order code and checks every symbol pin and footprint pad against it.</li><li>Reads each pin table twice, by PDF text and by OCR, and passes a part only when both match.</li><li>Every field ends VERIFIED or FLAGGED. A flag goes to a person as a yes or no question with the datasheet spot boxed.</li><li>Checked 123 of 125 datasheets on a 125-part library for $0 of model spend. Each catch becomes a code rule and a regression test.</li><li>Next it drives KiCad over MCP to build the schematic and library.</li></ul><ul class="tags"><li>Python</li><li>OCR</li><li>DigiKey and Mouser APIs</li><li>KiCad</li><li>MCP</li><li>Claude Code</li></ul><p class="more"><a href="yoteline.html">Yoteline page</a></p></div></article>
 <article class="prow"><div class="pthumb"><img src="../img/sw-feeds-after.jpg" alt="The recorder’s live view" loading="lazy"></div><div class="pbody"><h3>Space weather recorder</h3><ul><li>A Python pipeline recording 35 live satellite and ISS instrument feeds unattended for five weeks.</li><li>Replayable to any past moment, with each file hash-checked against its source.</li><li>Compacted 41,349 files to 489, about 180 times smaller, with every file re-verified.</li></ul><ul class="tags"><li>Python</li><li>Data pipelines</li><li>SHA-256</li><li>Time-series data</li></ul><p class="more"><a href="software.html">Software page</a></p></div></article>
@@ -65,7 +66,6 @@
 <article class="prow nopic"><div class="pbody"><h3>BeagleBone valve controller board</h3><ul><li>Schematic and PCB layout for a BeagleBone valve controller board.</li></ul><ul class="tags"><li>PCB layout</li><li>BeagleBone</li></ul></div></article>
 <article class="prow nopic"><div class="pbody"><h3>Analog and optoelectronics labs</h3><ul><li>Built an op-amp and BJT voltage regulator and compared it with an LM7805.</li><li>Tested an LED and photodiode optical link from 10 kHz to 1 MHz.</li><li>Characterized solar cells for short-circuit current, open-circuit voltage, max power point and fill factor.</li></ul><ul class="tags"><li>Op amps</li><li>Oscilloscope</li><li>I-V sweeps</li></ul></div></article>
 <article class="prow nopic"><div class="pbody"><h3>Rice EV and Rice Wind</h3><ul><li>Built a CAN telemetry link between the race and chase vehicles, with safety interlocks.</li><li>Rerouted a turbine generator’s wiring and taught newer members to solder.</li></ul><ul class="tags"><li>CAN</li><li>Soldering</li></ul></div></article>
-<article class="prow nopic"><div class="pbody"><h3>OEDK technician</h3><ul><li>Ran Fusion 360, 3D printing, laser cutting and the machine shop for other students.</li></ul><ul class="tags"><li>Fusion 360</li><li>Fabrication</li></ul></div></article>
 </section>
 <section class="job" id="more"><header><h2>Earlier and other work</h2><p class="jwhen">2022 to 2026</p></header>
 <article class="prow"><div class="pthumb"><img src="../img/mittic-render.jpg" alt="Render of the underwater rock splitter" loading="lazy"></div><div class="pbody"><h3>NASA MITTIC and TSGC design challenge</h3><ul><li>Deputy Lead and CTO of Team Cygnus, a national finalist that pitched at Johnson Space Center.</li><li>Turned a NASA patent into an underwater rock-splitter concept with a technical paper and a financial case.</li><li>Made the Fusion 360 render in one day and produced the pitch video.</li></ul><ul class="tags"><li>Fusion 360</li><li>Technical writing</li><li>Pitching</li></ul><p class="more"><a href="mittic.html">MITTIC page</a></p></div></article>
@@ -77,9 +77,10 @@
 </main>
 <section class="contact-solo" id="contact" aria-labelledby="contact-h">
   <div class="inner">
-    <h2 id="contact-h">Get in touch</h2>
-    <p class="role">I want to build hardware that has to keep running out of reach of a repair. I'm looking for electrical and embedded work, and email is the fastest way to reach me.</p>
+    <h2 id="contact-h">Want to build with me?</h2>
+    <p class="role hook">I'm looking for forward-deployed work, work that puts AI to use, and work in space. I want problems that demand technical depth and leave a real impact.</p>
     <div class="rule"></div>
+    <p class="cta">Contact me here.</p>
     <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
     <p class="small">Houston, Texas.</p>
   </div>
