@@ -482,3 +482,34 @@ a{color:inherit}
 .prow.nopic{grid-template-columns:1fr}
 /* v34: video slots that drop out until a recording exists */
 .vslot{margin:1.4rem auto;max-width:860px}.vslot video{width:100%;display:block;background:#0b1524;border-radius:4px}.vslot figcaption{font-size:.9rem;color:#5a6472;margin-top:.4rem}
+
+/* r7: card links had the index ".more" section padding; blurred sensor model */
+.pbody .more{padding:0;background:none}
+.bcard .more{padding:8px 0 0;background:none}
+.blurbox{position:relative;overflow:hidden;height:480px;border:1px solid #d9dad3;background:#fff}
+.blurbox iframe{position:absolute;top:-14px;left:-14px;width:calc(100% + 28px);height:510px;border:0;filter:blur(5px);pointer-events:none}
+.pthumb.blurthumb{background:#fff}
+.pthumb.blurthumb iframe{position:absolute;top:0;left:0;width:880px;height:660px;border:0;transform:scale(.25);transform-origin:0 0;filter:blur(14px);pointer-events:none}
+@media (max-width:720px){.blurbox{height:420px}.pthumb.blurthumb iframe{width:400%;height:400%}}
+/* r8: off the clock page */
+.hob{max-width:600px;margin:0 auto;padding:44px var(--pad) 90px}
+.hob .crumb{margin:0 0 10px;font-size:15px}.hob .crumb a{color:var(--muted)}
+.hob h1{margin:0 0 22px;font-family:var(--display);font-weight:400;font-size:44px;line-height:1.05;color:var(--navy)}
+.hero.hobcar{display:block;min-height:0;max-height:none;background:none}
+.hero.hobcar .car{height:auto;min-height:0;max-height:none;aspect-ratio:4/5;background:var(--navy)}
+.hero.hobcar .car img.fit{object-fit:contain}
+.egg{margin-top:28px;font-size:15px;color:var(--muted)}
+.wip{display:inline-block;margin-right:6px;padding:1px 8px;border:1px solid var(--brass);border-radius:10px;font-size:12px;font-weight:600;letter-spacing:.03em;color:#7a5a12;vertical-align:1px}
+
+/* r9: radiation explainer clips */
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:22px 0 30px}
+.clips.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.clips figure{margin:0}
+.clips video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:var(--navy-deep)}
+.clips figcaption{font-size:15.5px;line-height:1.5;margin-top:8px;color:var(--ink)}
+.clip-one{margin:18px 0 30px;max-width:760px}
+.clip-one video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:6px;border:1px solid var(--rule,#ddd);background:#fff}
+.clip-one figcaption{font-size:15.5px;line-height:1.5;margin-top:8px;color:var(--ink)}
+.lead-board{margin:18px 0 30px}
+.lead-board img{border-radius:6px;display:block}
+.lead-board figcaption{font-size:15.5px;line-height:1.5;margin-top:8px;color:var(--ink)}

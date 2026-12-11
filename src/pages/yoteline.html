@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoteline | Owen McCulloch</title>
-<meta name="description" content="Yoteline, Owen McCulloch’s planned company, and Coyote, a tool that checks each part’s symbol and footprint against its own datasheet before a board is made.">
-<link rel="preload" href="../fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css">
+<meta name="description" content="Yoteline, Owen McCulloch’s own project, and Coyote, its tool that checks each part’s symbol and footprint against its own datasheet before a board is made.">
+<link rel="stylesheet" href="../css/site.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:om28@rice.edu">om28@rice.edu</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
-  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></li></ul>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation research</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li></ul>
 </header>
 <main id="main">
 <section class="pband">
@@ -58,17 +57,51 @@
 <li>1 design problem. A slow interrupt line fed a buffer without Schmitt-trigger inputs. The maker allows 10 ns/V and the line was about 100 to 300 ns/V, an estimate rather than a measurement, which risks false interrupts.</li>
 </ul>
 </div>
-<div class="col"><h2 id="perpart">What each part gets</h2><p>Yoteline catches a wrong pin, pad or order code in a circuit board&#x27;s parts library before the board is built, and every field it passes points to the exact spot in the maker&#x27;s datasheet that proves it. Every part in the library gets its own proof page. Coyote boxes the exact spot in the maker&#x27;s datasheet that settles each field in red, so a pin, a pad or an order code can be checked in seconds. These are real hand checks from a run on public TI and Panasonic parts.</p></div><div class="bo three"><figure class=""><img src="../img/coyote-hc-sn74lvc1g97_pinout.jpg" alt="TI datasheet pinout for a six-pin logic gate with the package outlined in red" loading="lazy"><figcaption>Pinout. Each library pin is matched to the boxed package view, pin by pin.</figcaption></figure><figure class=""><img src="../img/coyote-hc-tcan1051_landpattern.jpg" alt="TI example board layout for an eight-pin VSON package outlined in red" loading="lazy"><figcaption>Land pattern. Pad sizes and pitch are read off the maker&#x27;s board layout and compared to the footprint.</figcaption></figure><figure class=""><img src="../img/coyote-hc-tlv76733_landpattern.jpg" alt="TI land pattern drawing for a voltage regulator package outlined in red" loading="lazy"><figcaption>A regulator&#x27;s land pattern, boxed as the proof for its footprint pads.</figcaption></figure></div><div class="bo two"><figure class=""><img src="../img/coyote-hc-erj2rk_partnumber-decode.jpg" alt="Panasonic how-to-order table with the part number fields outlined in red" loading="lazy"><figcaption>Order code. The resistor&#x27;s full part number is decoded from the maker&#x27;s own ordering table.</figcaption></figure><figure class=""><img src="../img/coyote-hc-erj_packing-code.jpg" alt="Panasonic packing code table with one row outlined in red" loading="lazy"><figcaption>The packing code, the last characters of the order code, proven from the same table.</figcaption></figure></div>
+<div class="col"><h2 id="perpart">What each part gets</h2><p>Yoteline catches a wrong pin, pad or order code in a circuit board&#x27;s parts library before the board is built, and every field it passes points to the exact spot in the maker&#x27;s datasheet that proves it. Every part in the library gets its own proof page. Coyote boxes the exact spot in the maker&#x27;s datasheet that settles each field in red, so a pin, a pad or an order code can be checked in seconds. These are real hand checks from a run on public TI and Panasonic parts.</p></div><div class="bo three"><figure class=""><img src="../img/coyote-hc-sn74lvc1g97_pinout.jpg" alt="TI datasheet pinout for a six-pin logic gate with the package outlined in red" loading="lazy"><figcaption>Pinout. Each library pin is matched to the boxed package view, pin by pin.</figcaption></figure><figure class=""><img src="../img/coyote-hc-tcan1051_landpattern.jpg" alt="TI example board layout for an eight-pin VSON package outlined in red" loading="lazy"><figcaption>Land pattern. Pad sizes and pitch are read off the maker&#x27;s board layout and compared to the footprint.</figcaption></figure><figure class=""><img src="../img/coyote-hc-tlv76733_landpattern.jpg" alt="TI land pattern drawing for a voltage regulator package outlined in red" loading="lazy"><figcaption>A regulator&#x27;s land pattern, boxed as the proof for its footprint pads.</figcaption></figure></div><div class="col"><h3 id="decode">How it reads a part number</h3><p>A name like ERJ-2RKF1002X is not a label to Coyote. It splits the order code into fields with the maker&#x27;s own how-to-order table, the two tables shown below, and stores each field as a plain-code rule with the page that proves it. The footprint check reads the package from its rule instead of guessing from the name. The same rules hold the value, tolerance and power rating that an automated simulation needs for each part. Feeding them into SPICE runs is the next step, and it isn&#x27;t built yet.</p></div>
+<style>
+.pn{max-width:980px;margin:8px auto 34px;padding:0 var(--pad)}
+.pn .code{display:flex;flex-wrap:wrap;gap:4px;font:600 clamp(26px,4vw,46px)/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
+.pn .code span{padding:10px 12px 12px;border-bottom:5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.pn .code .dash{border:0;background:none;color:var(--muted);padding:10px 2px}
+.pn table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.pn th,.pn td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid #d6dbe2}
+.pn th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0}
+.pn td:first-child{font:600 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;border-left:5px solid var(--c)}
+.pn code{font-size:14px;background:#eef1f5;padding:1px 5px;border-radius:3px;white-space:nowrap}
+.pn .k1{--c:#14243c}.pn .k2{--c:#2f6f9f}.pn .k3{--c:#d9a441}.pn .k4{--c:#5b8c5a}.pn .k5{--c:#9a5b8f}
+</style>
+<figure class="pn" aria-label="The order code ERJ-2RKF1002X split into five fields and the rule stored for each">
+<div class="code"><span class="k1">ERJ</span><span class="dash">-</span><span class="k2">2RK</span><span class="k3">F</span><span class="k4">1002</span><span class="k5">X</span></div>
+<table>
+<tr><th>Field</th><th>What the maker&#x27;s table says</th><th>Rule Coyote stores</th></tr>
+<tr class="k1"><td>ERJ</td><td>Thick film chip resistor</td><td><code>type = resistor, thick film</code></td></tr>
+<tr class="k2"><td>2RK</td><td>0402 size, 0.1 W</td><td><code>package = 0402</code> <code>power = 0.1 W</code></td></tr>
+<tr class="k3"><td>F</td><td>&plusmn;1 % tolerance</td><td><code>tolerance = 1 %</code></td></tr>
+<tr class="k4"><td>1002</td><td>Three digits and a multiplier, 100 &times; 10&sup2;</td><td><code>value = 10 k&Omega;</code></td></tr>
+<tr class="k5"><td>X</td><td>Punched carrier tape, 2 mm pitch, 10,000 per reel</td><td><code>packing = tape, 10k reel</code></td></tr>
+</table>
+<figcaption>An order code from the Panasonic ERJ resistor family, split with the maker&#x27;s ordering table shown below. Each rule keeps the datasheet page that proves it.</figcaption>
+</figure>
+<div class="bo two"><figure class=""><img src="../img/coyote-hc-erj2rk_partnumber-decode.jpg" alt="Panasonic how-to-order table with the part number fields outlined in red" loading="lazy"><figcaption>Order code. The resistor&#x27;s full part number is decoded from the maker&#x27;s own ordering table.</figcaption></figure><figure class=""><img src="../img/coyote-hc-erj_packing-code.jpg" alt="Panasonic packing code table with one row outlined in red" loading="lazy"><figcaption>The packing code, the last characters of the order code, proven from the same table.</figcaption></figure></div>
 <div class="bo two"><figure class=""><img src="../img/sw-yoteline-before.jpg" alt="Made-up datasheet pin functions table with ruled cells"><figcaption>A pin table the self-test generates with errors planted in it. It uses made-up data, so no real part is on screen.</figcaption></figure><figure class=""><img src="../img/sw-yoteline-after.jpg" alt="Text render of the self-test result with PASS on each check"><figcaption>The self-test reading back 16 of 16 planted cells in each table style and catching every planted library error.</figcaption></figure></div>
 <div class="col">
 <h2 id="kicad">Building the schematic</h2>
 <p>The next stage takes the checked parts list and netlist and has Claude build the schematic and library in KiCad 10 over MCP, with me approving each flag. A board drawn this way is checked against its own netlist until the diff comes back empty.</p>
-<h2 id="yoteline">Yoteline</h2>
-<p>Yoteline is the company I plan to build on Coyote. It would check a schematic to a rating level, such as a NASA or automotive standard, one requirement at a time. That covers grounding, isolation, fusing, connector pin rules and derating. It would run bring-your-own-key, since distributor terms don’t allow a shared database of their data. Student CubeSat teams are the first users I want.</p>
+<h2 id="yoteline">Where Yoteline goes next</h2>
+<p>Next I want Yoteline to check a schematic to a rating level, such as a NASA or automotive standard, one requirement at a time. That covers grounding, isolation, fusing, connector pin rules and derating. It would run bring-your-own-key, since distributor terms don’t allow a shared database of their data. I want student CubeSat teams to be the first to use it.</p>
 <p class="note">The flight recorder board on the <a href="aegis.html">Aegis page</a> was not made with Yoteline. The 75 schematic problems on the <a href="cubesat.html">OwlSat page</a> came from a separate AI review of the KiCad files, not from Coyote.</p>
 </div></div>
 </main>
-<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf">Résumé</a></span><span>Updated December 2026</span></div>
+<section class="contact-solo" id="contact" aria-labelledby="contact-h">
+  <div class="inner">
+    <h2 id="contact-h">Get in touch</h2>
+    <p class="role">I want to build hardware that has to keep running out of reach of a repair. I'm looking for electrical and embedded work, and email is the fastest way to reach me.</p>
+    <div class="rule"></div>
+    <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
+    <p class="small">Houston, Texas.</p>
+  </div>
+</section>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span><span>Updated December 2026</span></div>
 <script src="../js/site.js"></script>
 </body>
 </html>
