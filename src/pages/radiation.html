@@ -89,12 +89,12 @@
 </tbody></table>
 <p class="evkey"><span class="k l3">Lots</span><span class="k l2">Some</span><span class="k l1">Little</span><span class="k l0">None</span><span class="k gap">Gap in flight data</span></p></div>
 <div class="col">
-<p>Bit-level effects in mature memories are well covered, because an array is easy to test. Write a pattern, irradiate it, read it back and count errors. Functional interrupts are harder. They live in a controller&#8217;s state machines and firmware tables, and they show up as a hang or a device that stops answering. A packaged SD card or eMMC mixes controller and flash responses, and almost no data separates the two in orbit. My question sits right in that hole.</p>
+<p>Bit-level effects in mature memories are well covered, because an array is easy to test. Write a pattern, irradiate it, read it back and count errors. Functional interrupts are harder. They live in a controller&#8217;s state machines and firmware tables, and they show up as a hang or a device that stops answering. A packaged SD card or eMMC mixes controller and flash responses, and almost no data separates the two in orbit.</p>
 
 <h2 id="conclusion">What I concluded</h2>
 <p>Public lab data can&#8217;t separate a soldered eMMC from an industrial SLC card on radiation alone. If anything, the cell physics favors the SLC card. The difference seen in orbit most likely comes from things that aren&#8217;t radiation at all. SD cards corrupt their internal mapping tables when power drops mid-write. They sit in a spring socket. Card grade varies from lot to lot.</p>
 <p>The biggest unknown is the controller&#8217;s process node. An older, larger node needs more charge to upset and ignores low-energy protons, so a less dense eMMC controller could explain the result on its own. Nobody publishes those nodes.</p>
-<p>For a board designer the practical answer comes out the same either way. Recovery matters more than the raw error rate. Every storage device needs its own way to be power-cycled, and the board needs an external watchdog and a boot counter that falls back to a known-good image. The <a href="aegis.html">flight recorder board</a> spends much of its design on sensing, power cycling and watchdogs for this reason.</p>
+<p>Either way, recovery matters more than the raw error rate, so the board fixes from the summary above still apply. The <a href="aegis.html">flight recorder board</a> spends much of its design on sensing, power cycling and watchdogs for this reason.</p>
 
 <h2 id="next">What would settle it</h2>
 <ul>
@@ -109,7 +109,7 @@
 <p>I ran the model on my own PC and checked that it reproduced the agents&#8217; numbers. An independent reviewer then found four errors that would have changed the answer. The proton flux was three to ten times too low. One reset path was counted twice. Two papers were cited for things they didn&#8217;t say. A board-level reset path was missing. All four are fixed on this page.</p>
 
 <h2 id="numbers">The environment, in numbers</h2>
-<p>I ran the AP8 and AE8 trapped-particle models along a 420 km, 51.6 degree orbit for one day at 10 second steps. These are model numbers for the station&#8217;s orbit, not readings from a sensor.</p>
+<p>I ran the AP8 and AE8 trapped-particle models along a 420 km, 51.6 degree orbit for one day at 10 second steps.</p>
 </div>
 <div class="tiles"><div><b>8.2%</b><span>of the day inside the South Atlantic Anomaly, about 118 minutes, at solar max</span></div><div><b>13</b><span>separate passes through the anomaly per day at solar max, 10 at solar min</span></div><div><b>8.8</b><span>protons above 10 MeV per cm² per second, averaged over the orbit at solar max</span></div><div><b>926</b><span>electrons above 1 MeV per cm² per second, averaged over the orbit at solar max</span></div></div>
 <div class="botwo"><figure class=""><picture><source media="(max-width:700px)" srcset="../img/flux-6h-phone.jpg"><img src="../img/b_flux_vs_time_6h.jpg" alt="Plot of modeled proton and electron flux over six hours. Two spikes mark passes through the anomaly."></picture><figcaption>Six hours of modeled flux along the orbit. Each spike is a pass through the anomaly. Between passes the flux is close to zero.</figcaption></figure></div>
@@ -122,8 +122,8 @@
 <div class="clips">
 <figure><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/rad-s3-bitflip.jpg" aria-label="A single bit flip"><source src="../vid/rad-s3-bitflip.mp4" type="video/mp4"></video><figcaption>One strike flips the SRAM cell. The MRAM cell stores its bit as magnetization, so the same strike leaves it alone.</figcaption></figure>
 <figure><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/rad-s4-latchup.jpg" aria-label="Latch-up"><source src="../vid/rad-s4-latchup.mp4" type="video/mp4"></video><figcaption>The strike turns on a parasitic thyristor that shorts the chip’s own supply. Current keeps climbing until the power is removed.</figcaption></figure>
-<figure><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/rad-s5-dose.jpg" aria-label="Total dose"><source src="../vid/rad-s5-dose.mp4" type="video/mp4"></video><figcaption>Charge builds up in the oxide over months. Each cell&#8217;s stored level drifts toward the read threshold until some bits read wrong. In this orbit dose builds slowly: a few hundred rad a year, against storage failure thresholds that start above 7 krad.</figcaption></figure>
-<figure><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/rad-s6-storage.jpg" aria-label="Flash storage under strikes"><source src="../vid/rad-s6-storage.mp4" type="video/mp4"></video><figcaption>Error correction fixes bits flipped in the flash array. The controller is the weak point. A hung controller only comes back with a power cycle, which is the failure the literature keeps pointing to.</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/rad-s5-dose.jpg" aria-label="Total dose"><source src="../vid/rad-s5-dose.mp4" type="video/mp4"></video><figcaption>Charge builds up in the oxide over months. Each cell&#8217;s stored level drifts toward the read threshold until some bits read wrong. In this orbit that takes years.</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/rad-s6-storage.jpg" aria-label="Flash storage under strikes"><source src="../vid/rad-s6-storage.mp4" type="video/mp4"></video><figcaption>Error correction fixes bits flipped in the flash array. The controller is the weak point. A hung controller only comes back with a power cycle.</figcaption></figure>
 </div>
 
 <details class="tech"><summary>Sources</summary><ul>

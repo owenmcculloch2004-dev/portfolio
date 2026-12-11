@@ -28,12 +28,12 @@
 <div class="article"><div class="col">
 <p class="lede">The team&#x27;s tasks lived across eleven Google Drive folders and a set of CAD files. I built a browser console that puts each open task on the part of the satellite it belongs to, and a Discord bot that keeps it current. On the electronics side, I ran a check of the team&#x27;s KiCad schematics that listed 75 problems for the team to confirm.</p>
 <h2>The console</h2>
-<p>It loads the team&#x27;s 2023 fit-check CAD into a 3D scene you can explode. I split the scene into 13 zones, such as structure, solar panels, the flight computer and the radio. Each zone carries the open tasks for that part. The paperwork stack, the cash and the test table are drawn to scale beside the satellite, so the size of the job is something you can see.</p>
+<p>It loads the team&#x27;s 2023 fit-check CAD into a 3D scene you can explode. I split the scene into 13 zones, such as structure, solar panels, the flight computer and the radio. Each zone carries the open tasks for that part. The paperwork stack, the cash and the test table are drawn to scale beside the satellite.</p>
 </div>
 <div class="bo two"><figure><img src="../img/cubesat-before-drive.jpg" alt="Google Drive folder view showing eleven CubeSat team folders"><figcaption>Before: the team&#x27;s shared Drive, split across eleven folders.</figcaption></figure><figure><img src="../img/cubesat-mission.jpg" alt="3D view of the CubeSat with task markers on its parts"><figcaption>After: the same files in my console. Each numbered marker is an open task, sitting on the part it belongs to.</figcaption></figure></div>
 <div class="col">
 <p>Behind the 3D view is a ranked tracker of 50 tasks in seven color-coded categories, with the top three always on screen. A quest tree of 146 steps runs from today to release from the ISS. Its dates recalculate daily from the tracker. Each panel shows when its source Drive files last changed and flags itself stale until they are re-read.</p>
-<p>The step durations are estimates from public sources, and the app labels them as estimates. Those are the numbers I most want the team to check.</p>
+<p>The step durations are estimates from public sources, and the app labels them as estimates.</p>
 <h2>The Discord bot</h2>
 <p>The team plans its work on Discord. My bot runs every new message through AI, which decides whether to add a task or update one already on the tree. Anyone can still edit tasks by hand in the console. The console will be hosted on its own site.</p>
 <figure class="clip-one"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/owlsat-tracker.jpg" aria-label="The OwlSat task tracker running on sample data"><source src="../vid/owlsat-tracker.mp4" type="video/mp4"></video><figcaption>The tracker the bot feeds, on sample data with teammates&#x27; names replaced. It ranks the top three tasks, filters by category and searches every task.</figcaption></figure>

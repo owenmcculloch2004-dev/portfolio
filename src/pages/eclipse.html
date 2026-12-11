@@ -40,12 +40,12 @@
 <div class="split"><div class="col">
 <p class="lede">Active Flight Stabilization corrects a rocket&#x27;s attitude while it flies. Four servo-driven canards near the nose push back against any tilt, run by a closed-loop controller on a custom RP2350A flight computer. I was one of a small avionics team. We presented the design at a formal review in November 2025 and ran it on the stand and on a car-roof rig. The program closed in March 2026 before it flew.</p>
 <h2>My part</h2>
-<p>Before we chose parts, I benchmarked the flight computers flown by more than 30 university teams against their published altitude error. That comparison shaped our selection. I led the comparison of barometers and IMUs, helped select components, co-authored the schematics, routed traces and ran electrical checks.</p>
+<p>Before we chose parts, I benchmarked the flight computers flown by more than 30 university teams against their published altitude error. I led the comparison of barometers and IMUs, helped select components, co-authored the schematics, routed traces and ran electrical checks.</p>
 <p>Giving the microSD card its own SPI bus was my call. A card can hold its bus busy for many milliseconds while it finishes a write. On the IMU&#x27;s bus, that would stall a read the control loop was waiting on.</p>
-</div><figure><img src="../img/eclipse-launch-site-prep.jpg" alt="Owen in a NASA jacket working on rocket hardware at the launch site" loading="lazy"><figcaption>Me getting a rocket ready on launch day with Rice Eclipse.</figcaption></figure></div>
+</div><figure><img src="../img/eclipse-launch-site-prep.jpg" alt="Owen in a NASA jacket working on rocket hardware at the launch site" loading="lazy"><figcaption>Prepping my rocket at a Rice Eclipse launch.</figcaption></figure></div>
 <div class="col">
 <h2 id="board">The flight computer, part by part</h2>
-<p>The board is round so it drops into a 3 inch body tube. Every part on it has one job in the loop. There is no radio and no GPS. The board only needs its own rotation and the air around it.</p>
+<p>The board is round so it drops into a 3 inch body tube. There is no radio and no GPS. The board only needs its own rotation and the air around it.</p>
 </div>
 <div class="split rev"><figure><img src="../img/eclipse-board.jpg" alt="Annotated render of the AFS flight computer with each part labeled" loading="lazy"><figcaption>The V2 board, labeled. Servo headers along the top, sensors on the right, power on the left.</figcaption></figure><div class="col">
 <table class="plain">
@@ -87,7 +87,7 @@
 </div>
 <div class="bo two"><figure><img src="../img/eclipse-afs-placement.jpg" alt="Slide showing the stabilization section inside the rocket body and its flight numbers" loading="lazy"><figcaption>From our design review: where the stabilization section sits. Canards near the nose give the most turning force for the least drag.</figcaption></figure><figure><img src="../img/eclipse-rocketpy-sim.jpg" alt="RocketPy three-dimensional flight path plot" loading="lazy"><figcaption>From the same review: a RocketPy flight path we used to test the controller in still air.</figcaption></figure></div>
 <div class="col">
-<p>The filter tuning and controller gains were still being set when the program closed. This page shows the design. There are no flight results.</p>
+<p>Filter tuning and controller gains were still being set when the program closed.</p>
 </div></div>
 <nav class="nextprev" aria-label="More pages"><a href="cubesat.html"><small>Previous</small>Rice CubeSat</a><a class="r" href="ensign.html"><small>Next</small>Ensign Energy</a></nav>
 </main>
