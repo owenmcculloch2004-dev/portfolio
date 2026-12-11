@@ -20,40 +20,39 @@
     <p class="crumb"><a href="projects.html#psu">Projects</a></p>
     <h1>Penn State</h1>
     <div class="rule"></div>
-    <p class="role">NSF REU Researcher, the Keim Lab, Penn State. Took a novel shear rheometer from whiteboard to validated instrument alone in ten weeks</p>
+    <p class="role">NSF REU Researcher, the Keim Lab. I built the lab&#x27;s prototype interfacial shear rheometer alone in ten weeks.</p>
     <p class="when">Summer 2024, State College, Pennsylvania</p>
   </div>
-  <figure class="ph" style="margin:0"><img src="../img/psu-owen-at-rheometer.jpg" alt="Owen in a lab coat working at his rheometer on an optical table" style="object-position:50% 50%"><figcaption class="cap">The rheometer prototype, a stepper-driven probe on a linear stage under a microscope</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="../img/psu-owen-at-rheometer.jpg" alt="Owen in a lab coat working at his rheometer on an optical table" style="object-position:50% 50%"><figcaption class="cap">Me at the rheometer I built. The probe rides a stepper-driven linear stage under a microscope.</figcaption></figure>
 </section>
 <div class="article"><div class="col">
-<h2>The assignment</h2>
-<p>My PI expected students who had taken differential equations. I arrived from community college with calculus as my most advanced class and almost no coding. The assignment was open. Learn interfacial shear rheometry and build a prototype in ten weeks on a $4,000 budget.</p>
+<p class="lede">The lab asked for a working prototype in ten weeks on a $4,000 budget. It calibrated in week seven, three weeks early, and I spent under $600. The results went into the lab&#x27;s NSF grant proposal for the full instrument. My poster on it placed 2nd of more than 300 at the APS summit.</p>
+<h2>What it measures</h2>
 <p>An interfacial shear rheometer measures how stiff and how fluid the thin layer between two fluids is. It drives a probe back and forth at the interface. A camera tracks particles through a microscope, and Python solves for the lag between the drive and the response. That lag gives the storage and loss moduli of films in emulsions, foams and gels. The instrument calibrates against a water-air interface with a known modulus.</p>
-<h2>How I went about it</h2>
-<p>I spent my first two weeks in the library teaching myself differential equations from practice problems, then rheology, then the lab&#x27;s Python.</p>
-<p>Instruments like this usually drive the probe with magnetic coils. The study it was for used magnetic particles that a coil would disturb. So I drove it with a precise linear stage and stepper motors programmed in Python. I sized the probe with back-of-the-napkin beam theory, then checked the numbers in code for PEEK, plastic and brass tubing.</p>
-<p>I built from lab discards and machine-shop scrap first and bought parts last. I machined slots into the T-slot framing and epoxied parts in place. My code went into the lab&#x27;s Python repository, which was thousands of lines and almost ten years old.</p>
-</div>
-
-
-<div class="col">
-<h2>The build</h2>
+<h2>Where I started</h2>
+<p>My PI expected students who had taken differential equations. I came from community college with calculus as my most advanced class and almost no coding. I spent my first two weeks in the library teaching myself differential equations from practice problems, then rheology, then the lab&#x27;s Python.</p>
+<h2>Design choices</h2>
+<p>Instruments like this usually drive the probe with magnetic coils. The study this one was for used magnetic particles, and a coil would disturb them. I drove the probe with a precise linear stage and stepper motors programmed in Python instead.</p>
+<p>I sized the probe with back-of-the-napkin beam theory, then checked the numbers in code for PEEK, plastic and brass tubing. I built from lab discards and machine-shop scrap first and bought parts last. I machined slots into the T-slot framing and epoxied parts in place. My code went into the lab&#x27;s Python repository, which was thousands of lines and almost ten years old.</p>
+<h2>The probe</h2>
 <p>The probe was monofilament thinner than a hair, tied through brass filaments with a glass capillary between them. I made about 100 before one survived handling. I built them under a microscope I repaired from the discard pile and wired with LED lighting.</p>
-<p>The first calibration failed because moving air in the room disturbed the interface. I built an airflow shield from a T-slot cage wrapped in the plastic bags the lab&#x27;s acrylic sheets came in. It had flaps so the microscope could still slide through.</p>
-</div><div class="bo one"><figure class=""><img src="../img/psu-probe-hand-built.jpg" alt="Fingers holding a monofilament probe threaded through thin brass tubing over a lab bench" loading="lazy"><figcaption>Tying one of about 100 probes. The monofilament is thinner than a hair.</figcaption></figure></div><div class="col">
-<h2>Result</h2>
-<p>It calibrated around week seven, three weeks early. I spent under $600 of the $4,000. The results went into the lab&#x27;s NSF grant proposal for the full instrument.</p>
-</div><div class="bo one"><figure><img src="../img/psu-decay-fit.jpg" alt="A Jupyter plot of a slowly decaying oscillation with a fitted curve over about five seconds" loading="lazy"><figcaption>A damped oscillation fitted in the lab&#x27;s Python notebook, July 2024. The fit gives the frequency the calibration uses.</figcaption></figure></div><div class="col"><h2 id="aps">Presenting at APS</h2><p>I wrote the poster and presented it at the American Physical Society summit in Anaheim in March 2025. Two lab members were my co-authors. I placed 2nd of more than 300 presenters.</p><p class="note">Source: <a href="https://takeflightscholars.rice.edu/stories/take-flight-alumnus-wins-research-award">Rice Take Flight, April 1, 2025</a></p>
 </div>
-<div class="bo one"><figure class=""><img src="../img/psu-poster-owen-blur.jpg" alt="Owen with his poster"><figcaption>Presenting at APS in Anaheim.</figcaption></figure></div>
+<div class="bo one"><figure><img src="../img/psu-probe-hand-built.jpg" alt="Fingers holding a monofilament probe threaded through thin brass tubing over a lab bench" loading="lazy"><figcaption>Tying one of the roughly 100 probes by hand. The monofilament is thinner than a hair, so most broke in handling.</figcaption></figure></div>
 <div class="col">
-</div></div>
+<h2>Calibration</h2>
+<p>The first calibration failed. Moving air in the room was disturbing the interface. I built an airflow shield from a T-slot cage wrapped in the plastic bags the lab&#x27;s acrylic sheets came in, with flaps so the microscope could still slide through. It calibrated around week seven.</p>
+<h2 id="aps">APS poster</h2>
+<p>I wrote the poster and presented it at the American Physical Society summit in Anaheim in March 2025. Two lab members were my co-authors. I placed 2nd of more than 300 presenters.</p>
+<p class="note">Source: <a href="https://takeflightscholars.rice.edu/stories/take-flight-alumnus-wins-research-award">Rice Take Flight, April 1, 2025</a></p>
+</div>
+<div class="bo two"><figure><img src="../img/psu-decay-fit.jpg" alt="A Jupyter plot of a slowly decaying oscillation with a fitted curve over about five seconds" loading="lazy"><figcaption>My calibration data, July 2024. A damped oscillation fitted in the lab&#x27;s Python notebook. The fitted frequency is what the calibration uses.</figcaption></figure><figure><img src="../img/psu-poster-owen-blur.jpg" alt="Owen standing beside his research poster at APS" loading="lazy"><figcaption>With my poster at APS in Anaheim, March 2025. It placed 2nd of more than 300.</figcaption></figure></div>
+</div>
 <nav class="nextprev" aria-label="More pages"><a href="ensign.html"><small>Previous</small>Ensign Energy</a><a class="r" href="software.html"><small>Next</small>Software and AI</a></nav>
 </main>
 <section class="contact-solo" id="contact" aria-labelledby="contact-h">
   <div class="inner">
     <h2 id="contact-h">Want to build with me?</h2>
-    <p class="role hook">I'm looking for forward-deployed work, work that puts AI to use, and work in space. I want problems that demand technical depth and leave a real impact.</p>
+    <p class="role hook">I want forward-deployed engineering, applied AI or space hardware work. Email me or message me on LinkedIn.</p>
     <div class="rule"></div>
     <p class="cta">Contact me here.</p>
     <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>

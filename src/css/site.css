@@ -559,3 +559,13 @@ a{color:inherit}
   .article .gap-m p{margin:0 0 8px;padding:12px 14px;background:#fff;border:1px solid #d3d4cd;font-size:16px;line-height:1.45}
   .gap-m p b{display:block;color:var(--navy)}.article .gap-m p.gap{border:2px dashed var(--brass)}
 }
+
+/* 2026-12-11 web polish: wider reading column, figures break out of the text column on wide screens */
+.article .col{max-width:780px}
+.article .col.wide>h2,.article .col.wide>p,.bo.one figcaption{max-width:780px}
+.article p{font-size:19px;line-height:1.65}
+@media (min-width:1100px){
+  .article .col figure.inline{width:min(1040px,calc(100vw - 2*var(--pad)));margin:48px 0 48px 50%;transform:translateX(-50%)}
+  .article .col figure.inline img{max-height:640px;width:auto;max-width:100%;margin:0 auto}
+  .article .col figure.inline figcaption{max-width:780px;margin:12px auto 0}
+}

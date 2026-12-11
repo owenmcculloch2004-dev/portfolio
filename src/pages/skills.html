@@ -4,8 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skills | Owen McCulloch</title>
-<meta name="description" content="Owen McCulloch’s skills in test, software, interfaces, hardware design, embedded and field work.">
+<meta name="description" content="Owen McCulloch’s skills in hardware design, embedded systems, test, software and field work.">
 <link rel="stylesheet" href="../css/site.css?v=13">
+<style>
+.skillpage .skhint{margin:0 0 18px;font-size:16px;color:var(--muted)}
+.skillpage .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.skillpage .groups section{display:block;padding:22px 0 18px;border-top:3px solid var(--navy)}
+.skillpage .groups h2{font-size:25px;margin:0 0 12px}
+.skillpage .groups h3{margin:16px 0 8px;font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.skillpage .groups ul{columns:1}
+.skillpage .groups ul.inl{display:flex;flex-wrap:wrap;gap:6px 18px}
+.skillpage .groups ul.inl li{margin:0}
+.skillpage .groups li{font-size:16.5px;margin:0 0 7px;padding-left:14px;position:relative}
+.skillpage .groups li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--brass)}
+.skillpage .groups a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:3px}
+.skillpage .groups a:hover{color:var(--ink);text-decoration-color:var(--navy)}
+.skillpage .groups section.wide{grid-column:span 2}
+.skillpage .groups section.wide ul{columns:2;column-gap:40px}
+@media (max-width:1000px){.skillpage .groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.skillpage .groups{grid-template-columns:minmax(0,1fr)}.skillpage .groups section.wide{grid-column:auto}.skillpage .groups section.wide ul{columns:1}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -17,18 +35,20 @@
 <main id="main">
 <div class="work"><div class="wrap skillpage">
 <h1>Skills</h1>
-<section><h2>Test, build and quality</h2><ul><li>Bench test and fault isolation with oscilloscope and DMM</li><li>Data acquisition and logging</li><li>Test fixtures and equipment</li><li>Vibration and EMI/EMC test</li><li>Thermal modeling</li><li>Soldering and rework</li><li>Harness design and fabrication</li><li>Conformal coating</li><li>AS9100 procedures (TPS, ECO, MIP, NCR)</li></ul></section>
-<section><h2>Software and AI</h2><ul><li>Python (pandas, pytest)</li><li>SQL and SQLite</li><li>MATLAB</li><li>Time-series telemetry data</li><li>Git and CI</li><li>Bash</li><li>PowerShell</li><li>Linux</li><li>Docker</li><li>JavaScript</li><li>Agentic AI workflows (Claude Code, LangGraph)</li><li>RAG and vector databases</li><li>MCP servers</li><li>Browser automation</li><li>OCR</li><li>Test automation</li></ul></section>
-<section><h2>Interfaces</h2><ul><li>UART</li><li>SPI</li><li>I2C</li><li>CAN</li><li>RS-422/485</li><li>MIL-STD-1553</li><li>USB</li><li>SATA</li><li>Ethernet</li><li>Telemetry and commanding</li><li>NASA SSPs and ISS ICDs</li></ul></section>
-<section><h2>Hardware design</h2><ul><li>Schematic capture and PCB layout in Altium and KiCad</li><li>SPICE simulation</li><li>Power distribution and protection</li><li>Power quality</li><li>Hardware watchdogs</li><li>Analog signal conditioning</li><li>NASA-standard derating</li><li>FMEA</li><li>Radiation effects on memory</li><li>Fusion 360 CAD</li></ul></section>
-<section><h2>Embedded</h2><ul><li>C and C++ firmware for 16-bit and ARM Cortex-M microcontrollers</li><li>Embedded Linux on ARM Cortex-A from bootloader and device tree to kernel</li><li>Board bring-up</li><li>Register-level debug over JTAG and SWD</li><li>Hardware and firmware reverse engineering</li></ul></section>
-<section><h2>Field and other</h2><ul><li>End-user interviews and training</li><li>VFDs</li><li>PLC ladder logic</li><li>Lockout-tagout</li><li>Heavy equipment</li><li>First Aid/CPR</li><li>Public speaking in English and Spanish</li></ul></section>
+<p class="skhint">Underlined skills link to the project where I used them.</p>
+<div class="groups">
+<section><h2>Hardware design and tools</h2><ul><li><a href="aegis.html">Schematic capture and PCB layout in Altium and KiCad</a></li><li><a href="aegis.html">SPICE simulation</a></li><li><a href="aegis.html">Power distribution and protection</a></li><li>Power quality</li><li><a href="aegis.html">Hardware watchdogs</a></li><li>Analog signal conditioning</li><li><a href="aegis.html">NASA-standard derating</a></li><li><a href="aegis.html">Thermal modeling</a></li><li><a href="isla.html">FMEA</a></li><li><a href="radiation.html">Radiation effects on memory</a></li><li><a href="aegis.html">Harness design and fabrication</a></li><li><a href="mittic.html">Fusion 360 CAD</a></li></ul></section>
+<section><h2>Embedded and firmware</h2><ul><li>C and C++ firmware for 16-bit and ARM Cortex-M microcontrollers</li><li><a href="aegis.html">Embedded Linux on ARM Cortex-A from bootloader and device tree to kernel</a></li><li>Board bring-up</li><li><a href="aegis.html">Register-level debug over JTAG and SWD</a></li><li><a href="isla.html">Hardware and firmware reverse engineering</a></li></ul><h3>Interfaces</h3><ul class="inl"><li><a href="aegis.html">UART</a></li><li><a href="eclipse.html">SPI</a></li><li><a href="eclipse.html">I2C</a></li><li>CAN</li><li>RS-422/485</li><li>MIL-STD-1553</li><li>USB</li><li>SATA</li><li>Ethernet</li><li>Telemetry and commanding</li><li>NASA SSPs and ISS ICDs</li></ul></section>
+<section><h2>Test, lab and build</h2><ul><li>Bench test and fault isolation with oscilloscope and DMM</li><li>Data acquisition and logging</li><li>Test fixtures and equipment</li><li><a href="aegis.html">Vibration and EMI/EMC test</a></li><li>Soldering and rework</li><li><a href="aegis.html">Conformal coating</a></li><li>AS9100 procedures (TPS, ECO, MIP, NCR)</li></ul></section>
+<section class="wide"><h2>Software and AI</h2><ul><li><a href="software.html">Python (pandas, pytest)</a></li><li>SQL and SQLite</li><li>MATLAB</li><li>Time-series telemetry data</li><li>Git and CI</li><li>Bash</li><li>PowerShell</li><li>Linux</li><li>Docker</li><li>JavaScript</li><li><a href="software.html">Agentic AI workflows (Claude Code, LangGraph)</a></li><li>RAG and vector databases</li><li><a href="software.html">MCP servers</a></li><li>Browser automation</li><li>OCR</li><li>Test automation</li></ul></section>
+<section><h2>Field and other</h2><ul><li><a href="ensign.html">End-user interviews and training</a></li><li><a href="ensign.html">VFDs</a></li><li>PLC ladder logic</li><li>Lockout-tagout</li><li>Heavy equipment</li><li>First Aid/CPR</li><li><a href="isla.html">Public speaking in English and Spanish</a></li></ul></section>
+</div>
 </div></div>
 </main>
 <section class="contact-solo" id="contact" aria-labelledby="contact-h">
   <div class="inner">
     <h2 id="contact-h">Want to build with me?</h2>
-    <p class="role hook">I'm looking for forward-deployed work, work that puts AI to use, and work in space. I want problems that demand technical depth and leave a real impact.</p>
+    <p class="role hook">I want forward-deployed engineering, applied AI or space hardware work. Email me or message me on LinkedIn.</p>
     <div class="rule"></div>
     <p class="cta">Contact me here.</p>
     <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>

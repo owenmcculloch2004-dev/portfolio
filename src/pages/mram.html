@@ -24,6 +24,11 @@
 .evkey .k{padding:4px 10px;border-radius:4px}
 .evkey .k.gap{background:#fff}
 @media (max-width:520px){.evmap table{font-size:13px}.evmap td,.evmap th{padding:7px 4px}}
+.pband{grid-template-columns:1fr;min-height:0}
+.pband .role{max-width:40em}
+.article .col li{font-size:19px;line-height:1.6}
+.article .evmap{max-width:780px;margin-left:auto;margin-right:auto}
+.article .evmap thead th:first-child{width:40%}
 </style>
 </head>
 <body>
@@ -44,14 +49,14 @@
   </div>
 </section>
 <div class="article"><div class="col">
-<p>MRAM stores a bit as the direction of a tiny magnet, not as charge. A heavy ion that would flip an SRAM bit or drain a flash cell has nothing in the magnet to discharge. That makes MRAM a natural home for the few things a spacecraft computer can’t afford to lose. The catch is that the transistors around the magnet are ordinary CMOS, and they fail like any other chip.</p>
+<p>MRAM stores each bit in the direction of a tiny magnet. A heavy ion that would flip an SRAM bit or drain a flash cell has nothing in the magnet to discharge. That suits the few things a spacecraft computer can’t afford to lose. The catch: the transistors around the magnet are ordinary CMOS, and they fail like any other chip.</p>
 
 <h2 id="plan">How I planned to use it</h2>
-<p>I was architecting the boot chain and a radiation experiment for a commercial Linux flight computer on an ISS payload. MRAM had three jobs on that board.</p>
+<p>I was architecting the boot chain and a radiation experiment for a commercial Linux flight computer on an ISS payload. I gave MRAM three jobs on that board.</p>
 <ul>
 <li>Keep the fault log and the boot counter. Both are written on every boot and every fault, so they need a memory that survives power cuts and doesn’t wear out. The bootloader reads the counter and switches to a known-good image after too many failed boots.</li>
 <li>Hold a small recovery image, so getting back to a working system doesn’t depend on the storage most likely to fail.</li>
-<li>Run an experiment. Banks of SPI MRAM and SRAM get written with known patterns and scrubbed on a schedule. Each upset and each hang is logged with a timestamp, so it can be lined up against passes through the South Atlantic Anomaly.</li>
+<li>Run an experiment. Banks of SPI MRAM and SRAM get written with known patterns and scrubbed on a schedule. Every upset and hang is logged with a timestamp, to line up later against passes through the South Atlantic Anomaly.</li>
 </ul>
 <p>Flash was the wrong fit for the first two jobs. It wears out after about 100,000 writes and has to erase a whole block to change a byte. SRAM loses everything when power drops. FRAM has a hard cell like MRAM, but commercial FRAM shows eight classes of errors from its support circuitry in heavy-ion tests. MRAM writes one byte at a time, keeps it without power and is rated for about 10<sup>13</sup> writes.</p>
 
@@ -76,7 +81,7 @@
 <tr><th scope="row">Retention at 70 °C</th><td class="l0">10 years</td><td class="l0">10 years</td></tr>
 </tbody></table></div>
 <div class="col">
-<p>MRAM wins on endurance and dose and loses on power and bits per package. That makes it a memory for code and configuration, not a data recorder.</p>
+<p>MRAM wins on endurance and dose. It loses on power and on bits per package. I would put code and configuration in it and leave bulk data in flash.</p>
 
 <h2 id="fails">Where it still fails</h2>
 <p>Across every commercial test I found, the bit array held and the CMOS around it failed.</p>
@@ -86,7 +91,7 @@
 <li>An Everspin SPI part failed reads at 40 krad from leakage in its control circuits and recovered after a day of annealing.</li>
 <li>The magnetic junction itself only degrades after about 10<sup>12</sup> to 10<sup>13</sup> ions per cm², far beyond any mission.</li>
 </ul>
-<p>So a board using commercial MRAM still needs a current limit that power-cycles it on latch-up, a reset path to clear hangs, error correction and scrubbing above the part, and a test of the actual lot before flight.</p>
+<p>A board using commercial MRAM still needs a current limit that power-cycles it on latch-up, a reset path to clear hangs, error correction and scrubbing above the part, and a test of the actual lot before flight.</p>
 
 <h2 id="hard">What makes it hard to design in</h2>
 <ul>
@@ -120,7 +125,7 @@
 <section class="contact-solo" id="contact" aria-labelledby="contact-h">
   <div class="inner">
     <h2 id="contact-h">Want to build with me?</h2>
-    <p class="role hook">I'm looking for forward-deployed work, work that puts AI to use, and work in space. I want problems that demand technical depth and leave a real impact.</p>
+    <p class="role hook">I want forward-deployed engineering, applied AI or space hardware work. Email me or message me on LinkedIn.</p>
     <div class="rule"></div>
     <p class="cta">Contact me here.</p>
     <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
