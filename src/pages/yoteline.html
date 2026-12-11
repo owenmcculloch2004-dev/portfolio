@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoteline | Owen McCulloch</title>
 <meta name="description" content="Yoteline, Owen McCulloch’s own project, and Coyote, its tool that checks each part’s symbol and footprint against its own datasheet before a board is made.">
-<link rel="stylesheet" href="../css/site.css?v=10">
+<link rel="stylesheet" href="../css/site.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
 <h2 id="caught">What it caught on a real board</h2>
 <p>I ran it on a board I can’t name. It caught 79 issues before the board was built.</p>
 <ul class="res">
-<li>An error in the maker’s own datasheet, where a pinout drawing was labelled for a 48-pin package on a 64-pin chip.</li>
+<li>An error in the maker’s own datasheet, where a pinout drawing was labeled for a 48-pin package on a 64-pin chip.</li>
 <li>4 wrong footprints, including a USB bridge whose pads sat 0.178 mm apart instead of 0.2 mm.</li>
 <li>1 part ordered as a different grade from the one the library had proven.</li>
 <li>71 placements with no order code, the wrong symbol or no check at all. The board could not have been ordered as drawn.</li>
@@ -42,10 +42,10 @@
 </ul>
 <h2 id="kicad">Building the schematic</h2>
 <p>The next stage has Claude draw the schematic in KiCad 10 from the checked parts list, with me approving each flag.</p>
-<figure class="clip-one sw-clip"><video style="aspect-ratio:auto" autoplay muted loop playsinline controls preload="metadata" poster="../vid/schematic-auto.jpg" aria-label="Claude drawing a KiCad schematic"><source src="../vid/schematic-auto.mp4" type="video/mp4"></video><figcaption>Claude drawing the KiCad schematic from the checked parts list and running ERC on it.</figcaption></figure>
+<figure class="clip-one sw-clip"><video style="aspect-ratio:auto" autoplay muted loop playsinline controls preload="metadata" poster="../vid/schematic-auto.jpg" aria-label="A KiCad schematic being generated and checked"><source src="../vid/schematic-auto.mp4" type="video/mp4"></video><figcaption>My KiCad schematic kit drawing a demo ESP32-C3 board from a parts file, then passing KiCad’s electrical rules check.</figcaption></figure>
 </div></div>
 </main>
-<section class="contact-solo" id="contact" aria-labelledby="contact-h">
+<section class="contact-solo" id="contact" aria-labeledby="contact-h">
   <div class="inner">
     <h2 id="contact-h">Want to build with me?</h2>
     <p class="role hook">I'm looking for forward-deployed work, work that puts AI to use, and work in space. I want problems that demand technical depth and leave a real impact.</p>
