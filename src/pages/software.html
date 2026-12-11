@@ -32,20 +32,20 @@ figcaption code{font-size:.92em}
     <p class="role">Software I wrote in 2026. Three are my own projects. Two came out of my co-op and are shown here on public data only. One keeps my student satellite team&#x27;s chat on record.</p>
     <p class="when">Fall 2026</p>
   </div>
-  <figure class="ph" style="margin:0"><img src="../img/sw-litlab-after.jpg" alt="LitLab run screen with ten stage cards, a citation graph of 666 papers and the written review" style="object-position:30% 0%"><figcaption class="cap">LitLab after a finished run: 2,692 records cut to 666 papers in a citation graph.</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="../img/sw-litmap-graph.jpg" alt="Citation graph of 667 papers from a Literature Mapper run" style="object-position:50% 50%"><figcaption class="cap">Literature Mapper after a finished run: 2,692 records cut to 667 papers in a citation graph.</figcaption></figure>
 </section>
 
 <div class="grp"><h2>My own projects</h2></div>
 
 <section class="proj" id="litlab">
-<div class="top"><div><h3>LitLab</h3><p class="kind">Literature review agent that runs on my PC</p>
+<div class="top"><div><h3>Literature Mapper</h3><p class="kind">Literature review agent that runs on my PC</p>
 <p>When I have to learn a new field fast, search gives me a pile with no order. A public arXiv search for one phrase returned 1,093 papers and nothing about which ones mattered.</p>
-<p>LitLab is a ten-stage pipeline. Plain Python does every step that has one right answer. Headless Claude Code does the reading. The output shows me which questions people argue about, which groups cite each other and which papers everyone builds on. That map is fuzzy, so I use it to pick what to read and then read those papers myself.</p>
-<p>On the run shown I typed one topic: frontier AI research from 2022 on. LitLab split it into 24 queries across 12 families and pulled 2,692 records. Merging left 2,446 unique, and a pool of 713 went to two model screeners. They kept 666 papers, and LitLab mapped 2,122 citation links between them. Sixty got a close read, with quotes that all check out against the abstracts.</p>
+<p>Literature Mapper is a ten-stage pipeline. Plain Python does every step that has one right answer. Headless Claude Code does the reading. The output shows me which questions people argue about, which groups cite each other and which papers everyone builds on. That map is fuzzy, so I use it to pick what to read and then read those papers myself.</p>
+<p>On the run shown I typed one topic: frontier AI research from 2022 on. The pipeline split that into 24 queries across 12 families and pulled 2,692 records. Merging left 2,446 unique, and a pool of 713 went to two model screeners. They kept 667 papers, and the pipeline mapped 2,122 citation links between them. Sixty got a close read, with quotes that all check out against the abstracts.</p>
 <p>I check the screeners with Cohen&#x27;s kappa. Each one judges the same papers without seeing the other&#x27;s calls, and kappa measures how much they agree beyond chance. Zero is chance and one is perfect. On the 148 papers both read they scored 0.783, which counts as substantial agreement.</p>
 <p>A verify stage matched 25 of 25 paper identifiers in code. Then a fresh model spot-checked the written review. It backed 16 of 24 sampled sentences and flagged 5 as unsupported.</p></div>
-<ul class="nums"><li><b>2,692 to 666</b><span>records screened down to papers I can trace</span></li><li><b>0.783</b><span>agreement (kappa) between two model screeners on 148 papers</span></li><li><b>$2.05</b><span>list-price cost of the whole run, 69 Claude calls</span></li></ul></div>
-<figure class="shot"><img src="../img/sw-litlab-after.jpg" alt="LitLab screen showing ten stage cards, a citation graph and a finished review" loading="lazy"><figcaption>LitLab&#x27;s own screen on the finished run. The stage cards across the top count records at each step, from 2,692 harvested to 666 included. The graph is the 666 papers and the citation links between them. The right pane is the written review, which cites papers by ID.</figcaption></figure>
+<ul class="nums"><li><b>2,692 to 667</b><span>records screened down to papers I can trace</span></li><li><b>0.783</b><span>agreement (kappa) between two model screeners on 148 papers</span></li><li><b>$2.05</b><span>list-price cost of the whole run, 69 Claude calls</span></li></ul></div>
+<figure class="shot"><img src="../img/sw-litmap-graph.jpg" alt="Citation graph from a finished Literature Mapper run" loading="lazy"><figcaption>The citation graph from the finished run: 667 papers and the citation links between them.</figcaption></figure>
 </section>
 
 <span id="coyote"></span><section class="proj" id="yoteline">
