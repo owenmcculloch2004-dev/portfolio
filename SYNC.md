@@ -1,3 +1,8 @@
+# This repo is the source of the public site
+
+Since Dec 11, 2026 the site is edited here, in `src/`. Do not run the artifact sync described below: it would
+overwrite the Dec 11 restructure. The notes are kept for history only.
+
 # Keeping the public site in step with the portfolio artifact
 
 The portfolio is edited as a private Claude artifact (slug f85ce02a-17da-4e69-8d6a-4b1e6d44f4fd).

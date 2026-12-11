@@ -541,3 +541,26 @@ a{color:inherit}
 }
 .jobs .jmore li:first-child a{background:none}
 .jobs .jmore li:first-child a:hover{background:#e7e6df}
+
+/* Dec 11 restructure: one card grid for home, projects and software; plain skills list */
+.cards{padding:56px var(--pad) 88px}
+.cards h1{max-width:1240px;margin:0 auto 32px;font-family:var(--display);font-weight:400;font-size:clamp(34px,3.6vw,50px);line-height:1.12;color:var(--navy);text-wrap:balance}
+.cards.home h1{font-size:clamp(25px,2.2vw,33px);text-wrap:wrap}
+.cards .bcard .body{gap:8px;padding:18px 20px 20px}
+.cards .bcard h3{font-size:24px}
+.cards .bcard h3 a{text-decoration:none}
+.cards .bcard h3 a:hover{text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px}
+.cards .bcard .where{font-size:15px;letter-spacing:0}
+.cards .bcard .tags li{font-size:14px}
+.cards .bcard .more{margin-bottom:0}
+.cards .bcard .pic.fit{background:#0b0e14}
+.cards .bcard .pic.fit img{object-fit:contain}
+.cards .bcard:target{outline:3px solid var(--brass);outline-offset:3px}
+.bcard .pic.none{background:var(--navy)}
+.bcard .pic.none::after{content:"";width:64px;height:2px;background:var(--brass)}
+.allp{max-width:1240px;margin:0 auto}
+.skillblock{margin:0}
+.skillblock dt{font-weight:600;font-size:18px;color:var(--navy);margin-top:18px}
+.skillblock dd{margin:4px 0 0;font-size:18px;line-height:1.6}
+@media (max-width:520px){.cards{padding:36px var(--pad) 60px}.bgrid{grid-template-columns:minmax(0,1fr)}}
+.article .col+.col>h2:first-child,.article .col+.col>span:first-child+h2{margin-top:56px}
