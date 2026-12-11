@@ -26,7 +26,10 @@
   <figure class="ph" style="margin:0"><img src="../img/cubesat-fc-zone.jpg" alt="Owen's console with the flight computer zone highlighted in an x-ray view of the CubeSat" style="object-position:55% 50%"><figcaption class="cap">My console with the flight computer zone selected, seen in x-ray inside the team&#x27;s CAD. Each zone holds the open tasks for that part.</figcaption></figure>
 </section>
 <div class="article"><div class="col">
-<p class="lede">The team&#x27;s tasks lived across eleven Google Drive folders and a set of CAD files. I built a browser console that puts each open task on the part of the satellite it belongs to, and a Discord bot that keeps it current. On the electronics side, I ran a check of the team&#x27;s KiCad schematics that listed 75 problems for the team to confirm.</p>
+<p class="lede">The team&#x27;s tasks lived across eleven Google Drive folders and a set of CAD files. On the electronics side, I ran a check of the team&#x27;s KiCad schematics that flagged 75 candidate problems for the team to confirm, and caught an active GNSS antenna bias mismatch before the order went in. I also built a browser console that puts each open task on the part of the satellite it belongs to, and a Discord bot that keeps it current.</p>
+<h2>Schematic review</h2>
+<p>I ran a checking agent over the team&#x27;s KiCad files and netlist. It flagged 75 candidate schematic problems. Two examples: a 3.3 V rail wired to ground on one sheet, and two parts both named R9. The team still has to confirm them against their latest copy. That agent is separate from Coyote, the part checker behind <a href="yoteline.html">Yoteline</a>. I then ran Yoteline&#x27;s pin and footprint checks on the same schematics.</p>
+<p>I also caught an active GNSS antenna bias mismatch before the order went in. I&#x27;m advising the electronics rework against NASA SSPs, derating guides and interface standards.</p>
 <h2>The console</h2>
 <p>It loads the team&#x27;s 2023 fit-check CAD into a 3D scene you can explode. I split the scene into 13 zones, such as structure, solar panels, the flight computer and the radio. Each zone carries the open tasks for that part. The paperwork stack, the cash and the test table are drawn to scale beside the satellite.</p>
 </div>
@@ -38,9 +41,6 @@
 <p>The team plans its work on Discord. My bot runs every new message through AI, which decides whether to add a task or update one already on the tree. Anyone can still edit tasks by hand in the console. The console will be hosted on its own site.</p>
 <figure class="clip-one"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/owlsat-tracker.jpg" aria-label="The OwlSat task tracker running on sample data"><source src="../vid/owlsat-tracker.mp4" type="video/mp4"></video><figcaption>The tracker the bot feeds, on sample data with teammates&#x27; names replaced. It ranks the top three tasks, filters by category and searches every task.</figcaption></figure>
 <figure class="clip-one"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/owlsat-console-walkthrough.jpg" aria-label="Walkthrough of the OwlSat project console: the quest tree and its main tabs"><source src="../vid/owlsat-console-tour.mp4" type="video/mp4"></video><figcaption>The OwlSat project console: the quest tree and its main tabs, with teammates&#x27; names replaced.</figcaption></figure>
-<h2>Schematic review</h2>
-<p>I ran a checking agent over the team&#x27;s KiCad files and netlist. It listed 75 schematic problems. Two examples: a 3.3 V rail wired to ground on one sheet, and two parts both named R9. The team still has to confirm them against their latest copy. That agent is separate from Coyote, the part checker behind <a href="yoteline.html">Yoteline</a>. I then ran Yoteline&#x27;s pin and footprint checks on the same schematics.</p>
-<p>I also caught an active GNSS antenna bias mismatch before the order went in. I&#x27;m advising the electronics rework against NASA SSPs, derating guides and interface standards.</p>
 </div></div>
 <nav class="nextprev" aria-label="More pages"><a href="isla.html"><small>Previous</small>Isla Urbana</a><a class="r" href="eclipse.html"><small>Next</small>Rice Eclipse</a></nav>
 </main>

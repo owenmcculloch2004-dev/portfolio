@@ -69,7 +69,7 @@
 </div></div>
 <div class="col">
 <h2 id="buses">How the parts talk</h2>
-<p>The four motion sensors share one SPI bus at up to 24 MHz. Each has its own chip select, so the processor reads one at a time. The IMU also has a data-ready line that tells the processor a new sample is waiting. The loop reads fresh data instead of polling.</p>
+<p>The four motion sensors share one SPI bus, clocked per device. Each has its own chip select, so the processor reads one at a time. The IMU also has a data-ready line that tells the processor a new sample is waiting. The loop reads fresh data instead of polling.</p>
 <p>The microSD card gets the second SPI bus, for the reason above. The temperature sensor and battery monitor sit on I2C. They change slowly, so the slower bus costs nothing. Each servo gets its own PWM pin, and each servo current sensor feeds its own analog input.</p>
 <h2 id="power">Where the power goes</h2>
 <p>The battery enters through the XT60 and passes the INA226 shunt first, so every milliamp the board and servos draw is counted. From there it splits. The servos take battery voltage directly, since they draw the most current and spike when they move. The buck converter makes 3.3 V for the logic.</p>

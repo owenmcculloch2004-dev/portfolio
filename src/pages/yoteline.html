@@ -42,13 +42,13 @@
 <div class="tiles"><div><b>79</b><span>issues caught on a real board before it was built</span></div><div><b>123 of 125</b><span>datasheets found and proven on a real 125-part library</span></div><div><b>$0</b><span>model spend for that run, on about 90 distributor API calls</span></div></div>
 <div class="col">
 <h2 id="caught">What it caught on a real board</h2>
-<p>I ran it on a board I can’t name. It found 79 issues before fab:</p>
+<p>I ran it on a board I can’t name. It found 79 issues before fab. 8 were real design catches. The other 71 were placements the board could not be ordered with.</p>
 <ul class="res">
-<li>An error in the maker’s own datasheet. A pinout drawing was labeled for a 48-pin package on a 64-pin chip.</li>
-<li>4 wrong footprints. One was a USB bridge whose pads sat 0.178 mm apart instead of 0.2 mm.</li>
+<li>An error in the maker’s own datasheet. A pinout drawing was labeled for the wrong package.</li>
+<li>4 wrong footprints. One had pads that sat 0.178 mm apart instead of 0.2 mm.</li>
 <li>1 part ordered as a different grade from the one the library had proven.</li>
-<li>71 placements with no order code, the wrong symbol or no check at all. The board could not have been ordered as drawn.</li>
 <li>A missing decoupling network, and a slow interrupt line feeding a buffer without Schmitt-trigger inputs.</li>
+<li>Not design errors: 71 placements with no order code, the wrong symbol or no check at all. The board could not have been ordered as drawn.</li>
 </ul>
 <h2 id="selftest">How I test the checker</h2>
 <p>Coyote has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught.</p>

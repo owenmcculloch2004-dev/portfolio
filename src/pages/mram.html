@@ -49,7 +49,7 @@
   </div>
 </section>
 <div class="article"><div class="col">
-<p>MRAM stores each bit in the direction of a tiny magnet. A heavy ion that would flip an SRAM bit or drain a flash cell has nothing in the magnet to discharge. That suits the few things a spacecraft computer can’t afford to lose. The catch: the transistors around the magnet are ordinary CMOS, and they fail like any other chip.</p>
+<p>MRAM stores each bit in the direction of a tiny magnet. A heavy ion that would flip an SRAM bit or drain a flash cell has nothing in the magnet to discharge. That suits the few things a spacecraft computer can’t afford to lose. But the transistors around the magnet are ordinary CMOS, and they fail like any other chip.</p>
 
 <h2 id="plan">How I planned to use it</h2>
 <p>I was architecting the boot chain and a radiation experiment for a commercial Linux flight computer on an ISS payload. I gave MRAM three jobs on that board.</p>
@@ -85,8 +85,8 @@
 <h2 id="fails">Where it still fails</h2>
 <p>Across every commercial test I found, the bit array held and the CMOS around it failed.</p>
 <ul>
-<li>An Everspin 1 Mb toggle part showed no upsets and no latch-up up to LET 68, but it hung from LET 2.3, which is low.</li>
-<li>An Everspin 64 Mb STT part latched up from LET 29 in a Thales Alenia Space test for ESA.</li>
+<li>An Everspin 1 Mb toggle part showed no upsets and no latch-up up to LET 68 MeV·cm²/mg, but it hung from LET 2.3 MeV·cm²/mg, which is low.</li>
+<li>An Everspin 64 Mb STT part latched up from LET 29 MeV·cm²/mg in a Thales Alenia Space test for ESA.</li>
 <li>An Everspin SPI part failed reads at 40 krad from leakage in its control circuits and recovered after a day of annealing.</li>
 <li>The magnetic junction itself only degrades after about 10<sup>12</sup> to 10<sup>13</sup> ions per cm², far beyond any mission.</li>
 </ul>
