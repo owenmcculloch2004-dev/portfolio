@@ -44,7 +44,7 @@
 <li>Runs automated LTspice checks on the circuit and uses the results to make design decisions.</li>
 </ul>
 </div>
-<div class="tiles"><div><b>123 of 125</b><span>datasheets found and proven on a real 125-part library</span></div><div><b>$0</b><span>model spend for that run, on about 90 distributor API calls</span></div><div><b>6 of 6</b><span>planted library errors caught by the self-test</span></div><div><b>24/24</b><span>API and self-test checks passing</span></div></div>
+<div class="col"><figure class="clip-one sw-clip"><video style="aspect-ratio:auto" autoplay muted loop playsinline controls preload="metadata" poster="../vid/yoteline-grid.jpg" aria-label="Yoteline checking a parts library against datasheets"><source src="../vid/yoteline-grid.mp4" type="video/mp4"></video><figcaption>Yoteline running a library check. Each part ends verified or flagged, and every flag is boxed on its datasheet.</figcaption></figure></div><div class="tiles"><div><b>123 of 125</b><span>datasheets found and proven on a real 125-part library</span></div><div><b>$0</b><span>model spend for that run, on about 90 distributor API calls</span></div><div><b>6 of 6</b><span>planted library errors caught by the self-test</span></div><div><b>24/24</b><span>API and self-test checks passing</span></div></div>
 <div class="col">
 <h2 id="caught">What it caught on a real board</h2>
 <p>I ran it on a general-use board I can’t name. It caught 79 issues before the board was built.</p>
@@ -87,9 +87,9 @@
 <div class="col">
 <h2 id="kicad">Building the schematic</h2>
 <p>The next stage takes the checked parts list and netlist and has Claude build the schematic and library in KiCad 10 over MCP, with me approving each flag. A board drawn this way is checked against its own netlist until the diff comes back empty.</p>
-<h2 id="yoteline">Where Yoteline goes next</h2>
+<figure class="clip-one sw-clip"><video style="aspect-ratio:auto" autoplay muted loop playsinline controls preload="metadata" poster="../vid/schematic-auto.jpg" aria-label="Claude drawing a KiCad schematic"><source src="../vid/schematic-auto.mp4" type="video/mp4"></video><figcaption>My schematic kit at work. Claude writes the parts list, draws the KiCad schematic and runs ERC on it.</figcaption></figure><h2 id="yoteline">Where Yoteline goes next</h2>
 <p>Next I want Yoteline to check a schematic to a rating level, such as a NASA or automotive standard, one requirement at a time. That covers grounding, isolation, fusing, connector pin rules and derating. It would run bring-your-own-key, since distributor terms don’t allow a shared database of their data. I want student CubeSat teams to be the first to use it.</p>
-<p class="note">The flight recorder board on the <a href="aegis.html">Aegis page</a> was not made with Yoteline. The 75 schematic problems on the <a href="cubesat.html">OwlSat page</a> came from a separate AI review of the KiCad files, not from Coyote.</p>
+
 </div></div>
 </main>
 <section class="contact-solo" id="contact" aria-labelledby="contact-h">

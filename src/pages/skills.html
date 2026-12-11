@@ -34,8 +34,8 @@
 #skill-tree .hits small{color:var(--ink2);margin-left:auto;font-weight:400}
 #skill-tree button:focus-visible,#skill-tree input:focus-visible,#skill-tree [tabindex]:focus-visible{outline:2px solid var(--c-ai);outline-offset:2px}
 #skill-tree .sheet{background-color:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--rule)}
-#skill-tree .fig{position:relative;width:100%;height:560px;overflow:auto;overscroll-behavior:contain}
-#skill-tree .fig>svg{display:block;max-width:none}
+#skill-tree .fig{position:relative;width:100%;height:560px;overflow:hidden}
+#skill-tree .fig>svg{display:block;max-width:100%;margin:0 auto}
 #skill-tree .zm{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--rule)}
 #skill-tree .zm button{min-height:40px}
 #skill-tree .zm button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
@@ -99,6 +99,7 @@
 
 #skill-tree h2{color:#14243c}
 #skill-tree{color-scheme:light}
+html{scrollbar-gutter:stable}
 </style>
 </head>
 <body>
@@ -117,9 +118,9 @@
 <div class="bar"><div class="lv bar" id="st-lv" role="group" aria-label="Minimum level" style="margin:0"><span>Show</span></div><div class="find"><input id="st-q" type="search" placeholder="Find a skill or project, e.g. I2C, Ensign" autocomplete="off" aria-label="Find a skill or project"><ul class="hits" id="st-hits" hidden></ul></div></div>
 <div class="bar pbar"><label for="st-p">Project</label><select id="st-p"></select><button type="button" id="st-px" hidden>Show all</button></div>
 <div class="sheet">
-<div class="zm" id="st-zm" role="group" aria-label="View"><button type="button" data-z="0">Overview</button><button type="button" data-z="2">Every skill</button><button type="button" data-z="1">Zoom in</button><span><b>Tap any section</b> to spread out its skills</span></div>
+<div class="zm" id="st-zm" role="group" aria-label="View"><button type="button" data-z="0">Reset</button><span><b>Tap any section</b> to list its skills below</span></div>
 <div class="fig" id="st-fig"><svg id="st-svg" role="img" aria-label="Radial skill graph. Eleven domains on one circle fan out into groups and rated skills."></svg></div>
-<div class="strip" id="st-key"></div>
+
 </div>
 <div class="pp" id="st-pp" hidden></div>
 <div class="card" id="st-card" aria-live="polite"></div>
@@ -165,17 +166,17 @@ return o;}
 function vis(b){return b.groups.map(g=>({name:g.name,skills:g.skills.filter(s=>s.l>=min)})).filter(g=>g.skills.length);}
 const cnt=b=>b.groups.reduce((t,g)=>t+g.skills.filter(s=>s.l>=min&&inP(s)).length,0);
 let zoom=0,G0=null,exp=-1,every=false,spr=false;
-const isOpen=bi=>!!proj||every||exp===bi;
+const isOpen=bi=>false;
 function draw(){
 const W=fig.clientWidth;if(!W)return;
 const vb=B.map(b=>vis(b));
 const n=vb.reduce((t,G)=>t+G.reduce((u,g)=>u+g.skills.length,0),0),ng=vb.reduce((t,G)=>t+G.length,0),nb=vb.filter(G=>G.length).length;
 const GG=1.3,BG=4,slots=Math.max(1,n+GG*(ng-nb)+BG*nb),sp=12.5;
-const ov=!proj&&!every&&exp<0,GF=ov?19:15;const R3=Math.max(250,slots*sp/(2*Math.PI)),L=210,R1=R3*.27,R2=R3*.6,mxl=Math.max(...vb.flatMap(G=>G.map(g=>(g.name+' · '+g.skills.length).length)),8),RB1=ov?R2+14+mxl*GF*.6+24:R3+L+6,RB2=RB1+34,RD=ov?RB1-12:R3,S=Math.round(2*RB2+16),C=S/2,step=2*Math.PI/slots,a0=-Math.PI/2;
+const ov=true,GF=21;const R3=Math.max(250,slots*sp/(2*Math.PI)),L=210,R1=R3*.27,R2=R3*.6,mxl=Math.max(...vb.flatMap(G=>G.map(g=>(g.name+' · '+g.skills.length).length)),8),RB1=ov?R2+14+mxl*GF*.6+24:R3+L+6,RB2=RB1+34,RD=ov?RB1-12:R3,S=Math.round(2*RB2+16),C=S/2,step=2*Math.PI/slots,a0=-Math.PI/2;
 const P=(a,r)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
 const arc=(a,b,r,sw)=>{const [x,y]=P(b,r);return `A${f(r)},${f(r)} 0 ${Math.abs(b-a)>Math.PI?1:0} ${sw} ${f(x)},${f(y)}`;};
 function wedge(a,b,c,br,bi){const [p0x,p0y]=P(a,RB2),[q0x,q0y]=P(a,24),[r0x,r0y]=P(a,RB1),[r1x,r1y]=P(b,RB2);
-const dim=sel!==bi&&zoom?'.5':'1',ttl=br.name.toUpperCase()+(isOpen(bi)?'':' · '+cnt(br)),fs=Math.max(9,Math.min(17,((b-a)*RB1*.82/ttl.length-1.5)/.82)),m=Math.cos((a+b)/2),up=Math.sin((a+b)/2)<=0,tr=(RB1+RB2)/2+(up?-fs*.36:fs*.36);
+const dim=sel!==bi&&zoom?'.5':'1',ttl=br.name.toUpperCase()+(isOpen(bi)?'':' · '+cnt(br)),fs=Math.max(9,Math.min(24,((b-a)*RB1*.82/ttl.length-1.5)/.82)),m=Math.cos((a+b)/2),up=Math.sin((a+b)/2)<=0,tr=(RB1+RB2)/2+(up?-fs*.36:fs*.36);
 const [t0x,t0y]=P(up?a:b,tr),id=`st-arc-${bi}`;
 let s=`<g opacity="${dim}"><path d="M${f(C)},${f(C)} L${f(P(a,RB1)[0])},${f(P(a,RB1)[1])} ${arc(a,b,RB1,1)} Z" fill="${c}" fill-opacity="${isOpen(bi)?'.07':'.05'}" class="pie" data-b="${bi}"/>`;
 s+=`<path d="M${f(P(a,RB1)[0])},${f(P(a,RB1)[1])} ${arc(a,b,RB1,1)} L${f(r1x)},${f(r1y)} ${arc(b,a,RB2,0)} Z" fill="${c}"/>`;
@@ -206,10 +207,10 @@ if(!n)lab+=`<text x="${f(C+30)}" y="${f(C)}" dominant-baseline="middle" font-siz
 svg.setAttribute('viewBox',`0 0 ${S} ${S}`);
 const spx=Object.entries(SP).map(([bi,v])=>`<g class="${spr&&!proj&&!every&&+bi===exp?'spread':''}" style="transform-origin:${f(C)}px ${f(C)}px">${v}</g>`).join('');
 svg.innerHTML=`<g class="${anim?'fan':''}">${sec}${o}${spx}${lab}</g>`;anim=false;spr=false;G0={S,C,R2,R3,cen,P,step,LA};size();}
-function size(){if(!G0)return;const W=fig.clientWidth;lastW=W;const fit=W/G0.S,sc=zoom?Math.max(fit,W<760?.95:1):fit,px=G0.S*sc;
-svg.style.width=px+'px';svg.style.height=px+'px';fig.style.height=(zoom?Math.min(px,Math.max(420,innerHeight*.75)):px)+'px';G0.sc=sc;
+function size(){if(!G0)return;const W=fig.clientWidth;lastW=W;const fit=Math.min(W,1040)/G0.S,sc=fit,px=G0.S*sc;
+svg.style.width=px+'px';svg.style.height=px+'px';fig.style.height=px+'px';G0.sc=sc;
 zb.forEach(x=>{const z=+x.dataset.z;x.setAttribute('aria-pressed',(z===1?zoom===1:z===2?(every&&!zoom):(!every&&exp<0&&!zoom&&!proj))+'');});}
-function aim(a,r){if(!G0||!zoom)return;const [x,y]=G0.P(a,r);fig.scrollTo({left:x*G0.sc-fig.clientWidth/2,top:y*G0.sc-fig.clientHeight/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function aim(a,r){return;const [x,y]=G0.P(a,r);fig.scrollTo({left:x*G0.sc-fig.clientWidth/2,top:y*G0.sc-fig.clientHeight/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 function aimB(bi){if(G0&&G0.cen[bi]!=null)aim(G0.cen[bi],(G0.R2+G0.R3)/2+60);}
 function lvlText(s){return `<b>${s.l}</b>${esc(LV[s.l])}${s.g?'. Rating is my estimate.':''}`;}
 function render(){
@@ -239,7 +240,7 @@ $('st-px').addEventListener('click',()=>setProj(null));
 $('st-plist').addEventListener('click',e=>{const t=e.target.closest('button[data-p]');if(!t)return;setProj(t.dataset.p===proj?null:t.dataset.p);$('st-fig').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 card.addEventListener('click',e=>{const t=e.target.closest('button[data-p]');if(t)setProj(t.dataset.p===proj?null:t.dataset.p,true);});
 $('st-pp').addEventListener('click',e=>{const t=e.target.closest('button[data-id]');if(t)go(t.dataset.id,true);});
-key.innerHTML=[1,2,3,4].map(l=>`<span><svg width="20" height="20" aria-hidden="true">${dot({l,g:false},'var(--ink2)',10,10)}</svg>${l} ${esc(LV[l])}</span>`).join('')+`<span>* rating is my estimate</span>`;
+
 tabs.addEventListener('click',e=>{const t=e.target.closest('button[data-b]');if(t)openB(+t.dataset.b);});
 $('st-zm').addEventListener('click',e=>{const t=e.target.closest('button[data-z]');if(!t)return;const z=+t.dataset.z;if(z===0){zoom=0;exp=-1;every=false;anim=true;}else if(z===2){zoom=0;every=true;anim=true;}else zoom=1;draw();if(zoom)aimB(sel);});
 lv.addEventListener('click',e=>{const t=e.target.closest('button[data-v]');if(!t)return;min=+t.dataset.v;lv.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t));anim=true;render();});
@@ -253,7 +254,7 @@ hits.innerHTML=(mp.length||m.length)?mp.map(p=>`<li class="pj"><button type="but
 hits.addEventListener('click',e=>{const pj=e.target.closest('button[data-p]');if(pj){hits.hidden=true;q.value='';setProj(pj.dataset.p,true);return;}const t=e.target.closest('button[data-id]');if(!t)return;if(min>1){min=1;lv.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='1'));}go(t.dataset.id,true,1);hits.hidden=true;q.value='';});
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){hits.hidden=true;q.value='';}});
 const ro=new ResizeObserver(()=>{if(fig.clientWidth!==lastW)size();});ro.observe(fig);
-$('st-lede').textContent=`${ALL.length} skills across ${B.length} domains, linked to ${PJ.length} projects. A bigger dot means deeper use. Tap a section of the circle to spread out its skills, or pick a project to see only the skills it used.`;
+$('st-lede').textContent=`${ALL.length} skills across ${B.length} domains, linked to ${PJ.length} projects. A bigger dot means deeper use. Tap a section of the circle to list its skills below, or pick a project to see only the skills it used.`;
 {const m=/[#&]p=([\w-]+)/.exec(location.hash);if(m&&PM[m[1]])proj=m[1];}
 if(proj){const bs=B.map(b=>cnt(b));sel=bs.indexOf(Math.max(...bs));}
 render();
