@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MRAM in space | Owen McCulloch</title>
 <meta name="description" content="Why Owen McCulloch planned to use MRAM on a flight computer, where MRAM flies in space today, what spacecraft store in it and what makes it hard to design in.">
-<link rel="stylesheet" href="../css/site.css?v=13">
+<link rel="stylesheet" href="../css/site.css?v=15">
+<link rel="icon" href="data:,">
 <style>
 .evmap{max-width:980px;margin:8px auto 28px;padding:0 var(--pad,24px);overflow-x:auto}
 .evmap table{border-collapse:separate;border-spacing:3px;width:100%;min-width:560px;font-size:15px}
@@ -44,7 +45,7 @@
     <p class="crumb"><a href="radiation.html">Radiation research</a></p>
     <h1>MRAM in space</h1>
     <div class="rule"></div>
-    <p class="role">How I planned to use magnetic RAM on a flight computer, where it already flies, and what makes it hard to design in</p>
+    <p class="role">How I planned to use magnetic RAM on a flight computer</p>
     <p class="when">Fall 2026, part of my memory radiation research</p>
   </div>
 </section>
@@ -52,7 +53,7 @@
 <p>MRAM stores each bit in the direction of a tiny magnet. A heavy ion that would flip an SRAM bit or drain a flash cell has nothing in the magnet to discharge. That suits the few things a spacecraft computer can’t afford to lose. But the transistors around the magnet are ordinary CMOS, and they fail like any other chip.</p>
 
 <h2 id="plan">How I planned to use it</h2>
-<p>I was architecting the boot chain and a radiation experiment for a commercial Linux flight computer on an ISS payload. I gave MRAM three jobs on that board.</p>
+<p>I designed the boot chain and a radiation experiment for a commercial Linux flight computer on an ISS payload. I gave MRAM three jobs on that board.</p>
 <ul>
 <li>Keep the fault log and the boot counter. Both are written on every boot and every fault, so they need a memory that survives power cuts and doesn’t wear out. The bootloader reads the counter and switches to a known-good image after too many failed boots.</li>
 <li>Hold a small recovery image, so getting back to a working system doesn’t depend on the storage most likely to fail.</li>
@@ -73,7 +74,7 @@
 </div>
 <div class="evmap scroll"><table>
 <caption>MRAM against flash, from NASA’s 2024 small spacecraft avionics survey</caption>
-<thead><tr><th scope="col"></th><th scope="col">MRAM</th><th scope="col">Flash</th></tr></thead>
+<thead><tr><td></td><th scope="col">MRAM</th><th scope="col">Flash</th></tr></thead>
 <tbody>
 <tr><th scope="row">Write endurance</th><td class="l0">10<sup>13</sup> cycles</td><td class="l0">10<sup>5</sup> cycles</td></tr>
 <tr><th scope="row">Total dose</th><td class="l0">1 Mrad</td><td class="l0">30 krad</td></tr>
@@ -123,15 +124,14 @@
 </main>
 <section class="contact-solo" id="contact" aria-labelledby="contact-h">
   <div class="inner">
-    <h2 id="contact-h">Want to build with me?</h2>
-    <p class="role hook">I want forward-deployed engineering, applied AI or space hardware work. Email me or message me on LinkedIn.</p>
+    <h2 id="contact-h">Contact</h2>
+    <p class="role hook">Email me or message me on LinkedIn.</p>
     <div class="rule"></div>
-    <p class="cta">Contact me here.</p>
     <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
     <p class="small">Houston, Texas.</p>
   </div>
 </section>
 <div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></span><span>Updated December 2026</span></div>
-<script src="../js/site.js"></script>
+<script src="../js/site.js?v=15"></script>
 </body>
 </html>

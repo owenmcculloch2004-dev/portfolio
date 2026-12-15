@@ -6,7 +6,7 @@
     nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});}
   // hero carousel: one photo at a time; swipe, arrows, dots; advances on its own every 7 s, waiting 12 s after the visitor uses it
   document.querySelectorAll('.hero .car').forEach(function(c){
-    var t=c.querySelector('.trk'),s=t.querySelectorAll('.sl'),dots=c.querySelectorAll('.dots button'),k=0,hold=false,idle=0;
+    var t=c.querySelector('.trk'),s=t.querySelectorAll('.sl'),dots=c.querySelectorAll('.dots button'),k=0,idle=0;
     if(s.length<2) return;
     var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function go(i,user){k=(i+s.length)%s.length;t.scrollTo({left:k*t.clientWidth,behavior:still?'auto':'smooth'});mark(k);if(user) idle=Date.now();}

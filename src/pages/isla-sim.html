@@ -100,7 +100,8 @@
 </style>
 
 
-<div id="startMenu" style="display:none;position:fixed;inset:0;background:rgba(6,10,14,.95);z-index:80;align-items:center;justify-content:center;padding:20px;overflow:auto">
+<style>#startMenu>div{margin:auto}@media(max-width:600px){#startMenu{padding-top:100px!important}}</style>
+<div id="startMenu" style="display:none;position:fixed;inset:0;background:rgba(6,10,14,.95);z-index:80;align-items:flex-start;justify-content:center;padding:20px;overflow:auto">
   <div style="max-width:720px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px">
     <span class="seg" id="langSegStart" style="float:right"><button data-lang="en" class="on">EN</button><button data-lang="es">ES</button></span>
     <h2 style="margin:0 0 4px;font-size:20px">Chlorination simulator — <span data-es="Configurar simulación">Set up the simulation</span></h2>
@@ -1029,7 +1030,7 @@ function drawFailFX(){if(!G.failFX)return;G.failFX.innerHTML='';
 const CLOUDW=[[86,60,17],[108,52,22],[132,58,16],[112,66,24],[150,62,14]];
 function drawWeather(){if(!G.weather)return;const g=G.weather;g.innerHTML='';const mm=S.rainNow||0,raining=S.raining;
   const cloud=(dx,dy,col)=>CLOUDW.forEach(c=>g.appendChild(E('ellipse',{cx:c[0]+dx,cy:c[1]+dy,rx:c[2],ry:c[2]*0.72,fill:col})));
-  const sun=(col,sx,sy)=>{g.appendChild(E('circle',{cx:sx,cy:sy,r:13,fill:col}));for(let i=0;i<8;i++){const a=i*Math.PI/4;g.appendChild(E('line',{x1:(sx+17*Math.cos(a)).toFixed(1),y1:(sy+17*Math.sin(a)).toFixed(1),x2:(sx+23*Math.cos(a)).toFixed(1),y2:(sy+23*Math.sin(a)).toFixed(1),stroke:col,'stroke-width':2.5,'stroke-linecap':'round'}));}};
+  const sun=(col,sx,sy)=>{sx=+sx;sy=+sy;g.appendChild(E('circle',{cx:sx,cy:sy,r:13,fill:col}));for(let i=0;i<8;i++){const a=i*Math.PI/4;g.appendChild(E('line',{x1:(sx+17*Math.cos(a)).toFixed(1),y1:(sy+17*Math.sin(a)).toFixed(1),x2:(sx+23*Math.cos(a)).toFixed(1),y2:(sy+23*Math.sin(a)).toFixed(1),stroke:col,'stroke-width':2.5,'stroke-linecap':'round'}));}};
   const hod=S.t%24,dl=daylight(),dn=S.showDayNight!==false,wx=S.showWeatherFX!==false,night=dn&&dl<0.35,showBody=!(wx&&raining&&mm>=1);
   if(G.clock){if(S.showClock){const hh=Math.floor(hod),mn=Math.floor((hod-hh)*60);G.clock.textContent=String(hh).padStart(2,'0')+':'+String(mn).padStart(2,'0')+'  ·  '+dateLabel(S.t);}else G.clock.textContent='';}
   if(G.nightTint)G.nightTint.setAttribute('opacity',(dn?(1-dl)*0.4:0).toFixed(2));
@@ -1802,6 +1803,8 @@ $('setBothKnobs').onclick=()=>{S.knob1=S._sugK1||0;S.knob2=S._sugK2||0;drawMenuK
 drawMenuKnobs();updateStartCalc();
 
 requestAnimationFrame(frame);
+
+['lcdText','tapCl'].forEach(id=>document.getElementById(id).closest('.card').classList.remove('collapsed'));
 </script>
 
 </body></html>

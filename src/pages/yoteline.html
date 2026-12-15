@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoteline | Owen McCulloch</title>
-<meta name="description" content="Yoteline, Owen McCulloch’s own project, and Coyote, its tool that checks each part’s symbol and footprint against its own datasheet before a board is made.">
-<link rel="stylesheet" href="../css/site.css?v=13">
+<meta name="description" content="Yoteline, Owen McCulloch’s own project, and Coyote, its checker for each part’s symbol and footprint against its datasheet.">
+<link rel="stylesheet" href="../css/site.css?v=15">
+<link rel="icon" href="data:,">
 <style>
 /* yoteline page: clips use the full text column, captions muted like other figures */
 .article .sw-clip{max-width:none;margin:28px 0 36px}
@@ -24,7 +25,7 @@
   <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="software.html">Software</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation research</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></li></ul>
 </header>
 <main id="main">
-<section class="pband">
+<section class="pband one">
   <div class="txt">
     <p class="crumb"><a href="projects.html#own">Projects</a></p>
     <h1>Yoteline</h1>
@@ -32,46 +33,40 @@
     <p class="role">Give it a netlist and it builds the board’s parts library, with every pin, pad and order code proven against the maker’s datasheet.</p>
     <p class="when">2026 to now, my own project</p>
   </div>
-  <figure class="ph" style="margin:0"><img src="../vid/yoteline-grid.jpg" alt="Yoteline net match screen: 16 of 16 nets match on a valve controller board"><figcaption class="cap">16 of 16 nets matched on a valve controller from a Rice class project.</figcaption></figure>
 </section><div class="article"><div class="col">
 <h2 id="problem">The problem</h2>
 <p>Every part on a circuit board needs a schematic symbol, a footprint and an exact order code. A wrong pin, a pad a fraction of a millimeter off or a different grade of the same chip usually shows up after the board is built. Checking by hand means reading each datasheet line by line.</p>
 <h2 id="what">What I built</h2>
-<p>A field passes only on an exact match it can cite. Anything else comes to me flagged, with its datasheet spot boxed in red. The checking engine inside it is called Coyote.</p>
+<p>Yoteline passes a field only on an exact match it can cite. Anything else comes to me flagged, with its datasheet spot boxed in red. Its checking engine is called Coyote.</p>
 </div>
-<div class="tiles"><div><b>79</b><span>issues caught on a real board before it was built</span></div><div><b>123 of 125</b><span>parts matched to datasheets through distributor APIs on a real 125-part library</span></div><div><b>6 of 6</b><span>planted library errors caught by its self-test</span></div></div>
+<div class="tiles"><div><b>8</b><span>design errors caught before fab (plus 71 unorderable or unchecked placements)</span></div><div><b>123 of 125</b><span>parts matched to datasheets through distributor APIs on a real 125-part library</span></div><div><b>6 of 6</b><span>planted library errors caught by its self-test</span></div></div>
 <div class="col">
 <h2 id="caught">What it caught on a real board</h2>
-<p>I ran it on a board I can’t name. It found 79 issues before fab. 8 were real design catches. The other 71 were placements the board could not be ordered with.</p>
+<p>I ran it on a board I can’t name. It found 79 issues before fab. Eight were design errors. The other 71 were placements with no order code, the wrong symbol or no check at all.</p>
 <ul class="res">
 <li>An error in the maker’s own datasheet. A pinout drawing was labeled for the wrong package.</li>
 <li>4 wrong footprints. One had pads that sat 0.178 mm apart instead of 0.2 mm.</li>
 <li>1 part ordered as a different grade from the one the library had proven.</li>
 <li>A missing decoupling network, and a slow interrupt line feeding a buffer without Schmitt-trigger inputs.</li>
-<li>Not design errors: 71 placements with no order code, the wrong symbol or no check at all. The board could not have been ordered as drawn.</li>
 </ul>
 <h2 id="selftest">How I test the checker</h2>
-<p>Coyote has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught.</p>
-</div>
-<div class="wide"><figure class="shot"><img src="../img/sw-yoteline-after.jpg" alt="Coyote self-test output: table extraction checks, six planted library errors all caught, eight regression cases passing" loading="lazy"><figcaption>A real self-test run. Coyote reads back 16 of 16 cells in each of three datasheet table styles. It catches all six planted errors: swapped pin names, a renamed pin, a deleted pin, a renumbered pad, a pad moved 0.3&nbsp;mm and a pad widened 0.3&nbsp;mm. All 8 regression cases pass, one made-up table per lesson learned.</figcaption></figure></div>
-<div class="col">
+<p>Coyote has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught. It reads back 16 of 16 cells in each of three datasheet table styles, catches all six planted errors and passes 8 regression cases.</p>
+<figure class="shot"><img src="../img/sw-yoteline-after.jpg" alt="Coyote self-test output: table checks, six planted errors caught and eight regression cases passing" loading="lazy"><figcaption>A real self-test run. The planted errors are swapped, renamed and deleted pins, a renumbered pad, a moved pad and a widened pad.</figcaption></figure>
 <h2 id="kicad">Building the schematic</h2>
-<p>The next stage has an agent draw the schematic in KiCad 10 from the checked parts list. I approve each flag.</p>
-<figure class="clip-one sw-clip"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/schematic-auto.jpg" aria-label="A KiCad schematic being generated from a parts file and checked"><source src="../vid/schematic-auto.mp4" type="video/mp4"></video><figcaption>My KiCad schematic kit drawing a demo ESP32-C3 board from a parts file, then passing KiCad’s electrical rules check.</figcaption></figure>
-<figure class="clip-one sw-clip"><video autoplay muted loop playsinline controls preload="metadata" poster="../vid/yoteline-grid.jpg" aria-label="Yoteline matching each net pin by pin against KiCad's netlist"><source src="../vid/yoteline-grid.mp4" type="video/mp4"></video><figcaption>Yoteline’s net check on a valve controller from a Rice class project. Each box is one net. Every pin the connector read out of KiCad matches KiCad’s own netlist: 16 of 16 nets, 15 parts, 0 electrical rule violations.</figcaption></figure>
+<p>The next stage has an agent draw the schematic in KiCad 10 from the checked parts list. I approve each flag. My separate KiCad schematic kit drew a demo ESP32-C3 board from a parts file, and the board passed KiCad’s electrical rules check.</p>
+<figure class="shot"><video muted loop playsinline controls preload="metadata" poster="../vid/yoteline-grid.jpg" aria-label="Yoteline matching each net pin by pin against the netlist from KiCad"><source src="../vid/yoteline-grid.mp4" type="video/mp4"></video><figcaption>Yoteline’s net check on a valve controller from a Rice class project. Each box is one net. All 16 nets match KiCad’s own netlist.</figcaption></figure>
 </div></div>
 </main>
 <section class="contact-solo" id="contact" aria-labelledby="contact-h">
   <div class="inner">
-    <h2 id="contact-h">Want to build with me?</h2>
-    <p class="role hook">I want forward-deployed engineering, applied AI or space hardware work. Email me or message me on LinkedIn.</p>
+    <h2 id="contact-h">Contact</h2>
+    <p class="role hook">Email me or message me on LinkedIn.</p>
     <div class="rule"></div>
-    <p class="cta">Contact me here.</p>
     <div class="links"><a class="big" href="mailto:om28@rice.edu">om28@rice.edu</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
     <p class="small">Houston, Texas.</p>
   </div>
 </section>
 <div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:om28@rice.edu">om28@rice.edu</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></span><span>Updated December 2026</span></div>
-<script src="../js/site.js"></script>
+<script src="../js/site.js?v=15"></script>
 </body>
 </html>
