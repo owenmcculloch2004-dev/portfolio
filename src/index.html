@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Safari's Request Desktop Website on iPhone and iPad reports a Mac with a touch screen. Give it a desktop-width page. */(function(){var n=navigator;if(/Macintosh/.test(n.userAgent)&&n.maxTouchPoints>1&&Math.min(screen.width,screen.height)<1000){var v=document.querySelector('meta[name=viewport]');if(v)v.setAttribute('content','width=1200');document.documentElement.className+=' req-desk';}})();</script>
 <title>Owen McCulloch, electrical and computer engineering</title>
 <meta name="description" content="Owen McCulloch, Rice ECE. Flight hardware, field engineering and AI tools.">
 <meta property="og:title" content="Owen McCulloch, electrical and computer engineering">
@@ -259,11 +260,15 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
   .sharetop{position:absolute;right:var(--pad);top:12px}
   .vbar{flex-direction:column;align-items:flex-start}
 }
+/* Home shows four projects on phones and eight on desktop. */
+.work > li.more{display:none}
+@media(min-width:901px){.work > li.more{display:flex}}
+@media(min-width:901px) and (max-width:1099px){.work{grid-template-columns:repeat(3,minmax(0,1fr))!important}.work > li.more:nth-child(n+7){display:none}}
 /* desktop: use the width. Nav spread across the bar, work as an image grid. Phones keep the single column above. */
 .top nav{margin-left:auto}
 .top .tabs{margin:0}
 @media(max-width:640px){.top nav{margin-left:0;width:100%}}
-@media(min-width:1100px){
+@media(min-width:901px){
   .sharetop{margin-left:28px}
   .wrap.phead{padding-left:var(--pad);padding-right:var(--pad)}
   .hero .g{max-width:1240px;padding:0 var(--pad)}
@@ -281,7 +286,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
   .work .when + p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 12px}
   .work .go{margin:auto 0 0}
 }
-@media(min-width:1100px) and (prefers-reduced-motion:reduce){.work > li > a img{transition:none}.work > li:hover > a img{transform:none}}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){.work > li > a img{transition:none}.work > li:hover > a img{transform:none}}
 @media(min-width:1600px){
   .wrap,.top .in{max-width:1440px}
   .hero .g{max-width:1440px}
@@ -348,6 +353,38 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
           <p class="when">Electrical engineering co-op, Webster, Texas, fall 2026</p>
           <p>Sized 12* EMI test-load fixtures, ran a three-axis vibration test of 8* flight boards, fixed a flight computer down to its device tree and ran a NASA TechLeap proposal for a cheap orbital density sensor.</p>
           <p class="go"><a href="#aegis">Everything I did at Aegis</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#ensign" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/rig-vfd-bay.jpg" alt=""></a>
+        <div>
+          <h3><a href="#ensign">Ensign Energy Services</a></h3>
+          <p class="when">Operations intern, drilling, South and West Texas, summer 2025</p>
+          <p>Roughnecked 90-hour* weeks, commissioned vibration sensors in live drive bays on a 1,000 V DC bus and interviewed crews on 24* rigs about why performance tracking failed.</p>
+          <p class="go"><a href="#ensign">From the rig floor to the board room</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#pennstate" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/psu-owen-at-rheometer.jpg" alt=""></a>
+        <div>
+          <h3><a href="#pennstate">Penn State, the Keim Lab</a></h3>
+          <p class="when">NSF REU researcher, summer 2024</p>
+          <p>Built a new kind of interfacial shear rheometer alone in ten weeks for under $600* of a $4K* budget, then placed 2nd of 300+* presenters at the APS Global Physics Summit.</p>
+          <p class="go"><a href="#pennstate">How I built it</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#cubesat" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/cubesat-model.jpg" alt=""></a>
+        <div>
+          <h3><a href="#cubesat">Rice CubeSat</a></h3>
+          <p class="when">Hardware co-lead for electronics, fall 2026 to now</p>
+          <p>A schematic review that flagged 75* candidate problems, a GNSS antenna bias mismatch caught before the order and a 3D console that pins each task to the part of the satellite it belongs to.</p>
+          <p class="go"><a href="#cubesat">The CubeSat work</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#eclipse" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/eclipse-launch-site-prep.jpg" alt=""></a>
+        <div>
+          <h3><a href="#eclipse">Rice Eclipse</a></h3>
+          <p class="when">Avionics, fall 2024 to spring 2026</p>
+          <p>Parts, schematics and checks for an RP2350A flight computer that steers a rocket with four canards, tested on a rig on a car roof driven down a runway.</p>
+          <p class="go"><a href="#eclipse">The flight computer, part by part</a></p>
         </div>
       </li></ul><p class="go" style="margin-top:20px"><a href="#work">All my work, ten projects</a></p></div></section>
 </div>
