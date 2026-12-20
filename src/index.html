@@ -207,6 +207,7 @@ a.btn:hover{opacity:.88}
 a.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 
 /* share and document viewer */
+.pchoices{display:none}.has-pf .pchoices{display:inline-block}
 .smenu{position:fixed;z-index:60;min-width:220px;max-width:min(300px,92vw);padding:6px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);box-shadow:0 10px 30px rgba(21,41,31,.22)}
 .smenu[hidden]{display:none}
 .smenu .smhead{margin:4px 10px 6px;font:12px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1290,6 +1291,12 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
         <p>I built my own Level 1 high-power rocket. Fog scrubbed the launch, so it never flew. I'm also mapping and digitizing the engine computer on my 1994 Thunderbird, and I've repaired its dash flex circuit by soldering and fixed its cooling system.</p>
         <div class="strip c2"><figure><img loading="lazy" src="img/eclipse-lab-owen.jpg" alt="Owen in a respirator building a rocket airframe"><figcaption>Building my rocket's airframe.</figcaption></figure><figure><img loading="lazy" src="img/hob-car.jpg" alt="White 1994 Ford Thunderbird on red dirt"><figcaption>The 1994 Thunderbird.</figcaption></figure></div>
       </div></details>
+      <details class="more" id="privacy"><summary>Privacy</summary><div>
+        <p>This site counts visits with PostHog, a product analytics service, on its United States servers. Nothing is collected unless you choose Accept on the notice, and browsers that send Global Privacy Control or Do Not Track are never asked and never counted.</p>
+        <p>If you accept, PostHog records which pages and tabs you open, which links you click, the page you came from and your rough location worked out from your internet address. It sets its own cookie to tell repeat visits apart. Nothing you type is recorded, sessions are not recorded and nothing is sold or shared for advertising.</p>
+        <p>I use it only to see how the portfolio is read. You can change your choice at any time, and choosing Decline removes the PostHog cookie and stored data from your browser. To ask about or delete data from a past visit, email <a href="mailto:om28@rice.edu">om28@rice.edu</a>.</p>
+        <p><button type="button" class="share pchoices" onclick="window.pfPrivacy&&window.pfPrivacy()">Privacy choices</button></p>
+      </div></details>
       <details class="more"><summary>In the news</summary><div><ul>
         <li>Rice News, October 27, 2026. <a href="https://news.rice.edu/news/2026/moody-international-changemakers-program-aims-solve-global-crises-beyond-classroom">Moody International Changemakers program aims to solve global crises beyond the classroom</a>, on the program that sent me to Isla Urbana.</li>
         <li>Rice Take Flight, April 1, 2025. <a href="https://takeflightscholars.rice.edu/stories/take-flight-alumnus-wins-research-award">Take Flight alumnus wins research award</a>, on my Penn State rheometer research and the APS award.</li>
@@ -1423,6 +1430,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
         <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a>
         <a href="https://gravatar.com/delicious83b5246fdc">Gravatar</a>
         <a href="#cv">CV</a>
+        <a href="#privacy">Privacy</a>
         <button type="button" class="share" data-share="profile" data-share-title="Owen McCulloch, engineering portfolio">Share this profile</button>
       </div>
     </div>

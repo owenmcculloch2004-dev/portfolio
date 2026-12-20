@@ -1,45 +1,82 @@
-// Visit tracking for the public copy of the portfolio. Added at build time; the portfolio source is untouched.
-// Loads PostHog only when posthog.json holds a project key. Shows a short notice and honours "Don't track me".
+// Visit tracking for the public copy of the portfolio, added at build time.
+// Consent first: PostHog is not loaded, and nothing is stored or sent, until the visitor taps Accept.
+// Browsers sending Global Privacy Control or Do Not Track are never asked and never tracked.
 (function(){
   var cfg=window.__PH||{};
   if(!cfg.key) return;
-  var LS='pf-track';
-  var choice=null; try{choice=localStorage.getItem(LS);}catch(e){}
-  // personal links: ?ref=name tags every visit from that link
+  document.documentElement.classList.add('has-pf');
+  var LS='pf-track';            // the visitor's own choice, 'ok' or 'no'. Strictly necessary to remember it.
+  var nav=navigator||{};
+  var gpc=nav.globalPrivacyControl===true||nav.doNotTrack==='1'||window.doNotTrack==='1'||nav.msDoNotTrack==='1';
+  function get(){try{return localStorage.getItem(LS);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(LS,v);}catch(e){}}
+  // Personal links (?ref=name) are read from the address only, and kept only after Accept.
   var ref=null; try{ref=new URLSearchParams(location.search).get('ref');}catch(e){}
-  if(ref){ref=ref.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,64); try{localStorage.setItem('pf-ref',ref);}catch(e){}}
-  else{try{ref=localStorage.getItem('pf-ref');}catch(e){}}
-  function notice(){
-    if(choice) return;
-    var b=document.createElement('div');
-    b.setAttribute('role','region');b.setAttribute('aria-label','Visit tracking notice');
-    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#15291f;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:12px 14px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;flex-wrap:wrap';
-    b.innerHTML='<span style="flex:1 1 260px">This site uses PostHog cookies to record visits, scrolling and clicks so I can see how it is read. No ads, nothing sold.</span>';
-    var ok=document.createElement('button'),no=document.createElement('button');
-    ok.textContent='OK';no.textContent="Don't track me";
-    [ok,no].forEach(function(x){x.type='button';x.style.cssText='border:0;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer';});
-    ok.style.background='#fff';ok.style.color='#15291f';no.style.background='transparent';no.style.color='#fff';no.style.textDecoration='underline';
-    ok.onclick=function(){try{localStorage.setItem(LS,'ok');}catch(e){}b.remove();};
-    no.onclick=function(){try{localStorage.setItem(LS,'no');}catch(e){}if(window.posthog&&posthog.opt_out_capturing)posthog.opt_out_capturing();b.remove();};
-    b.appendChild(ok);b.appendChild(no);
-    (document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r);})).then(function(){document.body.appendChild(b);});
+  if(ref) ref=ref.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,64)||null;
+  var loaded=false, bar=null;
+  function wipe(){
+    // Remove anything PostHog stored in this browser.
+    try{Object.keys(localStorage).forEach(function(k){if(/^ph_|^__ph|posthog|^pf-ref$/i.test(k))localStorage.removeItem(k);});}catch(e){}
+    try{Object.keys(sessionStorage).forEach(function(k){if(/^ph_|^__ph|posthog/i.test(k))sessionStorage.removeItem(k);});}catch(e){}
+    try{document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^ph_|posthog/i.test(n)){
+      var h=location.hostname.split('.');for(var i=0;i<h.length-1;i++){var d=h.slice(i).join('.');
+        document.cookie=n+'=; Max-Age=0; path=/; domain=.'+d;document.cookie=n+'=; Max-Age=0; path=/; domain='+d;}
+      document.cookie=n+'=; Max-Age=0; path=/';}});}catch(e){}
   }
-  notice();
-  if(choice==='no') return;
-  // PostHog loader (standard snippet)
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group alias set_config startSessionRecording stopSessionRecording getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init(cfg.key,{
-    api_host:cfg.host||'https://us.i.posthog.com',
-    person_profiles:'always',
-    capture_pageview:true,
-    capture_pageleave:true,          // carries max scroll depth for each page view
-    autocapture:true,
-    session_recording:{maskAllInputs:true},
-    loaded:function(ph){
-      if(ref){ph.identify(ref,{ref:ref});ph.register({ref:ref});}
-      ph.register({site_version:cfg.version||''});
-      // The site is one page with tabs (#work, #recorder and so on), so count each tab as its own page view.
-      window.addEventListener('hashchange',function(){ph.capture('$pageview');});
-    }
-  });
+  function load(){
+    if(loaded) return; loaded=true;
+    if(ref){try{localStorage.setItem('pf-ref',ref);}catch(e){}} else {try{ref=localStorage.getItem('pf-ref');}catch(e){}}
+    // PostHog loader (standard snippet)
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group alias set_config startSessionRecording stopSessionRecording getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init(cfg.key,{
+      api_host:cfg.host||'https://us.i.posthog.com',
+      persistence:'localStorage+cookie',
+      person_profiles:'identified_only',
+      capture_pageview:true,
+      capture_pageleave:true,             // carries max scroll depth for each page view
+      autocapture:{dom_event_allowlist:['click'],element_allowlist:['a','button']},
+      mask_all_text:false,
+      mask_all_element_attributes:false,
+      disable_session_recording:true,
+      disable_surveys:true,
+      respect_dnt:true,
+      loaded:function(ph){
+        if(ref){ph.register({ref:ref});}
+        ph.register({site_version:cfg.version||''});
+        // The site is one page with tabs (#work, #recorder and so on), so count each tab as its own page view.
+        window.addEventListener('hashchange',function(){if(get()==='ok')ph.capture('$pageview');});
+      }
+    });
+  }
+  function decide(v){
+    set(v);
+    if(bar){bar.remove();bar=null;}
+    if(v==='ok'){load();}
+    else{ if(window.posthog&&posthog.opt_out_capturing){try{posthog.opt_out_capturing();}catch(e){}} wipe(); }
+  }
+  function ask(){
+    if(bar) return;
+    bar=document.createElement('div');
+    bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Visit counting');
+    bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:560px;margin:0 auto;background:#15291f;color:#fff;font:15px/1.45 system-ui,sans-serif;padding:14px 16px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.3)';
+    var p=document.createElement('p');p.style.cssText='margin:0 0 10px';
+    p.innerHTML='May I count your visit with PostHog analytics? It sets a cookie and records the pages you open and links you click. Nothing is sold or used for ads. <a href="#privacy" style="color:#8fd3b3">Privacy</a>';
+    var row=document.createElement('div');row.style.cssText='display:flex;gap:10px';
+    function btn(label,v){var b=document.createElement('button');b.type='button';b.textContent=label;
+      b.style.cssText='flex:1 1 0;border:1px solid #fff;border-radius:6px;padding:9px 12px;font:600 15px system-ui,sans-serif;cursor:pointer;background:#fff;color:#15291f';
+      b.onclick=function(){decide(v);};return b;}
+    row.appendChild(btn('Accept','ok'));row.appendChild(btn('Decline','no'));
+    bar.appendChild(p);bar.appendChild(row);
+    (document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r);})).then(function(){document.body.appendChild(bar);});
+  }
+  // Reopened by the "Privacy choices" button on the page.
+  window.pfPrivacy=function(){
+    if(gpc){document.querySelectorAll('.pchoices').forEach(function(b){b.textContent='Your browser sends a do-not-track signal, so nothing is counted';});return;}
+    ask();
+  };
+  if(gpc){ wipe(); return; }
+  var c=get();
+  if(c==='ok') load();
+  else if(c==='no') wipe();
+  else ask();
 })();
