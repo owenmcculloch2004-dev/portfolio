@@ -207,17 +207,13 @@ a.btn:hover{opacity:.88}
 a.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 
 /* share and document viewer */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:min(92vw,460px);padding:12px 18px;border-radius:var(--r);background:var(--deep);color:var(--panel);font:600 15px/1.35 var(--sans);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast .tlink{display:block;margin-top:6px;font:13px var(--mono);color:var(--accent-hi);word-break:break-all;-webkit-user-select:all;user-select:all}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 .sharetop{margin-left:18px;padding:7px 12px;border:1px solid var(--accent-hi);border-radius:var(--r);background:transparent;color:var(--accent-hi);font:700 14px/1.2 var(--sans);cursor:pointer;white-space:nowrap}
 .sharetop:hover{background:var(--accent-hi);color:var(--deep)}
 .top .in{position:relative}
-dialog#sharebox{border:0;border-radius:var(--r);padding:24px;max-width:min(440px,92vw);width:100%;background:var(--panel);color:var(--ink)}
-dialog#sharebox::backdrop{background:rgba(21,41,31,.55)}
-dialog#sharebox h2{margin:0 0 6px;font-size:var(--t3)}
-#shareurl{margin:0 0 14px}
-#shareinput{width:100%;padding:10px;border:1px solid var(--rule);border-radius:var(--r);font:15px var(--mono);background:var(--ground);color:var(--ink)}
-.sharelist .btn.done{background:var(--accent);color:var(--panel)}
-.sharelist{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
-.sharelist .btn,dialog .btn{width:100%;text-align:center;font:700 16px/1.2 var(--sans);cursor:pointer}
 button.btn{border:0}
 a.btn.ghost,button.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .viewer{border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);max-width:980px}
@@ -261,7 +257,6 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="in"><a class="me" href="#home">Owen McCulloch</a><nav aria-label="Sections"><ul class="tabs"><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#documents">Documents</a></li></ul></nav><button type="button" class="sharetop" data-share="profile" data-share-title="Owen McCulloch, engineering portfolio">Share this profile</button></div></header>
-<dialog id="sharebox" aria-labelledby="sharehead"><form method="dialog"><h2 id="sharehead">Share</h2><p class="muted small" id="shareurl"></p><div class="sharelist" id="sharelist"></div><button class="btn ghost" value="close">Close</button></form></dialog>
 <main id="main">
 <div class="view" id="home" data-tab="home" data-title="Home">
 <section class="hero">
@@ -365,7 +360,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
           <p class="go"><a href="#pennstate">How I built it</a></p>
         </div>
       </li><li>
-        <a href="#cubesat" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/cubesat-review.jpg" alt=""></a>
+        <a href="#cubesat" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/cubesat-console.jpg" alt=""></a>
         <div>
           <h3><a href="#cubesat">Rice CubeSat</a></h3>
           <p class="when">Hardware co-lead for electronics, fall 2026 to now</p>
@@ -902,7 +897,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
       <h1>Reviewing a satellite's electronics before the parts order</h1>
       <p class="lead">The team's tasks lived across eleven* Google Drive folders and a set of CAD files. I ran a check of the team's KiCad schematics, caught an antenna mismatch before the order and built tools that keep the work in one place.</p>
     </div>
-    <figure><img loading="lazy" class="contain" src="img/cubesat-review.jpg" alt="Map of the satellite's KiCad schematic sheets with a 3.3 V rail shorted to ground flagged in red"><figcaption>My schematic review flagging a 3.3 V rail shorted to ground.</figcaption></figure>
+    <figure><img loading="lazy" class="contain" src="img/cubesat-console.jpg" alt="The 3D mission console showing the satellite exploded, with numbered open tasks pinned to its parts"><figcaption>My 3D mission console, a still from the real screen recording.</figcaption></figure>
   </div>
   <dl class="facts" style="margin-top:32px">
     <div><dt>75*</dt><dd>candidate schematic problems flagged for the team to confirm</dd></div>
@@ -912,6 +907,14 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
   </dl>
 </section>
 
+<section class="wrap">
+  <h2>Hardware design</h2>
+  <div class="prose"><ul>
+    <li>I co-lead the satellite's electronics, and several flight boards are in design now.</li>
+    <li>The 2-cell battery board and the power board with the three inhibit switches NASA requires haven't been started yet. They wait on the boards I'm designing now.</li>
+  </ul></div>
+</section>
+
 <section class="band alt">
   <div class="wrap">
     <h2>3D mission console</h2>
@@ -919,6 +922,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
     <figure class="wide"><video data-auto class="contain" poster="vid/cubesat-tracker-walkthrough.png" controls muted loop playsinline preload="metadata" aria-label="Screen recording of the 3D mission console for the Rice CubeSat team"><source src="vid/cubesat-tracker-walkthrough.mp4" type="video/mp4"></video><figcaption>3D mission console for the satellite team, a real screen recording.</figcaption></figure>
     <div class="drops">
       <details class="more"><summary>Schematic review</summary><div>
+        <figure><img loading="lazy" class="contain" src="img/cubesat-review.jpg" alt="Map of the satellite's KiCad schematic sheets with a 3.3 V rail shorted to ground flagged in red"><figcaption>My schematic review flagging a 3.3 V rail shorted to ground.</figcaption></figure>
         <p>I ran a checking agent over the team's KiCad files and netlist. It flagged 75* candidate schematic problems. Two of them were a 3.3 V rail wired to ground on one sheet and two parts both named R9. Every flag goes to the team to confirm against their latest copy before anything changes.</p>
         <p>That agent is separate from <a href="#coyote">Coyote</a>, my part checker. I then ran Coyote's pin and footprint checks on the same schematics. I lead the electronics rework against NASA SSPs, derating guides and interface standards.</p>
       </div></details>
@@ -1472,7 +1476,6 @@ document.querySelectorAll('video[data-auto]').forEach(function(v){new Intersecti
 if(e.isIntersecting&&!still.matches){var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!e.isIntersecting){v.pause();}});},{threshold:0.4}).observe(v);});})();
 
 (function(){
-  var box=document.getElementById('sharebox'), list=document.getElementById('sharelist'), urlp=document.getElementById('shareurl');
   var files={};
   function urlFor(key){return key==='profile'?SITE.url:SITE.url+'#'+key;}
   function pdfFor(key){var el=document.getElementById(key);var v=el&&el.querySelector('.viewer');return v?v.dataset.pdf:null;}
@@ -1482,40 +1485,36 @@ if(e.isIntersecting&&!still.matches){var p=v.play();if(p&&p.catch)p.catch(functi
   function docsOpen(){return /^#(documents|cv|portfolio|poster)$/.test(location.hash||'');}
   window.addEventListener('hashchange',function(){if(docsOpen())prefetch();});
   if(docsOpen())prefetch();
-  function copyText(t,btn){
-    function ok(){if(btn){var o=btn.textContent;btn.textContent='Copied';btn.classList.add('done');setTimeout(function(){btn.textContent=o;btn.classList.remove('done');},1800);}}
-    function legacy(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);
-      var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);
-      if(r)ok();else{var inp=document.getElementById('shareinput');if(inp){inp.focus();inp.select();}if(btn)btn.textContent='Select the link above and copy';}}
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,legacy);}else legacy();
+  // A small note at the bottom of the screen, used only when the system share sheet can't open.
+  var note,timer;
+  function toast(html,ms){
+    if(!note){note=document.createElement('div');note.className='toast';note.setAttribute('role','status');note.setAttribute('aria-live','polite');document.body.appendChild(note);}
+    note.innerHTML=html;note.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){note.classList.remove('on');},ms||2200);
   }
-  function item(label,href){var a=document.createElement('a');a.className='btn ghost';a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener';return a;}
-  function btn(label,fn){var x=document.createElement('button');x.type='button';x.className='btn ghost';x.textContent=label;x.addEventListener('click',fn);return x;}
-  function panel(url,title,pdf){
-    var e=encodeURIComponent, msg=title+'\n'+url;
-    list.textContent='';urlp.textContent='';
-    var inp=document.createElement('input');inp.id='shareinput';inp.readOnly=true;inp.value=url;inp.setAttribute('aria-label','Link');inp.addEventListener('focus',function(){inp.select();});urlp.appendChild(inp);
-    list.appendChild(btn('Copy link',function(){copyText(url,this);}));
-    list.appendChild(item('LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)));
-    list.appendChild(item('Email','mailto:?subject='+e(title)+'&body='+e(msg)));
-    list.appendChild(item('Outlook','https://outlook.office.com/mail/deeplink/compose?subject='+e(title)+'&body='+e(msg)));
-    if(pdf)list.appendChild(btn('Copy link to the PDF',function(){copyText(SITE.url+pdf,this);}));
-    if(box.showModal){try{box.showModal();}catch(x){box.setAttribute('open','');}}else box.setAttribute('open','');
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function copied(){toast('Link copied');}
+  function manual(url){toast('Press and hold to copy<br><span class="tlink">'+esc(url)+'</span>',7000);}
+  function legacyCopy(url){var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();ta.setSelectionRange(0,url.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+  function copyLink(url){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(copied,function(){if(legacyCopy(url))copied();else manual(url);});}
+    else if(legacyCopy(url))copied(); else manual(url);
   }
   window.ompShare=function(url,title,pdf){
-    // Phones and Safari open the system share sheet straight from the tap. If the browser or the frame refuses, the panel opens instead.
+    // The share call happens inside the tap itself, which iPhone and Android require for the system sheet.
     if(navigator.share){
-      var data={title:title,text:title,url:url};
+      var data={title:title,url:url};
       var f=pdf&&files[pdf];
-      if(f&&navigator.canShare){try{if(navigator.canShare({files:[f]}))data={title:title,text:title+'\n'+url,files:[f]};}catch(x){}}
-      try{navigator.share(data).catch(function(err){if(!err||err.name!=='AbortError')panel(url,title,pdf);});return;}
-      catch(err){}
+      if(f&&navigator.canShare){try{if(navigator.canShare({files:[f]}))data={title:title,files:[f]};}catch(x){}}
+      var p;
+      try{p=navigator.share(data);}catch(err){copyLink(url);return;}
+      if(p&&p.catch)p.catch(function(err){if(err&&err.name==='AbortError')return;copyLink(url);});
+      return;
     }
-    panel(url,title,pdf);
+    copyLink(url);
   };
   document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-share]');if(!t)return;ev.preventDefault();
     var k=t.dataset.share;window.ompShare(urlFor(k),t.dataset.shareTitle||document.title,pdfFor(k));});
-  box.addEventListener('click',function(ev){if(ev.target===box&&box.close)box.close();});
   // Adobe PDF Embed, only once a client ID is set
   if(SITE.adobeClientId){
     var s=document.createElement('script');s.src='https://acrobatservices.adobe.com/view-sdk/viewer.js';document.head.appendChild(s);
