@@ -13,12 +13,12 @@
     if(choice) return;
     var b=document.createElement('div');
     b.setAttribute('role','region');b.setAttribute('aria-label','Visit tracking notice');
-    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#14213d;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:12px 14px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#15291f;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:12px 14px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;flex-wrap:wrap';
     b.innerHTML='<span style="flex:1 1 260px">This site uses PostHog cookies to record visits, scrolling and clicks so I can see how it is read. No ads, nothing sold.</span>';
     var ok=document.createElement('button'),no=document.createElement('button');
     ok.textContent='OK';no.textContent="Don't track me";
     [ok,no].forEach(function(x){x.type='button';x.style.cssText='border:0;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer';});
-    ok.style.background='#fff';ok.style.color='#14213d';no.style.background='transparent';no.style.color='#fff';no.style.textDecoration='underline';
+    ok.style.background='#fff';ok.style.color='#15291f';no.style.background='transparent';no.style.color='#fff';no.style.textDecoration='underline';
     ok.onclick=function(){try{localStorage.setItem(LS,'ok');}catch(e){}b.remove();};
     no.onclick=function(){try{localStorage.setItem(LS,'no');}catch(e){}if(window.posthog&&posthog.opt_out_capturing)posthog.opt_out_capturing();b.remove();};
     b.appendChild(ok);b.appendChild(no);
@@ -38,6 +38,8 @@
     loaded:function(ph){
       if(ref){ph.identify(ref,{ref:ref});ph.register({ref:ref});}
       ph.register({site_version:cfg.version||''});
+      // The site is one page with tabs (#work, #recorder and so on), so count each tab as its own page view.
+      window.addEventListener('hashchange',function(){ph.capture('$pageview');});
     }
   });
 })();
