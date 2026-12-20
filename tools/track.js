@@ -1,12 +1,14 @@
 // Visit counting for the public copy of the portfolio, added at build time.
 // Three modes, picked in the browser (the site is static, so the time zone stands in for location):
-//  1. Opt-in regions (EU, EEA, Switzerland and nearby): nothing loads, is stored or is sent until Accept.
+//  1. Opt-in regions (EU, EEA, Switzerland and nearby): nothing loads, is stored or is sent until a choice.
+//     Accept turns on full counting. Decline (or a privacy signal) counts the visit only anonymously with
+//     PostHog's cookieless mode. "Stop counting" turns everything off.
 //  2. Everywhere else (US, UK and the rest): visits are counted from the start with a short notice and an
 //     Opt out button. The UK allows this for statistics since February 2026, and US state privacy laws
 //     cover only businesses far larger than a personal portfolio.
 //  3. Browsers sending Global Privacy Control or Do Not Track outside opt-in regions: counted anonymously with
 //     PostHog's cookieless mode (no cookies or storage, a server-side hash that changes daily). In opt-in
-//     regions they are not counted at all.
+//     regions they get the same anonymous counting as a Decline.
 // Session recording stays off everywhere. A stored "no" turns everything off.
 (function(){
   var cfg=window.__PH||{};
@@ -71,9 +73,10 @@
     bar.appendChild(p);bar.appendChild(row);
     (document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r);})).then(function(){if(bar)document.body.appendChild(bar);});
   }
+  function decline(){ wipe(); set('cl'); load(true); }
   function askOptin(){
-    show('May I count your visit with PostHog analytics? It sets a cookie and records the pages you open and links you click. Nothing is sold or used for ads.',
-      [['Accept',function(){set('ok');load(false);}],['Decline',function(){stop();}]]);
+    show('May I count your visit with PostHog analytics? Accept sets a cookie and records the pages you open and links you click. If you decline, your visit is counted only anonymously, with no cookies. Nothing is sold or used for ads.',
+      [['Accept',function(){set('ok');load(false);}],['Decline',function(){decline();}]]);
   }
   function noticeOptout(){
     show('This site counts visits with PostHog analytics, using a cookie, to see how it is read. Nothing is sold or used for ads.',
@@ -86,15 +89,20 @@
   // Reopened by the "Privacy choices" button on the page.
   window.pfPrivacy=function(){
     var c=get();
-    if(window.__PF_MODE==='optin'){ if(gpc){document.querySelectorAll('.pchoices').forEach(function(b){b.textContent='Your browser sends a privacy signal, so nothing is counted';});return;} askOptin(); return; }
+    if(window.__PF_MODE==='optin'){
+      if(c==='no'){ show('You chose Stop counting, so nothing is counted.',[['Count anonymously',function(){set('cl');location.reload();}],['Keep it off',function(){}]]); return; }
+      if(gpc||c==='cl'){ show('Your visit is counted only anonymously, with no cookies.',[['Accept full counting',function(){set('ok');location.reload();}],['Stop counting',function(){stop();}]]); return; }
+      show('Your visit is counted with a cookie because you chose Accept.',[['Count anonymously',function(){decline();location.reload();}],['Stop counting',function(){stop();}]]); return;
+    }
     if(c==='no'){ show('You opted out, so nothing is counted.',[['Count my visits',function(){set(gpc?'':'ok');try{localStorage.removeItem(LS);}catch(e){}location.reload();}],['Keep opted out',function(){}]]); return; }
     if(window.__PF_MODE==='signal') noticeSignal(); else noticeOptout();
   };
   var c=get();
   if(c==='no'){ wipe(); return; }
   if(window.__PF_MODE==='optin'){
-    if(gpc){ wipe(); return; }
-    if(c==='ok') load(false); else askOptin();
+    if(c==='ok'){ load(false); return; }
+    if(gpc||c==='cl'){ wipe(); load(true); return; }
+    askOptin();
     return;
   }
   if(window.__PF_MODE==='signal'){ load(true); return; }
