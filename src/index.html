@@ -73,6 +73,7 @@ h1{margin:0 0 20px;font-size:clamp(36px,6vw,var(--t5));line-height:1.05;font-wei
 .facts div{padding:14px 0;border-bottom:1px solid var(--rule)}
 .facts dt{font-family:var(--mono);font-size:var(--t2);line-height:1.2}
 .facts dd{margin:4px 0 0;color:var(--muted);font-size:var(--t0);line-height:1.45}
+.srcnote{margin:14px 0 0;color:var(--muted);font-size:var(--t0);line-height:1.5;max-width:68ch}
 
 /* body */
 .band{padding:clamp(36px,5vw,64px) 0}
@@ -233,6 +234,18 @@ a.btn.ghost,button.btn.ghost{background:transparent;color:var(--accent);border:1
 .vpages{max-height:78vh;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px;display:flex;flex-direction:column;gap:14px;background:var(--ground)}
 .vpages img{border:1px solid var(--rule);border-radius:2px;background:var(--panel)}
 .adobe{height:78vh}
+/* Yoteline animated intro on the Coyote page: traces route in from the pads, the eye snaps on, the name slides in. Tap to replay. */
+.ylintro{display:block;width:min(420px,90vw);margin:0 0 22px;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--r);overflow:hidden}
+.ylintro svg{display:block;width:100%;height:auto}
+.ylintro .pad{opacity:0;animation:ylPad .18s steps(1) forwards}
+.ylintro .p1{animation-delay:.10s}.ylintro .p2{animation-delay:.22s}.ylintro .p3{animation-delay:.34s}
+.ylintro .ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:ylDraw var(--dur) cubic-bezier(.65,0,.35,1) var(--del) forwards}
+.ylintro .eye{transform-box:fill-box;transform-origin:center;opacity:0;animation:ylEye .35s cubic-bezier(.2,1.6,.4,1) 2.05s forwards}
+.ylintro .word{opacity:0;transform:translateX(-24px);animation:ylWord .6s cubic-bezier(.2,.8,.2,1) 2.25s forwards}
+@keyframes ylPad{to{opacity:1}}@keyframes ylDraw{to{stroke-dashoffset:0}}
+@keyframes ylEye{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes ylWord{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ylintro *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
 /* Yoteline logo */
 img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r)}
 .work img.logo-thumb{background:#edf1f6;object-fit:contain}
@@ -791,7 +804,17 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
 <section class="wrap phead">
   <div class="g solo">
     <div>
-      <img loading="lazy" class="logo" src="img/yoteline-lockup.png" srcset="img/yoteline-lockup.png 800w, img/yoteline-lockup-1600.png 1600w" sizes="(max-width:560px) 90vw, 420px" alt="Yoteline logo, a coyote head drawn as circuit board traces">
+      <button type="button" class="ylintro" id="ylintro" aria-label="Replay the Yoteline logo animation"><svg viewBox="0 0 800 268" role="img" aria-label="Yoteline logo, a coyote head drawn as circuit board traces"><rect width="800" height="268" fill="#EEF1F5"/>
+<g transform="translate(21.63 13.87) scale(0.08983)"><g fill="none" stroke="#1F4E8C" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+<polyline class="ln" style="--len:6200;--dur:1.6s;--del:.40s" stroke-width="50" points="328.0,1523.5 733.0,1501.5 1054.0,1183.5 1078.0,973.5 1354.0,373.5 1440.0,309.5 1483.0,238.5 1567.0,298.5 1582.0,721.5 1621.0,700.5 1879.0,294.5 1909.0,382.5 1743.0,1031.5 1993.0,1216.5 2074.0,1402.5 2455.0,1606.5 2495.0,1683.5 2494.0,1798.5 2359.0,1900.5 1699.0,1912.5 1414.0,2416.5 790.0,1867.5 332.0,1863.5"/>
+<polyline class="ln" style="--len:2000;--dur:1.0s;--del:.52s" stroke-width="50" points="329.0,1696.5 787.0,1681.5 1282.0,1225.5 1291.0,793.5 1440.0,309.5"/>
+<polyline class="ln" style="--len:700;--dur:.45s;--del:1.55s" stroke-width="35" points="1489.0,1120.5 1567.0,1042.5 1575.0,955.5 1582.0,721.5"/>
+<polyline class="ln" style="--len:200;--dur:.25s;--del:1.85s" stroke-width="35" points="1575.0,955.5 1743.0,1031.5"/></g>
+<rect class="eye" x="1795" y="1333.5" width="108" height="111" fill="#C8902E"/>
+<rect class="pad p1" x="160" y="1485.5" width="150" height="76" fill="#C8902E"/>
+<rect class="pad p2" x="160" y="1658.5" width="150" height="76" fill="#C8902E"/>
+<rect class="pad p3" x="160" y="1825.5" width="150" height="76" fill="#C8902E"/></g>
+<image class="word" href="img/yoteline-wordmark-1600.png" x="280" y="0" width="520" height="268"/></svg></button>
       <p class="role">Coyote, my own build</p>
       <p class="when">2026 to now, in progress. The checking engine behind Yoteline.</p>
       <h1>Proving a circuit board's parts are real before anyone routes it</h1>
@@ -805,6 +828,22 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
     <div><dt>975*</dt><dd>checks run on the <a href="#recorder">flight recorder</a> schematic</dd></div>
     <div><dt>6 of 6*</dt><dd>planted library errors caught by its self-test</dd></div>
   </dl>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Why it matters</h2>
+      <p>A board can pass every design rule check and still come back dead because one part in the library is wrong. A pin is swapped, a footprint is a size off, or a capacitor is rated for less voltage than it will see. Design checks never catch it, because the library itself is the thing that's wrong. Today an engineer catches it by reading datasheets by hand.</p>
+    </div>
+    <dl class="facts" style="margin-top:24px">
+      <div><dt>58%</dt><dd>of hardware professionals surveyed spend more than 30 hours a month pulling data out of datasheets by hand</dd></div>
+      <div><dt>77%</dt><dd>spend five or more hours a week reading datasheets and comparing parts</dd></div>
+      <div><dt>2.9</dt><dd>respins on the average board design project</dd></div>
+      <div><dt>$50K+</dt><dd>what 46% of those surveyed say a single part change after design freeze costs</dd></div>
+    </dl>
+    <p class="srcnote">Sources. <a href="https://accuristech.com/wp-content/uploads/2026/06/The-Cost-of-Inaction-1-2.pdf" rel="noopener">The Cost of Inaction</a>, Accuris, survey of 439 professionals run by Fuld &amp; Company, March 2026 (58%, 77%, $50K+). Lifecycle Insights study, cited in <a href="https://iconnect007.com/article/125926/cutting-respins-journey-to-the-singlespin-pcb/125929/design" rel="noopener">Cutting Respins</a>, I-Connect007, 2021 (2.9).</p>
+  </div>
 </section>
 
 <section class="band alt">
@@ -1673,5 +1712,6 @@ if(e.isIntersecting&&!still.matches){var p=v.play();if(p&&p.catch)p.catch(functi
 })();
 
 </script>
+<script>/* Yoteline intro: exact trace lengths so the draw has no gap; tap replays it. */(function(){var b=document.getElementById('ylintro');if(!b)return;function fit(r){r.querySelectorAll('polyline').forEach(function(p){p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2)})}fit(b);b.addEventListener('click',function(){var s=b.querySelector('svg'),c=s.cloneNode(true);s.replaceWith(c);fit(c)})})();</script>
 </body>
 </html>
