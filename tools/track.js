@@ -63,12 +63,12 @@
     if(bar){bar.remove();bar=null;}
     bar=document.createElement('div');
     bar.setAttribute('role','region');bar.setAttribute('aria-label','Visit counting');
-    bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:560px;margin:0 auto;background:#15291f;color:#fff;font:15px/1.45 system-ui,sans-serif;padding:14px 16px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.3)';
+    bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#15291f;border:1px solid #c9cfc8;font:15px/1.45 system-ui,sans-serif;padding:14px 16px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18)';
     var p=document.createElement('p');p.style.cssText='margin:0 0 10px';
-    p.innerHTML=text+' <a href="#privacy" style="color:#8fd3b3">Privacy</a>';
+    p.innerHTML=text+' <a href="#privacy" style="color:#1f6b4a">Privacy</a>';
     var row=document.createElement('div');row.style.cssText='display:flex;gap:10px';
     buttons.forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];
-      x.style.cssText='flex:1 1 0;border:1px solid #fff;border-radius:6px;padding:9px 12px;font:600 15px system-ui,sans-serif;cursor:pointer;background:#fff;color:#15291f';
+      x.style.cssText='flex:1 1 0;border:1px solid #15291f;border-radius:6px;padding:9px 12px;font:600 15px system-ui,sans-serif;cursor:pointer;background:#15291f;color:#fff';
       x.onclick=function(){b[1]();if(bar){bar.remove();bar=null;}};row.appendChild(x);});
     bar.appendChild(p);bar.appendChild(row);
     (document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r);})).then(function(){if(bar)document.body.appendChild(bar);});
