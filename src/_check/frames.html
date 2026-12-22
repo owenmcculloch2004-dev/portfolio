@@ -10,7 +10,8 @@ f.onload=function(){setTimeout(function(){var d=f.contentDocument,win=f.contentW
  setTimeout(function(){var H=d.documentElement.scrollHeight;f.style.height=H+'px';
   var bad=[],vw=d.documentElement.clientWidth;
   d.querySelectorAll('body *').forEach(function(e){var cs=win.getComputedStyle(e);if(cs.display=='none'||cs.visibility=='hidden')return;var r=e.getBoundingClientRect();if(r.width&&r.right>vw+1)bad.push((e.tagName+'.'+(e.className||'')+' '+(e.id||'')).slice(0,60)+' right='+Math.round(r.right));
-   if((e.scrollWidth>e.clientWidth+1)&&cs.overflowX!='visible'&&cs.overflowX!='hidden'&&e.clientWidth>0&&!/VIDEO|IFRAME/.test(e.tagName))bad.push('scrolls-x '+e.tagName+'.'+e.className);});
+   if((e.scrollWidth>e.clientWidth+1)&&cs.overflowX!='visible'&&cs.overflowX!='hidden'&&e.clientWidth>0&&!/VIDEO|IFRAME/.test(e.tagName))bad.push('scrolls-x '+e.tagName+'.'+e.className);
+   if(cs.overflowX=='hidden'&&e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&/P|H1|H2|H3|H4|SPAN|A|LI|DT|DD|FIGCAPTION|SUMMARY|BUTTON|TD|TH/.test(e.tagName))bad.push('clipped '+e.tagName+'.'+e.className+' '+(e.textContent||'').trim().slice(0,40));});
   document.getElementById('r').textContent='w='+w+' view='+v+' docW='+d.documentElement.scrollWidth+' vw='+vw+' H='+H+'\n'+(bad.slice(0,40).join('\n')||'no overflow');
  },600)},800)};
 </script>
