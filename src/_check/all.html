@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>all views check</title>
+<style>body{margin:0;font:12px monospace}iframe{border:0;display:block}#r{white-space:pre-wrap;background:#ffd;padding:4px}</style>
+<div id="r">running</div><iframe id="f"></iframe>
+<script>
+var q=new URLSearchParams(location.search),w=+(q.get('w')||390);
+var V=['home','work','research','recorder','aegis','isla','coyote','ensign','pennstate','cubesat','eclipse','software','radiation','about','documents','cv','portfolio','poster','privacy'];
+var f=document.getElementById('f');f.style.width=w+'px';f.style.height='800px';var out=[],i=0;
+function check(v){var d=f.contentDocument,win=f.contentWindow;d.querySelectorAll('details').forEach(function(x){x.open=true});
+ var vw=d.documentElement.clientWidth,bad=[];
+ d.querySelectorAll('body *').forEach(function(e){var cs=win.getComputedStyle(e);if(cs.display=='none'||cs.visibility=='hidden'||!e.getClientRects().length)return;var r=e.getBoundingClientRect();
+  if(r.width&&r.right>vw+1&&!e.closest('.mosaic'))bad.push('over '+(e.tagName+'.'+(e.className||'')).slice(0,40)+' r='+Math.round(r.right)+' '+(e.textContent||'').trim().slice(0,30));
+  if(e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&!/VIDEO|IFRAME|IMG|svg/i.test(e.tagName)&&cs.overflowX!='visible'){bad.push((cs.overflowX=='hidden'?'clip ':'scroll ')+(e.tagName+'.'+(e.className||'')).slice(0,40)+' '+(e.textContent||'').trim().slice(0,30));}});
+ out.push(v+': docW='+d.documentElement.scrollWidth+(bad.length?'\n  '+bad.slice(0,12).join('\n  '):' ok'));}
+function next(){if(i>=V.length){document.getElementById('r').textContent='w='+w+' DONE\n'+out.join('\n');return;}
+ var v=V[i++];f.contentWindow.location.hash=v;setTimeout(function(){check(v);document.getElementById('r').textContent='w='+w+' '+i+'/'+V.length;next();},700);}
+f.onload=function(){setTimeout(next,800)};f.src='../index.html#home';
+</script>
