@@ -8,6 +8,7 @@ var f=document.getElementById('f');f.style.width=w+'px';f.style.height='800px';v
 function check(v){var d=f.contentDocument,win=f.contentWindow;d.querySelectorAll('details').forEach(function(x){x.open=true});
  var vw=d.documentElement.clientWidth,bad=[];
  d.querySelectorAll('body *').forEach(function(e){var cs=win.getComputedStyle(e);if(cs.display=='none'||cs.visibility=='hidden'||!e.getClientRects().length)return;var r=e.getBoundingClientRect();
+  if(r.width&&/^(P|H1|H2|H3|LI|DT|DD|FIGCAPTION|SUMMARY)$/.test(e.tagName)&&r.left<8&&(e.textContent||'').trim().length>3&&!e.closest('.mosaic,figure .cap'))bad.push('edge '+e.tagName+' l='+Math.round(r.left)+' '+(e.textContent||'').trim().slice(0,30));
   if(r.width&&r.right>vw+1&&!e.closest('.mosaic'))bad.push('over '+(e.tagName+'.'+(e.className||'')).slice(0,40)+' r='+Math.round(r.right)+' '+(e.textContent||'').trim().slice(0,30));
   if(e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&!/VIDEO|IFRAME|IMG|svg/i.test(e.tagName)&&cs.overflowX!='visible'){bad.push((cs.overflowX=='hidden'?'clip ':'scroll ')+(e.tagName+'.'+(e.className||'')).slice(0,40)+' '+(e.textContent||'').trim().slice(0,30));}});
  out.push(v+': docW='+d.documentElement.scrollWidth+(bad.length?'\n  '+bad.slice(0,12).join('\n  '):' ok'));}
