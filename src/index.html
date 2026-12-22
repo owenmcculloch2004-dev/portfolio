@@ -318,6 +318,9 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
 .wrap.phead{padding-left:var(--pad);padding-right:var(--pad)}
 @media(max-width:640px){.top .tabs{grid-template-columns:repeat(5,auto);justify-content:space-between}}
 @media(max-width:374px){.top .tabs a{font-size:13px}}
+.vwrap{position:relative}
+.soundbtn{position:absolute;top:12px;left:12px;z-index:2;padding:10px 14px;border:1px solid rgba(255,255,255,.35);border-radius:var(--r);background:rgba(21,41,31,.92);color:#fff;font:600 15px/1.2 var(--sans);cursor:pointer}
+.soundbtn:hover{background:var(--deep)}
 </style>
 </head>
 <body>
@@ -1165,7 +1168,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
         <p>I built LitLab to learn a new field fast. It is an eleven-stage pipeline that runs on my PC and maps which papers a field builds on, so I know what to read myself.</p>
         <p>On radiation effects in space memory it found 893 records, kept 135 in one citation graph and read 30 closely for about $1.63 a run. Its two AI screeners agreed at a kappa of 0.874.</p>
       </div>
-      <figure><video data-auto class="contain" poster="vid/litlab-full-v1-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab running a literature review on radiation effects in space memory"><source src="vid/litlab-full-music-v1.mp4" type="video/mp4"></video><figcaption>LitLab on radiation effects in space memory, a real run.</figcaption></figure>
+      <figure><video data-auto data-sound class="contain" poster="vid/litlab-full-v1-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab running a literature review on radiation effects in space memory"><source src="vid/litlab-full-music-v1.mp4" type="video/mp4"></video><figcaption>LitLab on radiation effects in space memory, a real run.</figcaption></figure>
     </div>
     <div class="prose"><p>On a much wider run over radiation effects on space electronics, it pulled 34,157 papers from OpenAlex and kept 31,714. Of those, 22,765 link into one citation map with 150,147 citations between them. Clustering that map found 36 research communities, and coloring by lab shows how the 3,987 labs and institutions behind those papers cite each other.</p></div>
     <figure class="wide"><video data-auto class="contain" poster="vid/litlab-groups.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab's citation map of 22,765 papers, grouped by research community and by lab"><source src="vid/litlab-groups.mp4" type="video/mp4"></video><figcaption>LitLab's citation map of 22,765 papers on radiation effects in space electronics, grouped by research community and by lab. A real run.</figcaption></figure>
@@ -1228,7 +1231,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
       <h1>Radiation effects on commercial memory and storage in low Earth orbit</h1>
       <p class="lead">I found that in low Earth orbit the storage controller, not the memory cells, is what usually fails. It hangs, and only a full power cycle brings it back. So I designed the flight recorder to power-cycle each storage device, with an external watchdog and a fallback boot image.</p>
     </div>
-    <figure><video data-auto class="contain" poster="vid/litlab-full-v1-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab running a literature review on radiation effects in space memory"><source src="vid/litlab-full-music-v1.mp4" type="video/mp4"></video><figcaption>LitLab running the literature review on radiation effects in space memory, a real run.</figcaption></figure>
+    <figure><video data-auto data-sound class="contain" poster="vid/litlab-full-v1-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab running a literature review on radiation effects in space memory"><source src="vid/litlab-full-music-v1.mp4" type="video/mp4"></video><figcaption>LitLab running the literature review on radiation effects in space memory, a real run.</figcaption></figure>
   </div>
     <p class="muted small" style="margin-top:24px;max-width:72ch">Flux numbers on this page are modeled with AP8 and AE8, not measured. Figures from papers are as their authors reported them, and each links to its source below.</p>
 </section>
@@ -1783,5 +1786,18 @@ if(e.isIntersecting&&!still.matches){var p=v.play();if(p&&p.catch)p.catch(functi
 
 </script>
 <script>/* Yoteline intro: exact trace lengths so the draw has no gap; tap replays it. */(function(){var b=document.getElementById('ylintro');if(!b)return;function fit(r){r.querySelectorAll('polyline').forEach(function(p){p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2)})}fit(b);b.addEventListener('click',function(){var s=b.querySelector('svg'),c=s.cloneNode(true);s.replaceWith(c);fit(c)})})();</script>
+<script>/* Sound button for videos with music: unmutes and restarts; only one video has sound; sound stops when the page changes. */
+(function(){
+var vs=[].slice.call(document.querySelectorAll('video[data-sound]'));if(!vs.length)return;
+function label(v){var b=v.__sb;if(!b)return;var on=!v.muted;b.textContent=on?'Turn sound off':'Turn sound on';b.setAttribute('aria-pressed',on?'true':'false');}
+function muteOthers(keep){document.querySelectorAll('video').forEach(function(o){if(o!==keep&&!o.muted)o.muted=true;});vs.forEach(label);}
+vs.forEach(function(v){var w=document.createElement('div');w.className='vwrap';v.parentNode.insertBefore(w,v);w.appendChild(v);
+ var b=document.createElement('button');b.type='button';b.className='soundbtn';w.appendChild(b);v.__sb=b;label(v);
+ b.addEventListener('click',function(){if(v.muted){muteOthers(v);v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.muted=true;}label(v);});});
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('volumechange',function(){if(!v.muted)muteOthers(v);label(v);});});
+function stop(){document.querySelectorAll('video').forEach(function(o){o.muted=true;});vs.forEach(label);}
+window.addEventListener('hashchange',stop);document.addEventListener('visibilitychange',function(){if(document.hidden)stop();});
+})();
+</script>
 </body>
 </html>
