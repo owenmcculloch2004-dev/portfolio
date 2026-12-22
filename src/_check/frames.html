@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>phone width check</title>
+<style>body{margin:0;background:#888;font:12px monospace}iframe{border:0;background:#fff;display:block}#r{white-space:pre-wrap;background:#ffd;padding:4px}</style>
+<div id="r">loading</div><iframe id="f"></iframe>
+<script>
+var q=new URLSearchParams(location.search),w=+(q.get('w')||390),v=q.get('v')||'home',open=q.get('open')!=='0';
+var f=document.getElementById('f');f.style.width=w+'px';f.style.height='900px';f.src='../index.html#'+v;
+f.onload=function(){setTimeout(function(){var d=f.contentDocument,win=f.contentWindow;
+ if(open)d.querySelectorAll('.view.on details, details').forEach(function(x){x.open=true});
+ setTimeout(function(){var H=d.documentElement.scrollHeight;f.style.height=H+'px';
+  var bad=[],vw=d.documentElement.clientWidth;
+  d.querySelectorAll('body *').forEach(function(e){var cs=win.getComputedStyle(e);if(cs.display=='none'||cs.visibility=='hidden')return;var r=e.getBoundingClientRect();if(r.width&&r.right>vw+1)bad.push((e.tagName+'.'+(e.className||'')+' '+(e.id||'')).slice(0,60)+' right='+Math.round(r.right));
+   if((e.scrollWidth>e.clientWidth+1)&&cs.overflowX!='visible'&&cs.overflowX!='hidden'&&e.clientWidth>0&&!/VIDEO|IFRAME/.test(e.tagName))bad.push('scrolls-x '+e.tagName+'.'+e.className);});
+  document.getElementById('r').textContent='w='+w+' view='+v+' docW='+d.documentElement.scrollWidth+' vw='+vw+' H='+H+'\n'+(bad.slice(0,40).join('\n')||'no overflow');
+ },600)},800)};
+</script>
