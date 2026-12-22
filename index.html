@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Safari's Request Desktop Website on iPhone and iPad reports a Mac with a touch screen. Give it a desktop-width page. */(function(){var n=navigator;if(/Macintosh/.test(n.userAgent)&&n.maxTouchPoints>1&&Math.min(screen.width,screen.height)<1000){var v=document.querySelector('meta[name=viewport]');if(v)v.setAttribute('content','width=1200');document.documentElement.className+=' req-desk';}})();</script>
+<title>Owen McCulloch, electrical and computer engineering</title>
+<meta name="description" content="Owen McCulloch, Rice ECE. Flight hardware, field engineering and AI tools.">
+<meta property="og:title" content="Owen McCulloch, electrical and computer engineering">
+<meta property="og:description" content="Flight hardware, field engineering and AI tools. Rice ECE, class of 2028.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/aegis-owen-flightbox.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2315291f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Verdana,sans-serif' font-weight='700' font-size='26' fill='%238fd3b3'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Owen McCulloch portfolio. Solder-mask green, stone gray and ink, taken from the boards he builds. Green is the one accent, for links, buttons, focus and the current page. */
+:root{color-scheme:light;
+  --ink:#1b201d;    /* text on light */
+  --deep:#15291f;   /* solder-mask green, ground of the top bar, hero, feature band and footer */
+  --ground:#eeefea; /* stone gray page ground */
+  --panel:#f8f9f6;  /* alternate bands and raised surfaces */
+  --muted:#545c57;  /* secondary text on light */
+  --accent:#1d6b4c; /* links and buttons on light */
+  --accent-hi:#8fd3b3; /* the same green lightened, links on dark */
+  --steel:#b9c6be;  /* secondary text on dark */
+  --rule:rgba(27,32,29,.14);
+  --t0:14px;--t1:18px;--t2:23px;--t3:29px;--t4:37px;--t5:56px;
+  --sans:"Atkinson Hyperlegible Next",Verdana,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(18px,5vw,64px);--r:6px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--ground);color:var(--ink);font:var(--t1)/1.6 var(--sans);overflow-x:clip}
+img,video{display:block;width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dark :focus-visible,.top :focus-visible,footer :focus-visible{outline-color:var(--accent-hi)}
+.skip{position:absolute;left:-999px;top:0;background:var(--panel);color:var(--ink);padding:10px 14px;z-index:20}
+.skip:focus{left:10px;top:10px}
+.num{font-family:var(--mono);font-size:.94em;letter-spacing:-.01em}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--deep);color:var(--panel)}
+.top .in{max-width:1240px;margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:28px;min-height:58px}
+.top .me{color:var(--panel);text-decoration:none;font-weight:700;font-size:var(--t1);white-space:nowrap}
+.top ul{display:flex;gap:4px 20px;margin:0 0 0 auto;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.top ul::-webkit-scrollbar{display:none}
+.top li a{display:block;padding:17px 0 15px;color:var(--steel);text-decoration:none;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent}
+.top li a:hover{color:var(--panel)}
+.top li a[aria-current]{color:var(--panel);border-bottom-color:var(--accent-hi)}
+@media(max-width:900px){html{scroll-padding-top:110px}.top .in{flex-wrap:wrap;gap:0;padding-top:10px}.top ul{margin:0;width:100%}.top li a{padding:10px 0 12px}}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+main{display:block}
+
+/* page head */
+.phead{padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,48px)}
+.phead .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.phead .g.solo{grid-template-columns:minmax(0,1fr)}
+.role{margin:0 0 10px;font-weight:700}
+.when{margin:0 0 22px;color:var(--muted);font-size:var(--t0)}
+h1{margin:0 0 20px;font-size:clamp(36px,6vw,var(--t5));line-height:1.05;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+.lead{margin:0;max-width:34em;font-size:var(--t2);line-height:1.45}
+.phead figure{margin:0}
+.phead figure img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover}
+
+/* facts: real numbers in a hairline list */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 32px;margin:8px 0 0;padding:0;border-top:1px solid var(--rule)}
+.facts div{padding:14px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-family:var(--mono);font-size:var(--t2);line-height:1.2}
+.facts dd{margin:4px 0 0;color:var(--muted);font-size:var(--t0);line-height:1.45}
+.srcnote{margin:14px 0 0;color:var(--muted);font-size:var(--t0);line-height:1.5;max-width:68ch}
+
+/* body */
+.band{padding:clamp(36px,5vw,64px) 0}
+.band.alt{background:var(--panel)}
+h2{margin:0 0 16px;font-size:clamp(26px,3.4vw,var(--t4));line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h3{margin:28px 0 8px;font-size:var(--t2);line-height:1.25;font-weight:700}
+.prose{max-width:68ch}
+.prose p{margin:0 0 14px}
+.prose ul{margin:0 0 14px;padding-left:20px}
+.prose li{margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:var(--t0)}
+.flag{display:inline-block;margin:0 0 14px;padding:4px 10px;border:1px solid var(--ink);border-radius:var(--r);font-size:var(--t0);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+
+/* photos with captions underneath */
+.strip{display:grid;gap:12px;margin:24px 0 0}
+.strip.c2{grid-template-columns:1.4fr 1fr}
+.strip.c3{grid-template-columns:1.5fr 1fr 1fr}
+.strip.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0}
+figure img,figure video{border-radius:var(--r);background:var(--deep)}
+.strip figure img{aspect-ratio:4/3;object-fit:cover}
+.strip figure img.contain,.contain{object-fit:contain!important;background:var(--panel)}
+figcaption{margin:8px 0 0;color:var(--muted);font-size:var(--t0);line-height:1.4}
+.wide{margin:24px 0 0}
+.wide video{aspect-ratio:16/9}
+
+/* drop-down write-ups */
+details.more{border-top:1px solid var(--rule);max-width:80ch}
+details.more:last-of-type{border-bottom:1px solid var(--rule)}
+.drops{margin:28px 0 0}
+details.more summary{cursor:pointer;list-style:none;position:relative;padding:16px 0 16px 30px;font-weight:700;font-size:var(--t1)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before,details.more summary::after{content:"";position:absolute;left:2px;top:50%;width:13px;height:2px;margin-top:-1px;background:var(--accent)}
+details.more summary::after{transform:rotate(90deg)}
+details.more[open] summary::after{transform:none}
+details.more summary span{font-weight:400;color:var(--muted)}
+details.more > div{padding:0 0 18px 30px}
+details.more > div > :first-child{margin-top:0}
+details.more p{margin:0 0 12px}
+details.more ul,details.more ol{margin:0 0 12px;padding-left:20px}
+details.more li{margin:0 0 8px}
+details.more figure{margin:14px 0 16px;max-width:640px}
+details.more h3.sub{margin:18px 0 6px;font-size:var(--t1)}
+
+/* tables */
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:var(--t0)}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700}
+.tscroll{overflow-x:auto}
+
+/* rows (education, skills, work index) */
+.rows{margin:0;border-top:1px solid var(--rule)}
+.rows > div{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:4px 36px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.rows dt{font-weight:700}
+.rows dd{margin:0;max-width:70ch}
+
+.work{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.work > li{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px 36px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.work img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover}
+.work h3{margin:0 0 4px}
+.work h3 a{color:var(--ink);text-decoration:none}
+.work h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.work .when{margin:0 0 10px}
+.work p{margin:0 0 10px;max-width:68ch}
+.work .go{font-weight:700}
+
+/* dark feature band */
+.dark{background:var(--deep);color:var(--panel)}
+.dark a{color:var(--accent-hi)}
+.dark .when,.dark .muted,.dark figcaption{color:var(--steel)}
+.dark .facts,.dark .facts div{border-color:rgba(185,192,196,.25)}
+.dark .facts dd{color:var(--steel)}
+.dark details.more{border-color:rgba(185,192,196,.25)}
+.dark details.more summary span{color:var(--steel)}
+.dark details.more summary::before,.dark details.more summary::after{background:var(--accent-hi)}
+
+/* home hero */
+.hero{background:var(--deep);color:var(--panel)}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;max-width:1400px;margin:0 auto}
+.hero .t{padding:clamp(40px,6vw,88px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.hero .role{color:var(--steel);font-weight:400}
+.hero .lead{font-size:var(--t2)}
+.hero .now{margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(185,192,196,.25);color:var(--steel)}
+.hero .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;font-weight:700}
+.hero .links a{color:var(--accent-hi)}
+.hero .links span{color:var(--steel);font-weight:400}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;min-height:min(80vh,700px)}
+.mosaic figure{position:relative;overflow:hidden}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:24px 12px 10px;color:var(--panel);background:linear-gradient(transparent,rgba(21,41,31,.88))}
+
+/* pager and footer */
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0;border-top:1px solid var(--rule);font-weight:700}
+footer{background:var(--deep);color:var(--panel);padding:clamp(40px,6vw,72px) 0 24px}
+footer .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+footer h2{color:var(--panel)}
+footer p{color:var(--steel);margin:0 0 10px;max-width:36em}
+footer .links{display:flex;flex-direction:column;gap:10px;font-size:var(--t2)}
+footer .links a{color:var(--panel);text-decoration-color:var(--accent-hi);align-self:flex-start}
+footer .bar{margin-top:40px;padding-top:14px;border-top:1px solid rgba(185,192,196,.2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--steel);font-size:var(--t0)}
+
+@media(max-width:900px){
+  .phead .g,.two,.hero .g,footer .g{grid-template-columns:minmax(0,1fr)}
+  .mosaic{min-height:480px}
+  .strip.c3,.strip.c4{grid-template-columns:1fr 1fr}
+  .strip.c3 figure:first-child{grid-column:span 2}
+  .work > li{grid-template-columns:minmax(0,1fr)}
+  .work img{max-width:420px}
+}
+@media(max-width:560px){
+  .strip.c2,.strip.c3,.strip.c4{grid-template-columns:1fr}
+  .strip.c3 figure:first-child{grid-column:auto}
+  .rows > div{grid-template-columns:minmax(0,1fr)}
+  .lead,.hero .lead{font-size:var(--t1)}
+  details.more > div{padding-left:0}
+  .mosaic{order:-1;min-height:300px}
+}
+@media print{.top,.skip{display:none}details.more > div{display:block}}
+
+/* share buttons */
+button.share{display:inline-block;margin:6px 0 0;padding:6px 12px;font:700 var(--t0)/1.2 var(--sans);color:var(--accent);background:transparent;border:1px solid var(--rule);border-radius:var(--r);cursor:pointer}
+button.share:hover{border-color:var(--accent)}
+.dark button.share,footer button.share{color:var(--accent-hi);border-color:rgba(185,192,196,.35)}
+/* document viewer */
+.doc{display:flex;flex-direction:column;gap:18px;max-width:900px}
+.doc img{border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
+.actions{display:flex;flex-wrap:wrap;gap:10px 14px;margin:20px 0 0}
+a.btn{display:inline-block;padding:12px 18px;border-radius:var(--r);background:var(--accent);color:var(--panel);font-weight:700;text-decoration:none}
+a.btn:hover{opacity:.88}
+a.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+/* share and document viewer */
+.pchoices{display:none}.has-pf .pchoices{display:inline-block}
+.smenu{position:fixed;z-index:60;min-width:220px;max-width:min(300px,92vw);padding:6px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);box-shadow:0 10px 30px rgba(21,41,31,.22)}
+.smenu[hidden]{display:none}
+.smenu .smhead{margin:4px 10px 6px;font:12px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smenu a,.smenu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:var(--r);background:none;color:var(--ink);font:600 15px/1.2 var(--sans);text-align:left;text-decoration:none;cursor:pointer}
+.smenu a:hover,.smenu button:hover,.smenu a:focus-visible,.smenu button:focus-visible{background:var(--ground);outline:none}
+.is-phone .smenu a,.is-phone .smenu button{padding:13px 12px;font-size:16px}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:min(92vw,460px);padding:12px 18px;border-radius:var(--r);background:var(--deep);color:var(--panel);font:600 15px/1.35 var(--sans);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast .tlink{display:block;margin-top:6px;font:13px var(--mono);color:var(--accent-hi);word-break:break-all;-webkit-user-select:all;user-select:all}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.sharetop{margin-left:18px;padding:7px 12px;border:1px solid var(--accent-hi);border-radius:var(--r);background:transparent;color:var(--accent-hi);font:700 14px/1.2 var(--sans);cursor:pointer;white-space:nowrap}
+.sharetop:hover{background:var(--accent-hi);color:var(--deep)}
+.top .in{position:relative}
+button.btn{border:0}
+a.btn.ghost,button.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.viewer{border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);max-width:980px}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 14px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.vtitle{font-weight:700}
+.vact{display:flex;gap:8px;flex-wrap:wrap}
+.vact .btn{padding:8px 14px;font-size:15px}
+.vpages{max-height:78vh;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px;display:flex;flex-direction:column;gap:14px;background:var(--ground)}
+.vpages img{border:1px solid var(--rule);border-radius:2px;background:var(--panel)}
+.adobe{height:78vh}
+/* Yoteline animated intro on the Yoteline page: traces route in from the pads, the eye snaps on, the name slides in. Tap to replay. */
+.ylintro{display:block;width:min(420px,90vw);margin:0 0 22px;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--r);overflow:hidden}
+.ylintro svg{display:block;width:100%;height:auto}
+.ylintro .pad{opacity:0;animation:ylPad .18s steps(1) forwards}
+.ylintro .p1{animation-delay:.10s}.ylintro .p2{animation-delay:.22s}.ylintro .p3{animation-delay:.34s}
+.ylintro .ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:ylDraw var(--dur) cubic-bezier(.65,0,.35,1) var(--del) forwards}
+.ylintro .eye{transform-box:fill-box;transform-origin:center;opacity:0;animation:ylEye .35s cubic-bezier(.2,1.6,.4,1) 2.05s forwards}
+.ylintro .word{opacity:0;transform:translateX(-24px);animation:ylWord .6s cubic-bezier(.2,.8,.2,1) 2.25s forwards}
+@keyframes ylPad{to{opacity:1}}@keyframes ylDraw{to{stroke-dashoffset:0}}
+@keyframes ylEye{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes ylWord{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ylintro *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
+/* Yoteline logo */
+img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r)}
+.work img.logo-thumb{background:#edf1f6;object-fit:contain}
+/* single-file views and tabs */
+.js .view{display:none}
+.js .view.on{display:block}
+.view{scroll-margin-top:0}
+.top .in{min-height:56px}
+.top .tabs{display:flex;gap:4px 22px;margin:0 0 0 auto;padding:0;list-style:none}
+.top .tabs a{display:block;padding:17px 0 15px;color:var(--steel);text-decoration:none;font-size:16px;border-bottom:2px solid transparent;white-space:nowrap}
+.top .tabs a:hover{color:var(--panel)}
+.top .tabs a[aria-current]{color:var(--panel);border-bottom-color:var(--accent-hi)}
+@media(max-width:640px){
+  .top .in{flex-wrap:wrap;gap:0;padding-top:10px}
+  .top .tabs{margin:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+  .top .tabs a{text-align:center;padding:10px 0 12px;font-size:14px}
+  html{scroll-padding-top:100px}
+  h1{font-size:34px}
+  .phead{padding-top:28px}
+  .hero .t{padding-top:28px;padding-bottom:32px}
+  .facts dt{font-size:20px}
+  .work > li{padding:18px 0}
+  .work img{max-width:none}
+  .pager{flex-direction:column}
+  .sharetop{position:absolute;right:var(--pad);top:12px}
+  .vbar{flex-direction:column;align-items:flex-start}
+}
+/* Phones: more room above the share buttons near the bottom of the screen. */
+@media(max-width:640px){button.share{margin-top:16px}footer button.share{margin-top:24px;padding:12px 14px}footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}}
+/* Home shows four projects on phones and eight on desktop. */
+.work > li.more{display:none}
+@media(min-width:901px){.work > li.more{display:flex}}
+@media(min-width:901px) and (max-width:1099px){.work{grid-template-columns:repeat(3,minmax(0,1fr))!important}.work > li.more:nth-child(n+7){display:none}}
+/* desktop: use the width. Nav spread across the bar, work as an image grid. Phones keep the single column above. */
+.top nav{margin-left:auto}
+.top .tabs{margin:0}
+@media(max-width:640px){.top nav{margin-left:0;width:100%}}
+@media(min-width:901px){
+  .sharetop{margin-left:28px}
+  .wrap.phead{padding-left:var(--pad);padding-right:var(--pad)}
+  .hero .g{max-width:1240px;padding:0 var(--pad)}
+  .hero .t{padding-left:0;padding-right:56px}
+  .mosaic figure:first-child img{object-position:30% 15%}
+  .work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 32px;border-top:0;padding-top:8px}
+  .work > li{display:flex;flex-direction:column;gap:0;padding:0;border-bottom:0}
+  .work > li > a{display:block;margin:0 0 16px;border-radius:var(--r);overflow:hidden;background:var(--panel)}
+  .work > li > a img{width:100%;max-width:none;aspect-ratio:16/10;object-fit:cover;border-radius:0;transition:transform .25s ease}
+  .work > li > a img.contain,.work > li > a img.logo-thumb{object-fit:contain;padding:8%}
+  .work > li:hover > a img{transform:scale(1.03)}
+  .work > li > div{display:flex;flex-direction:column;flex:1}
+  .work h3{font-size:var(--t2);line-height:1.25;margin:0 0 6px}
+  .work .when{font-size:var(--t0);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .work .when + p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 12px}
+  .work .go{margin:auto 0 0}
+}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){.work > li > a img{transition:none}.work > li:hover > a img{transform:none}}
+@media(min-width:1600px){
+  .wrap,.top .in{max-width:1440px}
+  .hero .g{max-width:1440px}
+}
+@media(min-width:2200px){
+  :root{--t0:15px;--t1:20px;--t2:25px;--t3:32px;--t4:42px;--t5:64px}
+  .wrap,.top .in{max-width:1720px}
+  .hero .g{max-width:1720px}
+  .work{gap:56px 40px}
+}
+
+main li a,main p a,main dd a{overflow-wrap:anywhere}
+footer .links a{overflow-wrap:anywhere;max-width:100%}
+.wrap.phead{padding-left:var(--pad);padding-right:var(--pad)}
+@media(max-width:640px){.top .tabs{grid-template-columns:repeat(5,auto);justify-content:space-between}}
+@media(max-width:374px){.top .tabs a{font-size:13px}}
+.vwrap{position:relative}
+.soundbtn{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.soundbtn svg{width:20px;height:20px}
+.soundbtn:hover{background:rgba(0,0,0,.75)}
+</style>
+<script>window.__PH={"key": "phc_vysJmF47epvm4axKx8NXdrFeAZ7EfEFZhtb2VYUrwu3Y", "host": "https://us.i.posthog.com", "version": "2026-12-15"};</script><script src="js/track.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="me" href="#home">Owen McCulloch</a><nav aria-label="Sections"><ul class="tabs"><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#research">Research</a></li><li><a href="#about">About</a></li><li><a href="#documents">Documents</a></li></ul></nav><button type="button" class="sharetop" data-share="profile" data-share-title="Owen McCulloch, engineering portfolio">Share this profile</button></div></header>
+<main id="main">
+<div class="view" id="home" data-tab="home" data-title="Home">
+<section class="hero">
+  <div class="g">
+    <div class="t">
+      <p class="role">Electrical and computer engineering, Rice University</p>
+      <h1>Owen McCulloch</h1>
+      <p class="lead">I design flight hardware for space station payloads and work on radiation effects in commercial electronics. I have also reverse-engineered a water treatment controller in Mexico City, worked on drilling rigs in Texas and built a lab instrument at Penn State.</p>
+      <p class="now">Now co-leading electronics for <a href="#cubesat">Rice CubeSat</a> and building my own company.</p>
+      <p class="links"><a href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a href="https://gravatar.com/delicious83b5246fdc">Gravatar</a><a href="#cv">CV</a><a href="#portfolio">Full portfolio (PDF)</a><span>U.S. citizen, ITAR U.S. person</span></p>
+    </div>
+    <div class="mosaic">
+      <figure><img src="img/aegis-owen-flightbox.jpg" alt="Owen in a clean room suit next to flight hardware at Aegis Aerospace"><figcaption>In the Aegis clean room with SSTEF, flight hardware headed to the Moon</figcaption></figure>
+      <figure><img src="img/ensign-wrenching-mud-pump.jpg" alt="Owen in a hard hat wrenching on a mud pump"><figcaption>Roughnecking on an Ensign rig</figcaption></figure>
+      <figure><img src="img/isla-owen-wiring.jpg" alt="Owen wiring the inside of a control enclosure"><figcaption>Wiring a dosing controller in Mexico City</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap"><h2>Selected work</h2><ul class="work"><li>
+        <a href="#recorder" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt=""></a>
+        <div>
+          <h3><a href="#recorder">A black-box flight recorder for the outside of the space station</a></h3>
+          <p class="when">Aegis Aerospace, fall 2026</p>
+          <p>A board that logs why a payload flight computer outside the station failed, backs up experiment data and restarts a hung computer without the ground. 26 schematic sheets and about 770 components.</p>
+          <p class="go"><a href="#recorder">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#isla" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/isla-box-open.jpg" alt=""></a>
+        <div>
+          <h3><a href="#isla">Isla Urbana</a></h3>
+          <p class="when">Embedded Integration Engineer, Moody International Changemakers, Mexico City, summer 2026</p>
+          <p>Reverse-engineered a chlorine dosing controller with no drawings and showed it never measures the chlorine it doses, with a meter, a rebuilt schematic and the firmware read off the chip. Leadership held back $70K of units, and I designed a replacement.</p>
+          <p class="go"><a href="#isla">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#yoteline" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain logo-thumb" src="img/yoteline-lockup.png" alt=""></a>
+        <div>
+          <h3><a href="#yoteline">Yoteline</a></h3>
+          <p class="when">My own build, 2026 to now</p>
+          <p>Checks every part in a circuit board library against its datasheet before layout. On a real board before fab it flagged 79 issues, including a datasheet with the pinout drawn for the wrong package.</p>
+          <p class="go"><a href="#yoteline">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#aegis" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/aegis-owen-flightbox.jpg" alt=""></a>
+        <div>
+          <h3><a href="#aegis">Aegis Aerospace</a></h3>
+          <p class="when">Electrical engineering co-op, Webster, Texas, fall 2026</p>
+          <p>Sized 12 EMI test-load fixtures, ran a three-axis vibration test of 8 flight boards, fixed a flight computer down to its device tree and ran a NASA TechLeap proposal for a cheap orbital density sensor.</p>
+          <p class="go"><a href="#aegis">Read more</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#ensign" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/rig-vfd-bay.jpg" alt=""></a>
+        <div>
+          <h3><a href="#ensign">Ensign Energy Services</a></h3>
+          <p class="when">Operations intern, drilling, South and West Texas, summer 2025</p>
+          <p>Roughnecked 90-hour weeks, commissioned vibration sensors in live drive bays on a 1,000 V DC bus and interviewed crews on 24 rigs about why performance tracking failed.</p>
+          <p class="go"><a href="#ensign">Read more</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#pennstate" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/psu-owen-at-rheometer.jpg" alt=""></a>
+        <div>
+          <h3><a href="#pennstate">Penn State, the Keim Lab</a></h3>
+          <p class="when">NSF REU researcher, summer 2024</p>
+          <p>Built an interfacial shear rheometer in ten weeks for under $600 of a $4K budget. My poster on it placed 2nd of 300+ at the APS Global Physics Summit.</p>
+          <p class="go"><a href="#pennstate">Read more</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#cubesat" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/cubesat-model.jpg" alt=""></a>
+        <div>
+          <h3><a href="#cubesat">Rice CubeSat</a></h3>
+          <p class="when">Hardware co-lead for electronics, fall 2026 to now</p>
+          <p>Ran a schematic review that flagged 75 candidate problems, caught a GNSS antenna bias mismatch before the parts order and built a 3D console that ties each task to its part of the satellite.</p>
+          <p class="go"><a href="#cubesat">Read more</a></p>
+        </div>
+      </li><li class="more">
+        <a href="#eclipse" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/eclipse-launch-site-prep.jpg" alt=""></a>
+        <div>
+          <h3><a href="#eclipse">Rice Eclipse</a></h3>
+          <p class="when">Avionics, fall 2024 to spring 2026</p>
+          <p>Parts, schematics and checks for an RP2350A flight computer that steers a rocket with four canards, tested on a rig on a car roof driven down a runway.</p>
+          <p class="go"><a href="#eclipse">Read more</a></p>
+        </div>
+      </li></ul><p class="go" style="margin-top:20px"><a href="#work">All my work, eleven projects</a></p></div></section>
+</div>
+<div class="view" id="work" data-tab="work" data-title="Work">
+<section class="wrap phead"><h1>Work</h1><p class="lead">Eleven projects, newest first. Tap one for the full write-up.</p></section><section class="band" style="padding-top:0"><div class="wrap"><ul class="work"><li>
+        <a href="#recorder" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt=""></a>
+        <div>
+          <h3><a href="#recorder">A black-box flight recorder for the outside of the space station</a></h3>
+          <p class="when">Aegis Aerospace, fall 2026</p>
+          <p>A board that logs why a payload flight computer outside the station failed, backs up experiment data and restarts a hung computer without the ground. 26 schematic sheets and about 770 components.</p>
+          <p class="go"><a href="#recorder">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#aegis" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/aegis-owen-flightbox.jpg" alt=""></a>
+        <div>
+          <h3><a href="#aegis">Aegis Aerospace</a></h3>
+          <p class="when">Electrical engineering co-op, Webster, Texas, fall 2026</p>
+          <p>Sized 12 EMI test-load fixtures, ran a three-axis vibration test of 8 flight boards, fixed a flight computer down to its device tree and ran a NASA TechLeap proposal for a cheap orbital density sensor.</p>
+          <p class="go"><a href="#aegis">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#isla" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/isla-box-open.jpg" alt=""></a>
+        <div>
+          <h3><a href="#isla">Isla Urbana</a></h3>
+          <p class="when">Embedded Integration Engineer, Moody International Changemakers, Mexico City, summer 2026</p>
+          <p>Reverse-engineered a chlorine dosing controller with no drawings and showed it never measures the chlorine it doses, with a meter, a rebuilt schematic and the firmware read off the chip. Leadership held back $70K of units, and I designed a replacement.</p>
+          <p class="go"><a href="#isla">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#yoteline" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain logo-thumb" src="img/yoteline-lockup.png" alt=""></a>
+        <div>
+          <h3><a href="#yoteline">Yoteline</a></h3>
+          <p class="when">My own build, 2026 to now</p>
+          <p>Checks every part in a circuit board library against its datasheet before layout. On a real board before fab it flagged 79 issues, including a datasheet with the pinout drawn for the wrong package.</p>
+          <p class="go"><a href="#yoteline">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#ensign" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/rig-vfd-bay.jpg" alt=""></a>
+        <div>
+          <h3><a href="#ensign">Ensign Energy Services</a></h3>
+          <p class="when">Operations intern, drilling, South and West Texas, summer 2025</p>
+          <p>Roughnecked 90-hour weeks, commissioned vibration sensors in live drive bays on a 1,000 V DC bus and interviewed crews on 24 rigs about why performance tracking failed.</p>
+          <p class="go"><a href="#ensign">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#pennstate" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/psu-owen-at-rheometer.jpg" alt=""></a>
+        <div>
+          <h3><a href="#pennstate">Penn State, the Keim Lab</a></h3>
+          <p class="when">NSF REU researcher, summer 2024</p>
+          <p>Built an interfacial shear rheometer in ten weeks for under $600 of a $4K budget. My poster on it placed 2nd of 300+ at the APS Global Physics Summit.</p>
+          <p class="go"><a href="#pennstate">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#cubesat" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/cubesat-model.jpg" alt=""></a>
+        <div>
+          <h3><a href="#cubesat">Rice CubeSat</a></h3>
+          <p class="when">Hardware co-lead for electronics, fall 2026 to now</p>
+          <p>Ran a schematic review that flagged 75 candidate problems, caught a GNSS antenna bias mismatch before the parts order and built a 3D console that ties each task to its part of the satellite.</p>
+          <p class="go"><a href="#cubesat">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#eclipse" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/eclipse-launch-site-prep.jpg" alt=""></a>
+        <div>
+          <h3><a href="#eclipse">Rice Eclipse</a></h3>
+          <p class="when">Avionics, fall 2024 to spring 2026</p>
+          <p>Parts, schematics and checks for an RP2350A flight computer that steers a rocket with four canards, tested on a rig on a car roof driven down a runway.</p>
+          <p class="go"><a href="#eclipse">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#software" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/sw-litmap-graph.jpg" alt=""></a>
+        <div>
+          <h3><a href="#software">Software and AI</a></h3>
+          <p class="when">2026</p>
+          <p>LitLab, my literature review app, locked-down MCP servers for my own agents, and the space weather tools behind my radiation research.</p>
+          <p class="go"><a href="#software">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#radiation" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="vid/litlab-walkthrough-v3.jpg" alt=""></a>
+        <div>
+          <h3><a href="#radiation">Radiation research</a></h3>
+          <p class="when">Fall 2026</p>
+          <p>A literature review of radiation test data on commercial memory and storage in low Earth orbit, used to set the flight recorder's protection scheme.</p>
+          <p class="go"><a href="#radiation">Read more</a></p>
+        </div>
+      </li><li>
+        <a href="#mittic" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/mittic-team.jpg" alt=""></a>
+        <div>
+          <h3><a href="#mittic">Before Rice</a></h3>
+          <p class="when">Lone Star College, 2022 to 2024</p>
+          <p>Deputy lead and CTO of a NASA MITTIC national finalist team, then a transfer to Rice on a full scholarship.</p>
+          <p class="go"><a href="#about">Education</a></p>
+        </div>
+      </li></ul></div></section>
+</div>
+<div class="view" id="recorder" data-tab="work" data-title="Black-box flight recorder">
+<section class="dark">
+  <div class="wrap phead">
+    <div class="g">
+      <div>
+        <p class="role">Aegis Aerospace, fall 2026</p>
+        <h1>Black-box flight recorder for the outside of the space station</h1>
+        <p class="lead">A board that records why a payload flight computer failed, keeps a backup of experiment data and restarts a hung computer without commands from the ground. I designed it end to end.</p>
+      </div>
+      <figure><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt="Blurred 3D view of the auto-routed recorder board, watermarked as representational only"><figcaption>The recorder board auto-routed, blurred and representational only.</figcaption></figure>
+    </div>
+    <dl class="facts" style="margin-top:32px">
+      <div><dt>26</dt><dd>schematic sheets I drew in Altium</dd></div>
+      <div><dt>~770</dt><dd>components on the board</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <p>I designed this board after finding that our flight computers outside the station were failing in orbit without a record of whether firmware or hardware failed first. It sits beside them, logs what happened and brings them back.</p>
+      <p>I designed it around embedded Linux on a PocketBeagle 2 Industrial, watched by an MSP430 supervisor that never powers off. I derated every part to NASA EEE-INST-002, gave each circuit its own calculation workbook with SPICE runs and simulated faults to size the fusing. <a href="#radiation">My radiation research</a> set the protection scheme. Storage in orbit mostly fails when its controller hangs, so I made the board power-cycle its storage and keep it under a watchdog.</p>
+      <ul>
+        <li>FRAM fault log. The supervisor writes every reset and its cause to FRAM, which keeps the record through the reset it describes.</li>
+        <li>Boot redundancy. The board boots from images checked by CRC before they run and falls back to a known-good image after repeated failed boots.</li>
+        <li>Latch-up protection on every rail. Each rail has its own current monitor, an electronic breaker and a resettable fuse behind it.</li>
+        <li>A watchdog chain that ends in hardware. The last link is an analog timer with no software in it.</li>
+        <li>A daughterboard port for other researchers' chips, starting with an SRAM bit-flip radiation detector.</li>
+      </ul>
+    </div>
+      </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="drops">
+      <details class="more"><summary>Latch-up</summary><div>
+        <p>I gave every power branch on the board its own current sensing that reports to the supervisor. When a branch latches up and draws too much, the supervisor cuts it, waits for the capacitors to drain and turns it back on.</p>
+        <p>A rail that still holds charge keeps the latched part alive, so I calculated the drain time. I also let the ground command a branch off.</p>
+      </div></details>
+      <details class="more"><summary>Adjustable current alarms</summary><div>
+        <p>I set the alarm levels in firmware so they track normal current in orbit and still trip on a slow micro-latchup. Normal current shifts with temperature every orbit and rises as radiation dose builds, so a fixed level would either reset healthy hardware or miss the fault.</p>
+      </div></details>
+      <details class="more"><summary>Protection at low temperature</summary><div>
+        <p>At -40 &deg;C the board's input fuse needs more than 9 A to open, and the shared 5 V supply gives 7 A at most, so the fuse alone would never trip.</p>
+        <p>I paired the resettable fuses with fast electronic breakers. The breaker does the work and the fuse is the backup.</p>
+      </div></details>
+      <details class="more"><summary>Watchdog chain</summary><div>
+        <p>I had the supervisor listen for a heartbeat from the Linux computer and reset it when the heartbeat stops. The supervisor runs code too, so I added a timer with no software to watch it and an analog timer that cuts power after 15 minutes of silence.</p>
+        <p>The fault log sits in FRAM, so it survives the reset it records.</p>
+      </div></details>
+      <details class="more"><summary>Boot and storage</summary><div>
+        <p>Boot images are checked by CRC before they run. A boot counter in nonvolatile memory switches the board to a known-good image after too many failed boots. The drive is powered only during copy windows, and each storage device can be power-cycled on its own.</p>
+      </div></details>
+      <details class="more"><summary>Commercial parts, derated to NASA's rules</summary><div>
+        <p>Radiation-hardened parts were too expensive, so I designed the board around commercial parts and made it recover from faults. I favored wide-temperature and automotive-grade versions and only designed in parts that large distributors had in stock.</p>
+        <p>I derated every part against NASA's EEE-INST-002 on the stress that matters for its type, such as voltage on a capacitor and junction temperature on a transistor. I checked the datasheet claims one at a time, and <a href="#yoteline">Yoteline</a> checked every symbol and footprint against its datasheet.</p>
+        <p>My reading list on how particles upset parts is under <a href="#reading">Papers to read</a>.</p>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(9)</span></summary><div>
+        <ul>
+          <li>Built it around a 16 nm processor instead of the 45 nm chip flying today. Published SRAM data shows about an order of magnitude fewer soft errors on FinFET than on planar SRAM at the same node.</li>
+          <li>Put an MSP430 supervisor with FRAM beside the Linux computer, so the fault log survives the reset it records.</li>
+          <li>Ended the watchdog chain in hardware. The supervisor watches the Linux computer, a timer with no software watches the supervisor, and an analog timer cuts power after 15 minutes of silence.</li>
+          <li>Set the latch-up alarms in firmware instead of fixing them in hardware. Normal current shifts every orbit, so a fixed alarm would either reset healthy hardware or miss a slow micro-latchup.</li>
+          <li>Made load shedding a software setting, so the board can be tuned to the station's power rules after it is built.</li>
+          <li>Added an electronic breaker behind the input fuse. At -40 &deg;C that fuse needs more than 9 A to open, and the shared 5 V supply gives 7 A at most.</li>
+          <li>Kept the recorder listen-only on the payload's data bus and locked its restart commands until the ground enables them, so the board can't become a new way to break a system that is already flying.</li>
+          <li>Powered the drive only during copy windows and booted from images checked by CRC before they run.</li>
+          <li>Chose a fixed-output regulator over an adjustable one, so there are no external set resistors to crack in vibration.</li>
+        </ul>
+      </div></details>
+    </div>
+    <p class="muted small" style="margin-top:20px;max-width:68ch">This work is under NDA, so this page covers what I did and leaves out how the payload hardware works.</p>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#aegis">Next, Aegis Aerospace</a></nav></div>
+</div>
+<div class="view" id="aegis" data-tab="work" data-title="Aegis Aerospace">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Aegis Aerospace</p>
+      <p class="when">Electrical engineering co-op, Space Flight Systems. Webster, Texas, September 14 to November 20, 2026</p>
+      <h1>Electrical engineering co-op</h1>
+      <p class="lead">I was an electrical engineer on the team that builds and flies experiments on the outside of the International Space Station.</p>
+    </div>
+    <figure><img loading="lazy" src="img/aegis-owen-flightbox.jpg" alt="Owen in a clean room suit next to flight hardware"><figcaption>In the Aegis clean room, gowned up to work on SSTEF, flight hardware headed to the Moon.</figcaption></figure>
+  </div>
+  <dl class="facts" style="margin-top:32px">
+    <div><dt>26</dt><dd>schematic sheets for the <a href="#recorder">black-box flight recorder</a></dd></div>
+    <div><dt>12</dt><dd>EMI test-load fixtures sized with my own power and thermal models</dd></div>
+    <div><dt>8</dt><dd>flight boards through a two-day, three-axis vibration test I wrote the procedure for</dd></div>
+    
+  </dl>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>My main job was a board that records why a flight computer failed and brings it back. That has <a href="#recorder">its own page</a>. Beside it I sized 12 EMI test-load fixtures and wrote the procedure for a two-day, three-axis vibration test of 8 flight boards.</p>
+      <p>In the AS9100D shop I masked boards for conformal coat, staked parts and redlined drawings on a university's ISS experiment, and built a flight harness for a suborbital locker experiment. I fixed bugs on our flight computers down to the Linux kernel, tracing a dead serial link to a receive pin left switched off in the device tree.</p>
+      <p>I also led the team's AI work and ran a NASA TechLeap proposal for a low-cost sensor that measures how thin the air is in orbit.</p>
+    </div>
+    <div class="strip c3">
+      <figure><img loading="lazy" class="contain" src="img/saa-map-hero.jpg" alt="Map of radiation over the South Atlantic Anomaly with the ISS ground track"><figcaption>Radiation along the ISS orbit, from my own AP8 model run.</figcaption></figure>
+      <figure><img loading="lazy" class="contain" src="img/sw-feeds-after.jpg" alt="Space weather recorder viewer showing proton and electron flux"><figcaption>My recorder replaying live satellite radiation feeds.</figcaption></figure>
+      <figure><img loading="lazy" class="contain" src="img/b_flux_vs_time_6h.jpg" alt="Plot of modeled proton and electron flux along the ISS orbit over six hours"><figcaption>Six hours of modeled flux along the station's orbit.</figcaption></figure>
+    </div>
+
+    <div class="drops">
+      <details class="more"><summary>EMI fixtures and the vibration test</summary><div>
+        <p>I engineered 12 test-load fixtures for EMI testing that stand in for real hardware by drawing its power. All of that power turns to heat, so I sized them with my own power and thermal simulations and mounted each high-power resistor on an aluminum plate that spreads the heat. Then I froze the design and wrote the pull list, the machining instructions and a build sheet with a drilling template and torque steps.</p>
+        <p>I wrote the procedure for a two-day, three-axis vibration test of 8 flight boards and ran the campaign. Boards got a functional check between runs, and a powered board sent live data during every run. I kept the record in run order with each photo matched to its run.</p>
+      </div></details>
+      <details class="more"><summary>Debugging down to the registers</summary><div>
+        <p>I found and fixed bugs on flight computers we built in house, down to the Linux kernel and the CPU registers. One was a dead UART link between flight computers. I followed the link down to the processor's pin settings in the kernel's device tree and found one receive pin left switched off, so no data got through. Turning it on brought the link back.</p>
+      </div></details>
+      <details class="more"><summary>Flight hardware assembly</summary><div>
+        <p>I assembled and harnessed flight hardware for a university ISS experiment in an AS9100D and ISO 9001:2015 certified shop. I masked boards for conformal coat, staked parts and redlined drawings. I wrote my own test procedures (TPSs) for the work and put in my own purchase requisitions.</p>
+        <p>I also built breakout boards for flatsat tests, characterized a donated lab vacuum rig and wrote its condition report, and built the flight harness for a suborbital locker experiment.</p>
+      </div></details>
+      <details class="more"><summary>AI inside a controlled environment</summary><div>
+        <p>I led the group's effort to find where AI could still help on export-controlled work, and I taught engineers to use it on their own code and fault tracing.</p>
+        <p>I built agentic software inside the company's CMMC-controlled environment that audited parts lists and workbooks against the released drawings. The agents ran only inside the company's Azure Government tenant, under read and write limits I set, and only counts and pass or fail summaries left the machine.</p>
+        <p>On one 500-line bill of materials, the agents worked down through the levels of the assembly drawings, rebuilt the indentured parts list and sorted every needed line change by cause. That set what to buy and what to pull from the shelf before any parts were ordered.</p>
+        <p>I also prototyped RAG workflows for searching engineering documents. I gave the steps with one right answer to plain code, which pulled out the text, split it along each document's own sections and matched part numbers exactly. Many files were scans, so I built OCR into the plan.</p>
+        <p>Smaller tools came out of the same work. An AI auditor checked the company's quoting workbook and found formula errors in it, and a script turns a purchase request into the file the purchasing system imports.</p>
+      </div></details>
+      <details class="more" id="techleap"><summary>A NASA TechLeap proposal</summary><div>
+        <p>I ran Aegis's bid for NASA's TechLeap Orbital Clarity Challenge, which asked for sensors that measure thermospheric density, pressure or drag in low Earth orbit and are cheap enough to fly as hosted payloads across the commercial fleet.</p>
+        <p>My literature review found that mass spectrometers have flown on cubesats, but each one is a custom research instrument, and NASA puts a single density sensor at $1 million to $10 million. Off-the-shelf ionization gauges and MEMS accelerometers had measured density too, but only on sounding rockets for a few minutes at a time. Nobody I found had packaged a cheap gauge as a drop-in payload that any host satellite could carry.</p>
+        <div class="tscroll"><table>
+          <tr><th>Sensor</th><th>Built from</th><th>Where it has flown</th></tr>
+          <tr><td>Mini mass spectrometer</td><td>Custom research instrument</td><td>NASA Goddard, two cubesats. 560 g, 1.8 W peak</td></tr>
+          <tr><td>Solid-state oxygen sensor</td><td>Custom research instrument</td><td>TU Dresden, two nanosatellites</td></tr>
+          <tr><td>Ionization gauges</td><td>Commercial parts</td><td>Sounding rockets, minutes of data</td></tr>
+          <tr><td>MEMS accelerometers and a gauge</td><td>Commercial parts</td><td>Embry-Riddle rocket, 2022. Density within 10% of the model</td></tr>
+          <tr><td>The gap I went after</td><td>Commercial parts</td><td>In orbit on any host satellite. I found none</td></tr>
+        </table></div>
+        <p>I weighed the sensors on size, power, flight heritage and unit cost at fleet quantity. A call with the Goddard team behind the miniature mass spectrometer settled that it cost far too much to fly on many satellites, and that its per-species composition data was more than the challenge needed. Commercial ionization gauges were cheap, had sounding-rocket heritage and could read total density once the ram compression into the inlet was modeled, so a gauge with a ram antechamber became my lead. A never-flown spinning sensor came out to about 16 million turns a year, so I proposed designs with fewer moving parts. I also ruled out any sensor that couldn't sample fast enough to resolve density along the orbit.</p>
+        <p>From late September to the deadline I ran the capture and set the bid strategy. Aegis would integrate and fly a partner lab's sensor instead of building one, and I approached one lab at a time in ranked order. Over two rounds of outreach I cold-emailed 9 researchers who had flown these instruments, at universities, NASA Goddard and two research institutes, and talked through the problem with three of them. I mapped the challenge's phases and scoring into a briefing paper and deck for the partner PI, wrote the statement-of-work items and phase schedule, and drafted the work plan around a sensor built from commercial parts, with most of the cost in certification and integration instead of hardware.</p>
+        
+      </div></details>
+      <details class="more"><summary>eMMC and SD card radiation research</summary><div>
+        <p>I led research into why soldered eMMC can outlast removable SD cards in orbit. My working answer is that power quality, not radiation, explains most of the difference, since a card's controller loses its mapping tables when power drops mid-write. I drafted a test plan around opening the parts to measure the controller and watching its supply current, and I wrote the requirements for a drop-in SLC or pSLC replacement card.</p>
+        <p>The findings and the papers I would start with are on the <a href="#radiation">radiation research page</a>.</p>
+      </div></details>
+      <details class="more"><summary>A recorder for live space weather</summary><div>
+        <p>I wrote a Python pipeline that recorded 35 live satellite and ISS instrument feeds over a five-week span, with data on 27 of the 35 days. It saves each raw file untouched with a SHA-256 fingerprint and logs every fetch, so any number can be traced back to its source. File layouts are pinned, so a format change upstream raises a flag instead of quietly corrupting the data.</p>
+        <p>A scheduled job restarts the recorder if it dies, and another compacts the archive each night. A viewer can be set to any past moment and redraws its screens only from the saved files. The details are on the <a href="#feeds">software page</a>.</p>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(3)</span></summary><div>
+        <ul>
+          <li>Built the TechLeap sensor plan around commercial parts, since cheap density gauges had only flown on sounding rockets before.</li>
+          <li>Hash-checked every recorded radiation file against its source, so any data point traces back to where it came from.</li>
+          <li>Let AI agents sweep the radiation literature, then read the key papers myself before using any claim.</li>
+        </ul>
+      </div></details>
+    </div>
+    <p class="muted small" style="margin-top:20px;max-width:68ch">This work is under NDA, so this page covers what I did and leaves out how the hardware works.</p>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#isla">Next, Isla Urbana</a></nav></div>
+</div>
+<div class="view" id="isla" data-tab="work" data-title="Isla Urbana">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Isla Urbana</p>
+      <p class="when">Embedded Integration Engineer with Moody International Changemakers. Mexico City, June 1 to August 15, 2026. Moody International Changemaker and Loewenstern Fellow.</p>
+      <h1>Chlorine dosing controller teardown and redesign</h1>
+      <p class="lead">I reverse-engineered the controller in Isla Urbana's automated chlorine dosing system, showed that it doses chlorine without measuring it and designed a replacement.</p>
+    </div>
+    <figure><img loading="lazy" src="img/isla-box-open.jpg" alt="The dosing controller open on a workbench with its wiring exposed"><figcaption>The dosing box open on my bench.</figcaption></figure>
+  </div>
+  <dl class="facts" style="margin-top:32px">
+    <div><dt>60+</dt><dd>wires tagged, traced and drawn back into a 76-part KiCad schematic</dd></div>
+    
+    <div><dt>$70K</dt><dd>of units held back when leadership froze the release</dd></div>
+    <div><dt>400</dt><dd>bilingual pages in five controlled documents I handed over</dd></div>
+  </dl>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>I was sent to write the manual for Isla Urbana's automatic chlorine dosing unit, which kept failing in the field. The contractor who built its controller left no drawings and kept the firmware, so I started from the hardware.</p>
+      <p>I traced 60+ wires into a 76-part KiCad schematic, then read the firmware off the chip and rebuilt its logic from the binary in Ghidra.</p>
+      <p>That showed the dosing pumps were never wired the way the contractor claimed. My model of the real logic doses out of band about 25% of the time, and I traced the field failures to bacteria and algae blooms. I showed leadership the gap in a simulator, and they held back $70K of new units. I proved with a meter, the schematic and the firmware that the box never measures the chlorine it doses, and my 12-mode FMEA ranked a cut chlorine hose as the top risk.</p>
+      <p>I then designed a replacement on paper, built from parts local technicians can source and service and about 30% cheaper than the contractor's unit. I presented the design to the team in Spanish. Isla has since put the product on indefinite pause.</p>
+      <p class="small">Rice News covered the program in <a href="https://news.rice.edu/news/2026/moody-international-changemakers-program-aims-solve-global-crises-beyond-classroom">Moody International Changemakers program aims to solve global crises beyond the classroom</a> (October 27, 2026).</p>
+    </div>
+    <div class="strip c4">
+      <figure><img loading="lazy" src="img/isla-owen-wiring.jpg" alt="Owen wiring inside a control enclosure"><figcaption>Tracing every wire.</figcaption></figure>
+      <figure><img loading="lazy" class="contain" src="img/isla-sim.jpg" alt="Browser simulator of the dosing controller"><figcaption>The simulator I built from its recovered logic. <a href="isla-sim.html">Run it</a></figcaption></figure>
+      <figure><img loading="lazy" src="img/isla-presenting-to-team.jpg" alt="Owen presenting to the Isla Urbana team"><figcaption>Presenting to the team in Spanish.</figcaption></figure>
+      <figure><img loading="lazy" class="contain" src="img/isla-rd-logo-cabinet.jpg" alt="Render of the redesigned controller cabinet"><figcaption>The replacement design, a render.</figcaption></figure>
+    </div>
+
+    <div class="drops">
+      <details class="more"><summary>The box I took on</summary><div>
+        <p>I worked on the control box behind Isla's for-profit branch, which sells automated rainwater treatment to small businesses. A three-person outside contractor built it.</p>
+        <p>Inside the wall-mounted 127 V box I documented a 24 V DIN-rail supply and a custom board with a microcontroller, a two-line display, a clock module, and the relays and contactor that run the pumps. Its lithium-ion pack has one job, closing the diverter valve if the power goes out.</p>
+        <p>I mapped everything it controls, from the rain and tank-level sensors and the first-flush valve to the filter pumps and the small diaphragm pumps that feed in chlorine. People were going to drink this water, so I judged the dosing against Mexico's NOM-127 range of 0.2 to 1.5 mg/L of free chlorine.</p>
+      </div></details>
+      <details class="more"><summary>Scope, and why I did not write the manual</summary><div>
+        <p>Rice sent me as the first engineer its Moody program had ever placed with a partner. Isla couldn't pay for the role, so a Loewenstern Fellowship covered it. My job was to write the instruction manual so the box could finally ship. It was already more than a year late.</p>
+        <p>I started with no schematic, parts list, firmware source, test procedure or wiring diagram. When Isla needed a firmware change, they mailed the board back to the contractor. At the one test install, in Isla's own building, the tap water was heavily overchlorinated. At a canteen with the contractor's bigger industrial system the water had turned green because someone cut the chlorine hoses, and the cabinet never showed a fault.</p>
+        <p>Isla's industrial lead and the head of R&amp;D had raised the problem the October before. Most of my summer went into backing what they had already said with meter readings, a schematic and the firmware. Before pushing on anything, I sat down with marketing, the financial advisor, the risk lawyer and R&amp;D, and looked up which Mexican standards applied and which ones get enforced.</p>
+        <p>Then I told Isla's Director of R&amp;D that I couldn't write the manual, because the engineering hadn't been done to standard. We made the call together. On July 13 I sent the contractor a formal list of 30 numbered requests in Spanish. It said that "this doesn't exist" was a fine answer and that asking gave nobody a claim on their IP. When I left, none had an answer on record.</p>
+      </div></details>
+      <details class="more"><summary>Taking it apart</summary><div>
+        <p>I took the box apart and tagged and photographed all 60+ wires. Where I needed a probe on a pin, I stripped the conformal coating with acetone. Then I buzzed each firmware pin with a multimeter, through its optocoupler and relay, out to the terminal. I talked to an AI over voice while I traced, so it kept a running list of claims and I didn't have to sketch each wire.</p>
+        <p>I photographed the board front and back and counted the parts on a grid to build my own parts list. In the field wiring, one pump used the green and yellow earth wire as a live.</p>
+        <p>In KiCad I redrew the I/O schematic and netlist, with 76 parts and 149 connections. Four naming systems had to be reconciled, and that turned up a mislabeled relay channel and one designator reused on five relays.</p>
+        <p>The netlist also overturned three things everyone believed. The inputs were simple trip switches with no analog readings. One pin that people thought drove a backup relay only drove an LED. And the microcontroller never commands the pump directly, because the contactor is switched on the power side.</p>
+        <figure><img loading="lazy" src="img/isla-kicad-partial-blur.jpg" alt="Part of the KiCad recapture of the controller, partly blurred"><figcaption>Part of my KiCad recapture, traced from board photos and a multimeter.</figcaption></figure>
+      </div></details>
+      <details class="more"><summary>Rebuilding the logic from the binary</summary><div>
+        <p>I read the firmware off the board and rebuilt its logic in Ghidra. The Spanish menu strings were my signposts to the control routine where the relay decisions and timers live. I wrote that logic out as Spanish pseudocode the team could read, then in English. That rewrite became the rule set my simulator runs. I cross-checked one key finding two ways, and the disassembly and a running emulator agreed.</p>
+        <p>At one point a bench measurement disagreed with my early decode of two pins, and the measurement won. I set a rule for the whole project that I called logical facts and copper facts. I treated what the code does as proven from the binary, and which wire a pin reaches as uncertain until someone buzzed it.</p>
+      </div></details>
+      <details class="more"><summary>What it proved</summary><div>
+        <p>Chlorine dosing is open loop and has no relay of its own. The chlorine pump sits on the water pump's live line, so dosing just means the pump is on. I confirmed this three ways, with the meter, the schematic and the firmware. The code has no chlorine variable, alarm or state. The "low chlorine" notice in the brochure is a 12-month calendar reminder, and the contractor's own manual says so.</p>
+        <ul>
+          <li>A cut hose or a dead dosing pump looks exactly like a healthy system. Nothing measures chlorine, flow or pump current. A stuck or unplugged float reads as a real level.</li>
+          <li>The chlorine on site was 4 to 6% household bleach. The contractor's sheet assumed a much stronger solution, so the dose was off by two to three times before anything else went wrong.</li>
+          <li>My pump datasheet analysis showed the pumps set to 1 to 2% of range and the filter cutting flow 34%.</li>
+          <li>The clock module trickle-charges a coin cell that isn't meant to be recharged, inside a box that sits on a hot roof.</li>
+          <li>I found no backflow preventer or air gap between treated water and the city supply in any document.</li>
+        </ul>
+        <p>I scored Isla's first FMEA from its own field study. It listed 12 failure modes. The top two were cut chlorine hoses, at an RPN of 378, and a dead fault light that gives no warning, at 336. The design assumed 29 conditions but alarmed on one. Then I tested 11 key claims in my own report, confirmed 8 and corrected 3 in place.</p>
+        <figure><img loading="lazy" class="contain" src="img/isla-display.jpg" alt="The control box display reading No hay errores"><figcaption>The box's display reading No hay errores, no errors.</figcaption></figure>
+      </div></details>
+      <details class="more" id="sim"><summary>The simulator</summary><div>
+        <p>Isla's board members aren't engineers, and many don't speak English. So I built a bilingual browser simulator of the whole system, from roof to tap. It runs the logic I recovered from the firmware in about 1,500 lines of code.</p>
+        <p>The simulator uses real Mexico City rainfall and can speed time up. Running logs plot chlorine and estimated pH against the WHO and NOM lines, and the active relay lights up live. I modeled fault behavior from datasheets.</p>
+        <p>The sim moves in fixed one-second steps whenever a pump, a rain event, a valve delay or a float switch is changing, and in 30-second steps when nothing is. Ask for more speed than the browser can compute and it runs slower than asked, with a "limited for accuracy" label. It never takes bigger steps, so valve delays and switch timing come out the same in real time as at a week per second.</p>
+        <p>The main demo cuts a chlorine hose. The box keeps cycling through its normal messages, including No errors, while the water at the tap goes out of spec.</p>
+        <p><a href="isla-sim.html">Run the simulator in your browser</a>. Press Start, speed it up, cut both chlorine hoses, and compare the control box with the result at the tap. This public copy uses illustrative values.</p>
+      </div></details>
+      <details class="more"><summary>The field fix</summary><div>
+        <p>On both boards, a through-hole diode in the battery circuit had snapped its solder joints. That circuit shuts the diverter valve during a power cut. The failure left Isla's own building without clean water, and the loose leads could back-feed mains.</p>
+        <p>Instead of bypassing the circuit, I bought a properly rated diode at the electronics market downtown, along with breakout boards, and printed a DIN-rail mount on Isla's 3D printer. I fitted it on screw terminals with crimped leads, then did the same on the second box.</p>
+      </div></details>
+      <details class="more"><summary>Five documents and a launch review</summary><div>
+        <p>R&amp;D asked me for five written deliverables. Together they came to about 400 bilingual pages.</p>
+        <ul>
+          <li>An issue register where each problem has an owner and closing criteria.</li>
+          <li>A definition of a finished product, with stage gates.</li>
+          <li>The 30 numbered contractor requests, written in Spanish first.</li>
+          <li>A study of selling the product without chlorine.</li>
+          <li>A design study with a Pugh matrix, scoring ways to make the box report what actually happened instead of what it told the pumps to do.</li>
+        </ul>
+        <p>The R&amp;D team are industrial designers. I walked them through verification and validation, FMEA, stage gates and how standards work, building on what the Director of R&amp;D's team had already been presenting. I also built a 27-slide board review deck in Spanish.</p>
+        <p>The evidence went to Isla's board, the contractor and the industrial team. Isla's industrial lead ran the working session in Spanish, and my findings froze the release. Afterward, Isla's Director of R&amp;D wrote that I made the difficult choice to raise the issue and suggest pausing the project to validate the product.</p>
+      </div></details>
+      <details class="more"><summary>The pivot to a standard controller</summary><div>
+        <p>I found the custom board was the only part in that cabinet without a datasheet. It was the contractor's custom controller doing a PLC's job, like the PLCs I'd seen on the rigs. I recommended replacing it, because a nonprofit on thin margins can't keep a one-off board alive when the only person who understands it works somewhere else.</p>
+        <p>Isla kept me an extra week and a half, with free housing, so I could write it up. That became a pitch deck and a white paper for a certified industrial controller, with a common off-the-shelf controller as the baseline and a second brand as a backup source. Programmers for that controller are easy to hire in Mexico.</p>
+        <p>My cost work showed the controller is only 4 to 7% of the whole package, so I argued price shouldn't pick it. I set the bar that local technicians must be able to source, read and repair it. My handover fits on one page. Use a certified controller with each terminal numbered against a released drawing. Run a disclosed pilot of a few units. Bench test each box before it leaves. Hand test the water once a month with a DPD kit, which is the cheapest test there is and recovers most of the safety by itself.</p>
+      </div></details>
+      <details class="more"><summary>The redesign I handed over</summary><div>
+                <p>After the freeze I designed a replacement and handed it to Isla. I priced it, simulated it and wrote the controller firmware with host tests.</p>
+        <h3 class="sub">Fail to drain on power loss</h3>
+        <p>I flipped the first-flush valve's default. A spring now opens it to drain on any loss of power or signal, so nothing safety-related needs power in an outage and the backup battery comes out. Faults that could still let first flush through, such as a jam or a blocked drain, raise an alarm.</p>
+        <figure><img loading="lazy" src="img/isla-rd-old-valve.jpg" alt="The old first-flush valve actuator opened on a bench"><figcaption>The old first-flush valve actuator. The old box kept a battery so it could close this valve in an outage.</figcaption></figure>
+        <h3 class="sub">Dose per litre instead of by clock</h3>
+        <p>I found the old box dosed chlorine by pump run time, even though the flow changes. On the booster pump's datasheet curve, an 8 psi filter clog cuts flow from 27 to 18 L/min, which puts about 50% more chlorine into each litre. The new design paces the dose from a water meter and uses the ORP probe for alarms only.</p>
+        <figure><img loading="lazy" class="contain" src="img/isla-rd-flow-vs-clog.jpg" alt="Pump curve chart showing flow dropping from 27 to 18 litres per minute with a filter clog"><figcaption>Rebuilt from the booster pump's public datasheet. An 8 psi clog moves the operating point from 27 to 18 L/min.</figcaption></figure>
+        <h3 class="sub">A software-free second switch on the valve hold</h3>
+        <p>A frozen controller could leave the valve held at the cistern. Holding it now takes two switches in series, and the second has no software, so a hang drops the valve to drain within seconds.</p>
+        <h3 class="sub">Two builds on the same field wiring</h3>
+        <p>I drew two cabinets that land the same field wiring. One is an open ESP32 build from common parts that anyone can make. The other is a PRO build around a Siemens LOGO! controller that Isla could sell. Counting predicted maintenance, the redesign comes out about 30% cheaper than the box it replaces. Both builds add a 30 mA RCD to trip on shock current. The old box had none. I also drew a valve-automation carrier board through fab-ready Gerbers and wrote a 23-test acceptance program with fixtures.</p>
+        <figure><img loading="lazy" class="contain" src="img/isla-rd-esp32-cabinet.jpg" alt="Render of the open ESP32 build of the redesigned cabinet"><figcaption>Render of the open build.</figcaption></figure>
+        <h3 class="sub">Firmware</h3>
+        <p>I wrote the ESP32 firmware in C++, and all 905 host tests pass on a PC. The tests caught a bug that would have dropped the valve hold after 49.7 days of uptime.</p>
+        <p class="muted small">Part numbers, prices, setpoints and board-level design details stay with Isla. Only the controller platforms are named.</p>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(11)</span></summary><div>
+        <ul>
+          <li>One field kit, two controllers. An open ESP32 build and a Siemens LOGO! build Isla could sell share the same pumps, meter and diverter, so a technician learns one install.</li>
+          <li>Fail safe by physics. The spring-return diverter drains to waste on any power or signal loss, so I dropped the backup battery for a plain 24 V supply.</li>
+          <li>Swappable commodity parts. 35 mm DIN rail, standard 24 V relays, contactors and fuse terminals turn a dead part into a swap instead of a paid contractor fly-out.</li>
+          <li>Sourced for the real supply chain. Every BOM line is tagged by where it is bought in Mexico or China, with a cheaper local alternate, like a local reed meter at roughly 1,500 MXN against 7,700. NOM certification checks caught an expired CHINT cert.</li>
+          <li>Built for the technician. A key switch sets maintenance mode, dosing settings sit behind a PIN, SMS alarms are capped at one per code every six hours, and field chlorine tests are entered right at the box.</li>
+          <li>Requirements and verification first. I scored all 30 flaws of the old system against the new design and ran 905 host tests before any hardware. They caught a bug that would have dropped the valve hold after 49.7 days of uptime.</li>
+          <li>Paced the dose per litre from a water meter instead of by pump run time. A clogged filter drops flow from 27 to 18 L/min, which adds about 50% more chlorine per litre.</li>
+          <li>Put a second switch with no software in series with the valve hold, so a frozen controller drops the valve to drain within seconds.</li>
+          <li>Open source by default. The firmware is CC-BY-SA, with the public repo held until Isla signs off.</li>
+          <li>Ran the simulator in fixed one-second steps, so valve and switch timing stay exact at any playback speed.</li>
+          <li>Checked the key firmware finding against a running emulator before showing it to leadership.</li>
+        </ul>
+              </div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#yoteline">Next, Yoteline</a></nav></div>
+</div>
+<div class="view" id="yoteline" data-tab="work" data-title="Yoteline">
+<section class="wrap phead">
+  <div class="g solo">
+    <div>
+      <button type="button" class="ylintro" id="ylintro" aria-label="Replay the Yoteline logo animation"><svg viewBox="0 0 800 268" role="img" aria-label="Yoteline logo, an animal head drawn as circuit board traces"><rect width="800" height="268" fill="#EEF1F5"/>
+<g transform="translate(21.63 13.87) scale(0.08983)"><g fill="none" stroke="#1F4E8C" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+<polyline class="ln" style="--len:6200;--dur:1.6s;--del:.40s" stroke-width="50" points="328.0,1523.5 733.0,1501.5 1054.0,1183.5 1078.0,973.5 1354.0,373.5 1440.0,309.5 1483.0,238.5 1567.0,298.5 1582.0,721.5 1621.0,700.5 1879.0,294.5 1909.0,382.5 1743.0,1031.5 1993.0,1216.5 2074.0,1402.5 2455.0,1606.5 2495.0,1683.5 2494.0,1798.5 2359.0,1900.5 1699.0,1912.5 1414.0,2416.5 790.0,1867.5 332.0,1863.5"/>
+<polyline class="ln" style="--len:2000;--dur:1.0s;--del:.52s" stroke-width="50" points="329.0,1696.5 787.0,1681.5 1282.0,1225.5 1291.0,793.5 1440.0,309.5"/>
+<polyline class="ln" style="--len:700;--dur:.45s;--del:1.55s" stroke-width="35" points="1489.0,1120.5 1567.0,1042.5 1575.0,955.5 1582.0,721.5"/>
+<polyline class="ln" style="--len:200;--dur:.25s;--del:1.85s" stroke-width="35" points="1575.0,955.5 1743.0,1031.5"/></g>
+<rect class="eye" x="1795" y="1333.5" width="108" height="111" fill="#C8902E"/>
+<rect class="pad p1" x="160" y="1485.5" width="150" height="76" fill="#C8902E"/>
+<rect class="pad p2" x="160" y="1658.5" width="150" height="76" fill="#C8902E"/>
+<rect class="pad p3" x="160" y="1825.5" width="150" height="76" fill="#C8902E"/></g>
+<image class="word" href="img/yoteline-wordmark-1600.png" x="280" y="0" width="520" height="268"/></svg></button>
+      <p class="role">Yoteline, my own build</p>
+      <p class="when">2026 to now</p>
+      <h1>Yoteline, a parts library checker</h1>
+      <p class="lead">I built Yoteline to check every part in a circuit board's library against its datasheet before layout. It confirms the exact order code and compares the pin table and land pattern to the symbol, footprint and 3D model.</p>
+    </div>
+  </div>
+  <figure class="wide"><video data-auto data-sound class="contain" poster="vid/yoteline-full-v1-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="An animation of Yoteline checking one part, then a screen recording of it checking a public library of 67 parts against their datasheets"><source src="vid/yoteline-full-music-v1.mp4" type="video/mp4"></video><figcaption>An animation of the steps Yoteline takes on one part, then a screen recording of it on a public library of 67 parts, with datasheets fetched and pin tables read automatically.</figcaption></figure>
+  <dl class="facts" style="margin-top:32px">
+    <div><dt>79</dt><dd>issues caught on a real board before fab, 8 of them design errors</dd></div>
+    <div><dt>123 of 125</dt><dd>parts matched to datasheets through distributor APIs</dd></div>
+    
+    
+  </dl>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Why I built it</h2>
+      <p>I built Yoteline to catch the library errors that design rule checks miss, such as a swapped pin, a footprint a size off or a capacitor rated for less voltage than it will see. Any one of them can bring a board back dead, and today an engineer catches them by reading datasheets by hand.</p>
+    </div>
+    
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>Yoteline does the check automatically. It finds each part through the distributor, confirms the datasheet matches the exact order code, and compares the pin table and land pattern to the footprint and 3D model. Every field ends verified or flagged, and a flag goes to a person as a yes or no question with the datasheet spot boxed in red.</p>
+      <p>It also works as a supply-chain and footprint audit on existing boards before a respin.</p>
+    </div>
+    <div class="drops">
+      <details class="more"><summary>What it caught on a real board</summary><div>
+        <p>I ran it on a board I can't name. It found 79 issues before fab. Eight were design errors. The other 71 were placements with no order code, the wrong symbol or no check at all.</p>
+        <ul>
+          <li>An error in the maker's own datasheet. A pinout drawing was labeled for the wrong package.</li>
+          <li>Four wrong footprints. One had pads that sat 0.178 mm apart instead of 0.2 mm.</li>
+          <li>One part ordered as a different grade from the one the library had proven.</li>
+          <li>A missing decoupling network, and a slow interrupt line feeding a buffer without Schmitt-trigger inputs.</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>How it works</summary><div>
+        <p>It takes a netlist and builds the board's parts library. It finds each part's datasheet, proves the exact order code and checks every symbol pin and footprint pad against it. A field passes only on an exact match it can cite. In my first library of roughly 125 parts it has checked nearly every datasheet.</p>
+        <p>It reads each pin table twice, once from the PDF text and once by OCR, and passes a part only when both reads agree. It also checks a schematic against a space or automotive rating, with rules such as fusing. Once the parts are checked, they freeze into a library so a drafted schematic can go straight to routing.</p>
+      </div></details>
+      <details class="more"><summary>How I test the checker</summary><div>
+        <p>Yoteline has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught. The planted errors are swapped, renamed and deleted pins, a renumbered pad, a moved pad and a widened pad. It reads back 16 of 16 cells in each of three datasheet table styles, catches all six planted errors and passes 8 regression cases.</p>
+        <p>I also prove it on real boards by planting errors in known-good designs. Every real catch becomes a code rule and a regression test.</p>
+      </div></details>
+      <details class="more"><summary>Building the schematic</summary><div>
+        <p>The next stage has an agent draw the schematic in KiCad from the checked parts list, and I approve each flag. My separate KiCad schematic kit writes a parts list, draws the schematic, checks it with KiCad's electrical rules check and hands it to Altium. It drew a demo 3-sheet ESP32-C3 board with 0 ERC errors and an ATtiny85 board.</p>
+        <p>Its net check on a valve controller from a Rice class project matched all 16 nets against KiCad's own netlist.</p>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(4)</span></summary><div>
+        <ul>
+          <li>Reads every pin table twice, once from the PDF text and once by OCR, and passes a part only when both reads agree, instead of trusting a single read.</li>
+          <li>Sends anything that does not match to a person as a yes or no question, with the datasheet page it came from.</li>
+          <li>Turns every catch into a code rule and a regression test.</li>
+          <li>Proves itself by catching errors I planted in known-good boards. Its self-test catches all six planted library errors.</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#ensign">Next, Ensign Energy</a></nav></div>
+</div>
+<div class="view" id="ensign" data-tab="work" data-title="Ensign Energy">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Ensign Energy Services</p>
+      <p class="when">Operations intern, drilling. South and West Texas, summer 2025</p>
+      <h1>Drilling operations internship</h1>
+      <p class="lead">I worked as a roughneck on a performance rig, then on a drilling maintenance rotation across 24 rigs in West Texas, where I interviewed crews about why rigs missed their KPIs.</p>
+    </div>
+    <figure><img loading="lazy" src="img/ensign-wrenching-mud-pump.jpg" alt="Owen in a hard hat wrenching on a mud pump"><figcaption>Wrenching on a mud pump during my hitch as a roughneck.</figcaption></figure>
+  </div>
+  <dl class="facts" style="margin-top:32px">
+    <div><dt>90 h</dt><dd>weeks roughnecking as a full floorhand through three rig moves</dd></div>
+    <div><dt>1,000 V DC</dt><dd>bus in the live drive bays where I commissioned vibration sensors</dd></div>
+    <div><dt>24</dt><dd>performance rigs on my maintenance rotation</dd></div>
+    
+  </dl>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>I wrote a 30-page study on rig electrification and KPI tracking and presented it to Ensign's board. I was the maintenance department's first intern, earned the KCF certification for wireless vibration sensors and changed mud pump liners on my own by the end of my hitch.</p>
+    </div>
+    <div class="strip c3">
+      <figure><img loading="lazy" src="img/rig-vfd-bay.jpg" alt="Owen crouched at cabinets in a rig VFD bay"><figcaption>Commissioning wireless vibration sensors in a live VFD bay on a 1,000 V DC bus.</figcaption></figure>
+      <figure><img loading="lazy" src="img/ensign-driller-edr-screen.jpg" alt="A driller's screen with live drilling data"><figcaption>The driller's screen I tested with the crews.</figcaption></figure>
+      <figure><img loading="lazy" src="img/ensign-pump-fluid-end-annotated.jpg" alt="Annotated photo of a mud pump fluid end"><figcaption>One of my photo notes, a mud pump fluid end with the discharge manifold outlined.</figcaption></figure>
+    </div>
+    <div class="drops">
+      <details class="more"><summary>On the rig floor</summary><div>
+        <p>I spent the first two weeks on a safety rotation through rig moves across South Texas, 12 to 17 hour days in the heat. I took about 200 labeled photos to learn how everything moves.</p>
+        <p>Then I worked a hitch and a half as a roughneck on a performance rig near Lamesa. Shifts were 12 hours and weeks ran to 90. I tripped pipe with the crew and mixed chemicals as pit man. I ran the iron roughneck, power tongs, hydraulic catwalk, a skid steer, floor cranes and the drawworks. By the end of the hitch I was changing pump liners by myself.</p>
+      </div></details>
+      <details class="more" id="crews"><summary>Why the KPIs were missed</summary><div>
+        <p>After my shift I stayed about two more hours at crew change to interview the night crew. I also took an hour mid-shift to shadow the derrickhand, motorman, driller and rig manager. Later in the summer, on about two dozen rigs, I asked company men, motormen, mud loggers and MWD techs what made their jobs hard. I sorted what engineering could fix from what it couldn't and drew it up as a map of how work and data move on a rig.</p>
+        <p>My main finding was that crews log data only when it makes their own job easier.</p>
+        <p>In my last week I put the software team's new gamified driller interface in front of working drillers, my hitch crew included. They said it babied them. I brought that back with a proposal for a driller interface built around what they had told me.</p>
+      </div></details>
+      <details class="more" id="midland"><summary>Maintenance out of Midland</summary><div>
+        <p>After a week in the Houston office I spent the rest of the summer out of the Midland yard, the first intern the drilling maintenance department had taken on. I rode with maintenance to rigs across West Texas at all hours for parts and field repairs.</p>
+        <p>I did preventive maintenance on KCF wireless vibration sensors and earned the KCF certification. I commissioned sensors in live VFD bays on a 1,000-volt DC bus and commissioned motor current signature analysis. I also spent about half a week in the Houston shop rebuilding mud pump motors and doing failure forensics on valve springs and seats.</p>
+        <p>On all 24 rigs I photographed motor control centers, mud pump manifolds and sensor placement. Then I outlined each part on the photo and wrote its name next to it. The photos became my notes for the next rig.</p>
+      </div></details>
+      <details class="more" id="study"><summary>The trade study</summary><div>
+        <p>While I was working the rig I wrote a 30-page study on rig electrification and IoT across Ensign's competitors, plus a 20-page competitor benchmark. In it I traced rig controls from pneumatic controllers and PID through PLCs, Modbus and SCADA. I covered AC VFDs on mud pumps and drawworks and wireless vibration sensing reported over MQTT. I ended the technical sections on battery storage beside gas gensets for peak shaving and failover.</p>
+        <p>I closed the study on what Nabors, Patterson-UTI, Precision and Helmerich &amp; Payne were automating. I argued that KPI failures get fixed when drillers and engineers talk directly. I presented it to the board and my managers in Houston at the end of the summer.</p>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(3)</span></summary><div>
+        <ul>
+          <li>Started as a full floorhand instead of in the office, so crews would tell me honestly why tracking failed.</li>
+          <li>Tested the software team's new driller screen with the drillers themselves, then proposed one that fit the crew instead.</li>
+          <li>Wrote a 30-page trade study and a 20-page competitor benchmark before recommending anything.</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#pennstate">Next, Penn State</a></nav></div>
+</div>
+<div class="view" id="pennstate" data-tab="work" data-title="Penn State">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Penn State, the Keim Lab</p>
+      <p class="when">NSF REU researcher. State College, Pennsylvania, summer 2024</p>
+      <h1>Interfacial shear rheometer</h1>
+      <p class="lead">In an NSF REU in the Keim Lab I designed and built an interfacial shear rheometer in ten weeks on a $4K budget. It calibrated in week seven, and I spent under $600.</p>
+    </div>
+    <figure><img loading="lazy" src="img/psu-owen-at-rheometer.jpg" alt="Owen in a lab coat at his rheometer"><figcaption>At the rheometer I built. The probe rides a stepper-driven linear stage under a microscope.</figcaption></figure>
+  </div>
+  <dl class="facts" style="margin-top:32px">
+    <div><dt>10 weeks</dt><dd>from a blank bench to a calibrated prototype</dd></div>
+    <div><dt>$600</dt><dd>spent of a $4K budget</dd></div>
+    
+    <div><dt>2nd of 300+</dt><dd>presenters at the APS Global Physics Summit</dd></div>
+  </dl>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>The results went into the lab's NSF grant proposal for the full instrument. My poster on it placed 2nd of more than 300 at the APS summit. <a href="#poster">See the full poster</a>. Rice Take Flight wrote about it in <a href="https://takeflightscholars.rice.edu/stories/take-flight-alumnus-wins-research-award">Take Flight alumnus wins research award</a> (April 1, 2025).</p>
+    </div>
+    <div class="strip c3">
+      <figure><img loading="lazy" src="img/psu-probe-hand-built.jpg" alt="A hand-built glass probe over the rheometer frame"><figcaption>Tying a probe through brass tubing by hand.</figcaption></figure>
+      <figure><img loading="lazy" class="contain" src="img/psu-decay-fit.jpg" alt="Plot of a damped oscillation fitted for calibration"><figcaption>My calibration data, July 2024. A damped oscillation fitted in the lab's Python notebook.</figcaption></figure>
+      <figure><img loading="lazy" src="img/psu-poster-owen-blur.jpg" alt="Owen beside his research poster"><figcaption>With my poster at APS in Anaheim, March 2025.</figcaption></figure>
+    </div>
+    <div class="drops">
+      <details class="more"><summary>What it measures</summary><div>
+        <p>I built it to measure how stiff and how fluid the thin film between two fluids is, for films in emulsions, foams and gels. My instrument drives a probe back and forth at the interface. A camera tracks particles through the microscope, and Python solves for the lag between the drive and the response to get the storage and loss moduli. I calibrated it against a clean air-water interface, whose surface modulus is effectively zero.</p>
+      </div></details>
+      
+      <details class="more"><summary>Design choices</summary><div>
+        <p>I drove the probe with a precise linear stage and stepper motors programmed in Python instead of the usual magnetic coils. The study it was built for used magnetic particles, and a coil would have disturbed them.</p>
+        <p>I sized the probe with simple beam theory, then checked the numbers in code for PEEK, plastic and brass tubing. I built from lab discards and machine-shop scrap first and bought parts last. I machined slots into the T-slot framing and epoxied parts in place. I also built its optics, microscopy, fluid and thermal subsystems and a Python ODE analysis pipeline. My code went into the lab's Python repository, which was thousands of lines and almost ten years old.</p>
+      </div></details>
+      <details class="more"><summary>The probe</summary><div>
+        <p>The probe was monofilament thinner than a hair, tied through brass filaments with a glass capillary between them. I made about 100 before one survived handling. I built them under a microscope I repaired from the discard pile and wired with LED lighting.</p>
+      </div></details>
+      <details class="more"><summary>Calibration</summary><div>
+        <p>My first calibration failed, and I traced it to moving air in the room disturbing the interface. I built an airflow shield from a T-slot cage wrapped in the plastic bags the lab's acrylic sheets came in, with flaps so the microscope could still slide through. It calibrated in week seven. The spring constant fit from the damped oscillation came out to 144.4 mN/m.</p>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(2)</span></summary><div>
+        <ul>
+          <li>Drove the probe with a stepper-driven linear stage instead of the usual magnetic coils, since a coil would disturb the magnetic tracer particles the study used.</li>
+          <li>Built an airflow shield from a T-slot cage and plastic sheeting after moving room air ruined the first calibration.</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#cubesat">Next, Rice CubeSat</a></nav></div>
+</div>
+<div class="view" id="cubesat" data-tab="work" data-title="Rice CubeSat">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Rice CubeSat (OwlSat)</p>
+      <p class="when">Hardware co-lead for electronics on a student 1U satellite. Houston, fall 2026 to now</p>
+      <h1>Electronics co-lead</h1>
+      <p class="lead">I co-lead the electronics for a student 1U satellite. I ran a review of the team's KiCad schematics, caught an antenna mismatch before the parts order and built tools that keep the team's tasks in one place.</p>
+    </div>
+    <figure><img loading="lazy" class="contain" src="img/cubesat-model.jpg" alt="The team's CAD model of the 1U satellite in my console, solar panels on each face"><figcaption>The team's CAD model of the satellite in my console, a still from the real screen recording.</figcaption></figure>
+  </div>
+  <dl class="facts" style="margin-top:32px">
+    <div><dt>75</dt><dd>candidate schematic problems flagged for the team to confirm</dd></div>
+    
+    <div><dt>50</dt><dd>open tasks pinned to the part of the satellite they belong to</dd></div>
+    
+  </dl>
+</section>
+
+<section class="wrap">
+  <h2>Hardware design</h2>
+  <div class="prose"><ul>
+    <li>I co-lead the satellite's electronics, and several flight boards are in design now.</li>
+  </ul></div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>3D mission console</h2>
+    <div class="prose"><p>I built a console that loads the team's 2023 fit-check CAD into a 3D scene in three.js and pins each of the team's 50 open tasks to the part of the satellite it belongs to.</p></div>
+    <figure class="wide"><video data-auto class="contain" poster="vid/cubesat-tracker-walkthrough.png" controls muted loop playsinline preload="metadata" aria-label="Screen recording of the 3D mission console for the Rice CubeSat team"><source src="vid/cubesat-tracker-walkthrough.mp4" type="video/mp4"></video><figcaption>3D mission console for the satellite team, a real screen recording.</figcaption></figure>
+    <div class="drops">
+      <details class="more"><summary>Schematic review</summary><div>
+        <figure><img loading="lazy" class="contain" src="img/cubesat-review.jpg" alt="Map of the satellite's KiCad schematic sheets with a 3.3 V rail shorted to ground flagged in red"><figcaption>My schematic review flagging a 3.3 V rail shorted to ground.</figcaption></figure>
+        <p>I ran a checking agent over the team's KiCad files and netlist. It flagged 75 candidate schematic problems. Two of them were a 3.3 V rail wired to ground on one sheet and two parts both named R9. Every flag goes to the team to confirm against their latest copy before anything changes.</p>
+        <p>That agent is separate from <a href="#yoteline">Yoteline</a>, my part checker. I then ran Yoteline's pin and footprint checks on the same schematics. I lead the electronics rework against NASA SSPs, derating guides and interface standards.</p>
+      </div></details>
+      <details class="more"><summary>The Discord bot and the chat archiver</summary><div>
+        <p>The team plans its work on Discord, so I built a bot that runs every new message through AI to decide whether to add a task or update an existing one. Anyone can still edit tasks by hand in the console.</p>
+        <p>Under the bot sits a chat archiver I wrote in Apps Script. A cron trigger runs it every 10 minutes, with a Windows scheduled task as the fallback. Each run takes a script lock so two runs never overlap, saves a cursor after every page so a rerun loses or doubles nothing, waits out rate limits and stops itself before the platform's 6-minute limit so the next run can pick up.</p>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(3)</span></summary><div>
+        <ul>
+          <li>Kept the schematic review agent separate from my part checker, then ran the part checker's pin and footprint checks on the same schematics.</li>
+          <li>Sent every flag to the team as a candidate to confirm, never as an automatic fix.</li>
+          <li>Built a 3D mission console that pins each open task to the part of the satellite it belongs to, with hand editing always available.</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#eclipse">Next, Rice Eclipse</a></nav></div>
+</div>
+<div class="view" id="eclipse" data-tab="work" data-title="Rice Eclipse">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Rice Eclipse</p>
+      <p class="when">Avionics for Active Flight Stabilization on a high-power rocket. Houston, fall 2024 to spring 2026</p>
+      <h1>A flight computer that steers a rocket with four canards</h1>
+      <p class="lead">I designed the custom RP2350A flight computer that runs a closed-loop controller, steering four servo-driven canards near the nose against any tilt. I picked the parts, drew the schematics, and routed and checked the board.</p>
+    </div>
+    <figure><img loading="lazy" src="img/eclipse-launch-site-prep.jpg" alt="Owen prepping rocket hardware at the launch site"><figcaption>Prepping rocket hardware at a Rice Eclipse launch.</figcaption></figure>
+  </div>
+  <dl class="facts" style="margin-top:32px">
+    <div><dt>30+</dt><dd>university flight computers benchmarked against their altitude error</dd></div>
+    
+    
+    <div><dt>1,150 m</dt><dd>predicted apogee at Mach 0.75 on an I280 motor</dd></div>
+  </dl>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>I was one of a small avionics team. We presented the design at a formal review in November 2025 and ran it on the stand and on a car-roof rig.</p>
+    </div>
+    <div class="strip c3">
+      <figure><img loading="lazy" class="contain" src="img/eclipse-board.jpg" alt="Render of the round flight computer board"><figcaption>The V2 board, a render. Servo headers along the top, sensors on the right, power on the left.</figcaption></figure>
+      <figure><img loading="lazy" src="img/eclipse-runway.jpg" alt="Test rig mounted on a car roof on a runway"><figcaption>Our car-roof rig on a runway. Driving it put real airflow on the canards without a launch.</figcaption></figure>
+      <figure><img loading="lazy" class="contain" src="img/eclipse-afs-placement.jpg" alt="Design review figure showing where the stabilization section sits in the rocket"><figcaption>From our design review. We placed the canards near the nose for the most turning force with the least drag.</figcaption></figure>
+    </div>
+    <div class="drops">
+      <details class="more"><summary>My part</summary><div>
+        <p>Before we chose parts, I benchmarked the flight computers flown by more than 30 university teams against their published altitude error. I led the comparison of barometers and IMUs and selected the components. I designed the schematics, routed traces and ran electrical checks.</p>
+        <p>Giving the microSD card its own SPI bus was my call. A card can hold its bus for many milliseconds while it finishes a write, and on the IMU's bus that would have stalled reads the control loop was waiting on.</p>
+      </div></details>
+      <details class="more"><summary>The flight computer, part by part</summary><div>
+        <p>I laid out a round board that drops into a 3 inch body tube. It carries no radio and no GPS, because the controller only needs the board's own rotation and the air around it.</p>
+        <div class="tscroll"><table>
+          <tr><th>Part</th><th>Job</th></tr>
+          <tr><td><span class="num">RP2350A</span> microcontroller</td><td>Runs the filter, the controller and the servo outputs. Two cores at 150 MHz, with hardware floating point.</td></tr>
+          <tr><td><span class="num">W25Q128JVS</span> 16 MB flash</td><td>Holds the program. The RP2350A has no internal flash.</td></tr>
+          <tr><td>12 MHz crystal</td><td>Clock reference for the processor and USB.</td></tr>
+          <tr><td><span class="num">ICM-42688-P</span> IMU</td><td>Gyroscope and accelerometer. Its rotation rates are the main input to the controller.</td></tr>
+          <tr><td><span class="num">MMC5983MA</span> magnetometer</td><td>A heading reference. A gyro drifts and can't hold heading alone.</td></tr>
+          <tr><td><span class="num">KX134</span> high-g accelerometer</td><td>Reads up to 64 g, so the boost phase does not saturate the main IMU's accelerometer.</td></tr>
+          <tr><td><span class="num">MS5611</span> barometer</td><td>Altitude. Used to detect apogee and to keep the system off near the rail.</td></tr>
+          <tr><td><span class="num">LM75B</span> temperature sensor</td><td>Board temperature, logged to explain sensor drift.</td></tr>
+          <tr><td><span class="num">INA226</span> with a 2 m&Omega; shunt</td><td>Battery voltage and current, so a brownout shows up in the log.</td></tr>
+          <tr><td>Four <span class="num">MCS1802</span> current sensors</td><td>One per servo. A stalled or jammed canard draws more current, which the processor can see.</td></tr>
+          <tr><td><span class="num">TPS2121</span> power mux</td><td>Picks the battery or USB to feed the 3.3 V rail, with no gap when one drops out.</td></tr>
+          <tr><td><span class="num">AP62150</span> buck converter</td><td>Steps the 2S battery down to 3.3 V in flight.</td></tr>
+          <tr><td><span class="num">AMS1117-3.3</span> regulator</td><td>Makes 3.3 V from USB on the bench, so the board runs without a battery.</td></tr>
+          <tr><td>microSD socket</td><td>Flight log, on its own SPI bus.</td></tr>
+          <tr><td>XT60, four servo headers, SWD</td><td>Battery in, canard servos out, and a debug port to load code.</td></tr>
+        </table></div>
+      </div></details>
+      <details class="more"><summary>How the parts talk</summary><div>
+        <p>I put the four motion sensors on one SPI bus, each with its own chip select, so the processor reads one at a time. I wired the IMU's data-ready line to the processor, so the loop reads each fresh sample instead of polling.</p>
+        <p>I gave the microSD card the second SPI bus. I put the temperature sensor and battery monitor on I2C, since they change slowly and the slower bus costs nothing. Each servo gets its own PWM pin, and each servo current sensor feeds its own analog input.</p>
+      </div></details>
+      <details class="more"><summary>Where the power goes</summary><div>
+        <p>I put the INA226 shunt right after the XT60, so every milliamp the board and servos draw is counted. From there the power splits. I fed the servos battery voltage directly, since they draw the most current and spike when they move. The buck converter makes 3.3 V for the logic.</p>
+        <p>For the bench I added a USB-fed linear regulator and a power mux that picks between the two 3.3 V sources. The team can load code and test sensors with no battery connected.</p>
+      </div></details>
+      <details class="more"><summary>The control loop</summary><div>
+        <p>Each cycle our loop reads the sensors, filters the data, computes the attitude error against a target of flying straight and moves the canards.</p>
+        <p>We put a Kalman filter on each gyro axis so sensor noise would not make the canards twitch. We chose a PD controller to turn the rate error into a desired angular acceleration. We left out the integral term, because the flight is short and an integral term can wind up and overshoot in that time.</p>
+        <p>We used Euler's rotation equations, with the rocket's inertia and the cross terms between axes, to turn that acceleration into the moment needed. We mapped the moment to four canard angles through M = qSE&delta;, where E is a 3 by 4 matrix for how much each canard turns each axis. With four canards and three axes E has no plain inverse, so we split the moment with a pseudo-inverse.</p>
+      </div></details>
+      <details class="more"><summary>Testing it before flight</summary><div>
+        <p>The team modeled the rocket in OpenRocket. It predicted a 1,150 m apogee and a top speed of Mach 0.75 on an I280 motor. We then ran the control code inside a RocketPy flight sim, with a scheduler stepping the sim in fixed time steps, passing the state to the controller and applying the canard angles it returned.</p>
+        <p>We put three safety rules around the loop. The system stays off until the rocket leaves the launch rail. It sweeps every canard through its full travel before flight, so a jammed servo is caught on the pad. It shuts off at apogee, when the airflow is too slow for the canards to work.</p>
+        <figure><img loading="lazy" class="contain" src="img/eclipse-rocketpy-sim.jpg" alt="RocketPy flight path plot from the design review"><figcaption>From our design review, a RocketPy flight path we used to test the controller in still air.</figcaption></figure>
+      </div></details>
+      <details class="more"><summary>Engineering decisions <span>(5)</span></summary><div>
+        <ul>
+          <li>Gave the microSD card its own SPI bus instead of sharing one with the IMU, so log writes can't stall IMU reads.</li>
+          <li>Benchmarked barometers and IMUs against flight computers from 30+ university teams before picking sensors.</li>
+          <li>Simulated the canard control loop in RocketPy with safety logic before trusting it in flight.</li>
+          <li>Gave each servo its own current sensor, so a jammed canard shows up as extra current before launch.</li>
+          <li>Left the integral term out of the PD loop. The flight is short, and integral windup could cause overshoot.</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#software">Next, Software and AI</a></nav></div>
+</div>
+<div class="view" id="software" data-tab="work" data-title="Software and AI">
+<section class="wrap phead">
+  <div class="g solo">
+    <div>
+      <p class="role">Software and AI</p>
+      <p class="when">2026</p>
+      <h1>Software and AI tools</h1>
+      <p class="lead">My own tools, plus two from my co-op shown on public data only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="litlab">
+  <div class="wrap">
+    <h2>LitLab, a literature review app</h2>
+    <div class="two">
+      <div class="prose">
+        <p>I built LitLab to learn a new field fast. It is an eleven-stage pipeline that runs on my PC and maps which papers a field builds on, so I know what to read myself.</p>
+        <p>On radiation effects in space memory it found 893 records, kept 135 in one citation graph and read 30 closely for about $1.63 a run. Its two AI screeners agreed at a kappa of 0.874.</p>
+      </div>
+      <figure><video data-auto data-sound class="contain" poster="vid/litlab-full-v1-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab running a literature review on radiation effects in space memory"><source src="vid/litlab-full-music-v1.mp4" type="video/mp4"></video><figcaption>LitLab on radiation effects in space memory, a real run.</figcaption></figure>
+    </div>
+    <div class="prose"><p>On a much wider run over radiation effects on space electronics, it pulled 34,157 papers from OpenAlex and kept 31,714. Of those, 22,765 link into one citation map with 150,147 citations between them. Clustering that map found 36 research communities, and coloring by lab shows how the 3,987 labs and institutions behind those papers cite each other.</p></div>
+    <figure class="wide"><video data-auto class="contain" poster="vid/litlab-groups.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab's citation map of 22,765 papers, grouped by research community and by lab"><source src="vid/litlab-groups.mp4" type="video/mp4"></video><figcaption>LitLab's citation map of 22,765 papers on radiation effects in space electronics, grouped by research community and by lab. A real run.</figcaption></figure>
+    <div class="drops">
+      <details class="more"><summary>How it works and how the screeners are checked</summary><div>
+        <p>One arXiv query on an earlier run matched 14,118 papers and said nothing about which ones mattered. LitLab splits a topic into query families, merges the records, screens them with two models and maps the citations between what survives. The output shows which questions people argue about, which groups cite each other and which papers everyone builds on. That map is fuzzy, so I use it to pick what to read and then read those papers myself.</p>
+        <p>I have the two screeners judge the same papers without seeing each other's calls, and I score how far they agree beyond chance with Cohen's kappa.</p>
+        <p>On an earlier run on frontier AI research, one typed topic became 24 queries across 12 families and pulled 2,692 records. The screeners kept 667 papers with 2,122 citation links between them, agreeing at 0.783. Every quote in the close-reading notes matched its source word for word, and a verify stage matched 25 of 25 paper identifiers in code. That run cost $2.05 at list price.</p>
+        <figure><img loading="lazy" class="contain" src="img/sw-litmap-graph.jpg" alt="Citation graph of papers colored by topic family"><figcaption>The citation graph from that run. Each dot is a paper and each color a topic family.</figcaption></figure>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mcp">
+  <div class="wrap">
+    <h2>Locked-down MCP servers for my own agents</h2>
+    <div class="prose"><p>My AI agents work on my CAD, messages and notes every day through MCP servers I rewrote so they can only do what the job needs. Hub, my own local server, gates all of it with spending caps and 50 of 50 tests passing.</p></div>
+    <div class="drops">
+      <details class="more"><summary>What I changed and how Hub gates it</summary><div>
+        <p>I wrote my own servers for WhatsApp, Fusion 360, email and Notion. The stock Fusion 360 bridge ran any Python it was handed, and the stock WhatsApp server had 27 tools, some of which could send, edit and delete messages.</p>
+        <ul>
+          <li>Fusion went to 9 allowed operations, with sandboxed export paths and an audit log. Arbitrary Python stays off unless I switch it on.</li>
+          <li>WhatsApp went from 27 to 20 tools. It lost send, edit, delete and group tools and gained a drafts-only tool. Every message it returns is wrapped as untrusted text, so a message can't steer the agent reading it.</li>
+          <li>Hub starts agent sessions under a named profile, denies anything not on that profile's list and reports it back. Spending is capped at $20 a day and $5 a session, with at most 4 sessions at once.</li>
+          <li>Hub listens on localhost only. Every call passes a token check, a per-minute rate limit and a kill switch, and leaves a JSON audit line.</li>
+        </ul>
+        <figure><img loading="lazy" class="contain" src="img/sw-agents-hub.jpg" alt="Hub limits file and test run output"><figcaption>Hub's limits file and test run. The spending caps are the real config values.</figcaption></figure>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="rad">
+  <div class="wrap">
+    <h2>Space weather tools from my co-op, on public data</h2>
+    <div class="prose"><p>Two Python tools I built at <a href="#aegis">Aegis</a> to back my <a href="#radiation">radiation research</a>. One models the station's radiation exposure, and one recorded 35 live space weather feeds for five weeks.</p></div>
+    <div class="drops">
+      <details class="more"><summary>ISS radiation tracker</summary><div>
+        <p>My model walks the ISS's public NASA position data minute by minute. For each minute it works out whether the station is inside the South Atlantic Anomaly or under the outer radiation belt horns, and flags when solar protons get past Earth's magnetic cutoff and reach the station.</p>
+        <p>Over 345 days it logged 4,138 anomaly passes, 4,711 horn passes and 21 solar proton access events. The station spends 8.19% of the day in the anomaly at solar maximum, about 118 minutes. The viewer lays the model over public NOAA GOES, GFZ Kp and OMNI2 data, with every series labeled by source.</p>
+        <figure><img loading="lazy" class="contain" src="img/saa-map-hero.jpg" alt="Map of proton flux with the ISS ground track over the South Atlantic Anomaly"><figcaption>Proton flux at station altitude from my AP8 run, with the ISS ground track.</figcaption></figure>
+      </div></details>
+      <details class="more" id="feeds"><summary>Space weather and ISS recorder</summary><div>
+        <p>NOAA's public space weather folder only ever shows right now, so I built a recorder that polled 35 public feeds from NOAA, NASA and CelesTrak, hashed each file it saved and wrote a manifest line for it. One scheduled job restarted it if it died, and another compacted the archive each night.</p>
+        <p>Across a five-week span it captured data on 27 of the 35 days. The nightly compaction ran 34 for 34 without a failure, checking every packed file's SHA-256 against the original and never deleting the originals. The first run took 32,448 files and 10.72 GB down to 59.3 MB. A read-only viewer redraws any past moment from the saved files only.</p>
+        <figure><img loading="lazy" class="contain" src="img/sw-feeds-after.jpg" alt="Viewer replaying proton and electron flux, Kp and Dst"><figcaption>The viewer replaying October 21 and 22. Gaps where the recorder was down stay blank.</figcaption></figure>
+      </div></details>
+    </div>
+  </div>
+</section>
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#radiation">Next, Radiation research</a></nav></div>
+</div>
+<div class="view" id="radiation" data-tab="work" data-title="Radiation research">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Radiation research</p>
+      <p class="when">Fall 2026. Two literature searches I ran while working on space-rated computing.</p>
+      <h1>Radiation effects on commercial memory and storage in low Earth orbit</h1>
+      <p class="lead">I found that in low Earth orbit the storage controller, not the memory cells, is what usually fails. It hangs, and only a full power cycle brings it back. So I designed the flight recorder to power-cycle each storage device, with an external watchdog and a fallback boot image.</p>
+    </div>
+    <figure><video data-auto data-sound class="contain" poster="vid/litlab-full-v1-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of LitLab running a literature review on radiation effects in space memory"><source src="vid/litlab-full-music-v1.mp4" type="video/mp4"></video><figcaption>LitLab running the literature review on radiation effects in space memory, a real run.</figcaption></figure>
+  </div>
+    <p class="muted small" style="margin-top:24px;max-width:72ch">Flux numbers on this page are modeled with AP8 and AE8, not measured. Figures from papers are as their authors reported them, and each links to its source below.</p>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>Our flight computers use commercial chips, and their makers don't publish radiation data for them. I ran two literature searches to piece together from scattered papers how their memory and storage fail in orbit and how often. What I found shaped the <a href="#recorder">black-box flight recorder</a>.</p>
+    </div>
+    <div class="drops">
+      <details class="more"><summary>The question I started from</summary><div>
+        <p>On a commercial Linux computer flying in low Earth orbit, the soldered eMMC kept working after the removable microSD cards had failed. Both hold NAND flash behind a small controller, so on radiation alone I expected them to fail at similar rates. I wanted to know whether radiation explained the difference, and what a board designer should do about it.</p>
+        <ul>
+          <li>The memory search asked how each kind of memory fails in orbit. It covered SRAM, DRAM, MRAM, FRAM, and SLC, MLC and TLC NAND flash, each against bit upsets, multi-bit upsets, functional interrupts, latch-up and total dose.</li>
+          <li>The COTS search asked who has radiation-tested commercial Linux boards and their storage, on boards like the BeagleBone and the i.MX family, what killed them, and what flight teams do to keep them alive.</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>What the literature says</summary><div>
+        <p>These are the findings from my review that shaped the recorder.</p>
+        <ul>
+          <li>Total dose is unlikely to decide it in low Earth orbit. DOSTEL dosimeters inside the station's Columbus module measured absorbed dose up to 286 &micro;Gy a day, about 10 rad a year<sup><a href="#rad-ref-1">1</a></sup>. Storage parts in ground tests failed at thousands of times that. A BeagleBone Black stopped at 17.9 krad when the SD card holding its operating system lost function<sup><a href="#rad-ref-2">2</a></sup>, microSD cards began failing near 40 krad<sup><a href="#rad-ref-3">3</a></sup> and industrial SSDs held between 7 and 55 krad<sup><a href="#rad-ref-4">4</a></sup>.</li>
+          <li>SLC flash holds more margin than MLC. In heavy-ion and proton tests of a 3D NAND part, SLC mode was far less sensitive to upsets than MLC, about ten times less near the threshold LET<sup><a href="#rad-ref-5">5</a></sup>.</li>
+          <li>Reboots have to be part of the test. In NASA Goddard's 2024 tests, one industrial SSD failed at 23 krad(Si) under continuous reads and writes but at 7 krad(Si) once power cycling was added. Another could not be powered back on after 30 krad(Si)<sup><a href="#rad-ref-4">4</a></sup>.</li>
+          <li>The controller is what kills managed storage. In a 2025 proton test of an NXP i.MX 8M Plus running Linux, about 90% of failures ran through the eMMC storage path. In the worst case an upset locked the eMMC controller busy, every driver reset timed out, and the authors classed it as needing a full power cycle<sup><a href="#rad-ref-6">6</a></sup>.</li>
+          <li>MRAM cells don't flip, but the CMOS around them fails. An Everspin 1 Mb toggle part showed no upsets or latch-up up to LET 68 MeV&middot;cm&sup2;/mg but had functional interrupts from LET 2.3<sup><a href="#rad-ref-7">7</a></sup>. A 64 Mb Everspin STT part latched up at LET 29 in a Thales Alenia Space test for ESA<sup><a href="#rad-ref-8">8</a></sup>.</li>
+          <li>I found no published radiation data for the eMMC parts or card controllers on common commercial boards like the BeagleBone.</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>What the research showed</summary><div>
+        <p>I found that bit-level effects in mature memories are well covered, because an array is easy to test. Functional interrupts are covered much less, even though they are the hangs and dropouts that come from a controller's state machines and firmware tables. A packaged SD card or eMMC mixes controller and flash responses. Almost no data separates the two in orbit, and none covers the parts on our boards.</p>
+        <p>Radiation alone didn't explain why our eMMC outlasted our SD cards, so I looked at power. I checked each power part against the temperatures it sees outside the space station. Heat from the electronics sharing the aluminum box keeps its temperature readings fairly steady, so I focused on the edge cases. One is the move from inside the station to outside, when the heaters are off. Another is when the station turns and fires its engines to raise its orbit, which can change which side of the box faces the sun. If a power part leaves its rated range, its rail can sag and take the flight computer down, so my recorder watches every rail.</p>
+        <p>A supply that sags or drops out is exactly what corrupts an SD card. The card's controller loses its internal mapping tables when power drops during a write, while eMMC has reliable-write features the Linux kernel uses. That is why I concluded the difference most likely comes from power quality and not from radiation.</p>
+      </div></details>
+      <details class="more"><summary>What I concluded</summary><div>
+        <p>I concluded that public lab data can't separate a soldered eMMC from an industrial SLC card on radiation alone. If anything, the cell physics favors the SLC card. The difference seen in orbit most likely comes from power quality, not radiation. SD cards corrupt their internal mapping tables when power drops mid-write. They sit in a spring socket. Card grade varies from lot to lot.</p>
+        <p>The biggest unknown I found is the controller's process node. An older, larger node needs more charge to upset and ignores low-energy protons, so a less dense eMMC controller could explain the result on its own. Nobody publishes those nodes.</p>
+        <p>Either way, recovery matters more than the raw error rate. The <a href="#recorder">flight recorder</a> spends much of its design on sensing, power cycling and watchdogs for this reason.</p>
+      </div></details>
+      <details class="more"><summary>What would settle it</summary><div>
+        <ul>
+          <li>Line up every storage failure in flight telemetry against the orbit. Failures in anomaly passes point to trapped protons, failures at high latitude to cosmic rays, and failures right after resets to power-loss corruption.</li>
+          <li>Cut power thousands of times mid-write on an eMMC and an industrial SLC card. That tests the most likely failure without a beam.</li>
+          <li>Decap one eMMC and one card controller and measure the node. A 6T SRAM cell is about 140 F&sup2;, so the node is roughly the square root of the measured cell area over 140.</li>
+          <li>Run a heavy-ion test with the controller die and the flash dies exposed separately, so each gets its own cross-section curve.</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>How I ran it</summary><div>
+        <p>I started with <a href="#litlab">LitLab</a>, my literature review pipeline. It searched the field, screened the results with two AI models and mapped the citations between papers, so I knew which ones to read. I read those papers myself before using any claim.</p>
+        <p>For the board-level question I also ran a sweep with teams of agents in three waves. The first gathered sources on parts, environment, test data and silicon structure. The second scored each storage option with a small failure-rate model and had one agent argue against the result. The third checked every claim against its source.</p>
+        <p>I ran the model on my own PC and checked that it reproduced the agents' numbers. An independent reviewer then checked the model and the citations, and I fixed what it found.</p>
+      </div></details>
+      <details class="more"><summary>The environment, in numbers</summary><div>
+        <p>I ran the AP8 and AE8 trapped-particle models along a 420 km, 51.6 degree orbit for one day at 10 second steps.</p>
+        <ul>
+          <li>8.2% of the day inside the anomaly at solar max, 118 minutes. 8.6% and 124 minutes at solar min.</li>
+          <li>A peak of 742 protons above 10 MeV per cm&sup2; per second on the track at solar max.</li>
+          <li>926 electrons above 1 MeV per cm&sup2; per second, averaged over the orbit at solar max.</li>
+          <li>Median flux on the track is zero for both protons and electrons. The dose arrives in short spikes.</li>
+        </ul>
+        <figure><img loading="lazy" class="contain" src="img/b_flux_vs_time_6h.jpg" alt="Modeled proton and electron flux along the orbit over six hours"><figcaption>The first six hours of modeled flux along the orbit, solar max. The first pass cuts the core of the anomaly and peaks near 290 protons per cm&sup2; per second for about 10 minutes.</figcaption></figure>
+        <p class="small muted">I computed these with IRBEM through SpacePy 0.7.0, with the IGRF field at epoch 2026-11-01 12:00 UT. I used AP8 and AE8, which are static 1960s and 1970s maps with only solar min and max states, so later models such as AP9 and AE9 could give numbers a factor of a few different at low Earth orbit.</p>
+      </div></details>
+      <details class="more" id="mram"><summary>MRAM in space, and how I planned to use it</summary><div>
+        <p>I designed the boot chain and a radiation experiment for a commercial Linux flight computer on an ISS payload, and gave MRAM three jobs on that board.</p>
+        <ul>
+          <li>Keep the fault log and the boot counter. The bootloader reads the counter and switches to a known-good image after too many failed boots.</li>
+          <li>Hold a small recovery image, so getting back to a working system doesn't depend on the storage most likely to fail.</li>
+          <li>Run an experiment. Banks of SPI MRAM and SRAM get written with known patterns and scrubbed on a schedule, and every upset and hang is logged to line up later against anomaly passes.</li>
+        </ul>
+        <p>I ruled out flash for the first two jobs because it wears out after about 100,000 writes and has to erase a whole block to change a byte. I ruled out SRAM because it loses everything when power drops. I also checked commercial FRAM, which shows several distinct error patterns from its support circuitry in heavy-ion tests<sup><a href="#rad-ref-10">10</a></sup>. I picked MRAM because it writes one byte at a time, keeps it without power and is rated for about 10<sup>13</sup> writes. Its bits are stored as magnets, so a heavy ion has no charge to drain from the cell, but the CMOS around each bit can still fail like any other chip.</p>
+        <h3 class="sub">Where it still fails</h3>
+        <ul>
+          <li>An Everspin 1 Mb toggle part showed no upsets and no latch-up up to LET 68 MeV&middot;cm&sup2;/mg, but had functional interrupts from LET 2.3, which is low<sup><a href="#rad-ref-7">7</a></sup>.</li>
+          <li>An Everspin 64 Mb STT part latched up from LET 29 in a Thales Alenia Space test for ESA<sup><a href="#rad-ref-8">8</a></sup>.</li>
+          <li>An Everspin 1 Mb SPI part, the MR25H10, began showing read errors at 40 krad(Si) in a cobalt-60 test<sup><a href="#rad-ref-9">9</a></sup>.</li>
+        </ul>
+        <p>From these results I concluded that commercial MRAM on that board still needed a current limit that power-cycles it on latch-up, a reset path to clear hangs, error correction and scrubbing above the part, and a test of the actual lot before flight. I also found that stray magnetic fields from magnetorquers and relays can corrupt it while writing, and that Linux treats it as raw memory through the EEPROM driver, so the boot counter and log formats have to be laid out by hand.</p>
+        
+      </div></details>
+    </div>
+      <h3 class="sub" style="margin-top:28px">Sources</h3>
+    <ol class="small" style="max-width:80ch">
+      <li id="rad-ref-1">T. Berger et al. (2017). DOSIS &amp; DOSIS 3D, radiation measurements with the DOSTEL instruments onboard the Columbus Laboratory of the ISS in the years 2009 to 2016. Journal of Space Weather and Space Climate 7, A8. <a href="https://doi.org/10.1051/swsc/2017005">doi.org/10.1051/swsc/2017005</a></li>
+      <li id="rad-ref-2">C. J. Kief (2015). Commercial Parts Radiation Testing. COSMIAC, University of New Mexico, for the Air Force Research Laboratory. <a href="https://apps.dtic.mil/sti/pdfs/ADA616531.pdf">apps.dtic.mil/sti/pdfs/ADA616531.pdf</a></li>
+      <li id="rad-ref-3">A. Duhoon, J. R. Dennison, J. Lee, S. Takemori and T. Yatabe (2021). Total Ionizing Dose Tolerance of Micro-SD Cards for Small Satellite Missions. Small Satellite Conference. <a href="https://digitalcommons.usu.edu/smallsat/2021/all2021/261">digitalcommons.usu.edu/smallsat/2021/all2021/261</a></li>
+      <li id="rad-ref-4">NASA Goddard Space Flight Center, NEPP (2024). Proton, heavy-ion and total dose testing of commercial solid-state drives. NTRS 20240008528. <a href="https://ntrs.nasa.gov/api/citations/20240008528/downloads/Poster_RevForSTRIVES_070324_2.pdf">ntrs.nasa.gov/api/citations/20240008528/downloads/Poster_RevForSTRIVES_070324_2.pdf</a></li>
+      <li id="rad-ref-5">D. Chen, E. Wilcox, R. Ladbury et al. (2017). Heavy Ion and Proton-induced Single Event Upset Characteristics of a 3D NAND Flash Memory. IEEE Transactions on Nuclear Science. <a href="https://ntrs.nasa.gov/api/citations/20180000792/downloads/20180000792.pdf">ntrs.nasa.gov/api/citations/20180000792/downloads/20180000792.pdf</a></li>
+      <li id="rad-ref-6">S. Memon, R. Graczyk, T. Rajkowski et al. (2025). Where Linux Breaks Under Radiation, a Cross-Architecture Kernel-Level Characterization of Proton-Induced Failures in COTS SoCs. arXiv 2503.03722. <a href="https://arxiv.org/abs/2503.03722">arxiv.org/abs/2503.03722</a></li>
+      <li id="rad-ref-7">P. C. Adell, S. Moro, L. Gouyet, C. Chatry and B. Vermeire (2017). Single Event Effect Assessment of a 1-Mbit Commercial Magneto-resistive Random Access Memory. <a href="https://research.facebook.com/file/252228560236006/w-29_adell_final.pdf">research.facebook.com/file/252228560236006/w-29_adell_final.pdf</a></li>
+      <li id="rad-ref-8">Thales Alenia Space, Alter Technology and TRAD (2024). Evaluation of Spin-transfer Torque DDR MRAM in Space Environment, ESA contract 4000135378, executive summary. <a href="https://nebula.esa.int/sites/default/files/2024-10/C4000135378ExS.pdf">nebula.esa.int/sites/default/files/2024-10/C4000135378ExS.pdf</a></li>
+      <li id="rad-ref-9">Total Ionizing Dose and Synergistic Effect of Magnetoresistive Random Access Memory (2016). arXiv 1610.01285. <a href="https://arxiv.org/abs/1610.01285">arxiv.org/abs/1610.01285</a></li>
+      <li id="rad-ref-10">A. Bosser et al. (2018). Single-Event Effects in the Peripheral Circuitry of a Commercial Ferroelectric Random-Access Memory. IEEE Transactions on Nuclear Science 65(8). <a href="https://doi.org/10.1109/TNS.2018.2797543">doi.org/10.1109/TNS.2018.2797543</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="reading">
+  <div class="wrap">
+    <h2>Papers to read</h2>
+    <div class="prose">
+      <p>I found these with <a href="#litlab">LitLab</a>, my literature review app. For space memory radiation effects it ranked 12,661 records by how the field cites them, and every cited identifier was checked against its DOI. These twelve are where I would start.</p>
+    </div>
+    <div class="drops">
+      <details class="more"><summary>How one particle upsets a chip <span>(4)</span></summary><div><ul>
+        <li>P. E. Dodd and L. W. Massengill (2003). <a href="https://doi.org/10.1109/tns.2003.813129">Basic mechanisms and modeling of single-event upset in digital microelectronics</a>. IEEE Transactions on Nuclear Science.</li>
+        <li>D. Binder, E. C. Smith and A. B. Holman (1975). <a href="https://doi.org/10.1109/tns.1975.4328188">Satellite anomalies from galactic cosmic rays</a>. IEEE Transactions on Nuclear Science.</li>
+        <li>A. J. Tylka et al. (1997). <a href="https://doi.org/10.1109/23.659030">CREME96, a revision of the Cosmic Ray Effects on Micro-Electronics code</a>. IEEE Transactions on Nuclear Science.</li>
+        <li>L. Artola et al. (2011). <a href="https://doi.org/10.1109/tns.2011.2172220">In-flight SEU/MCU sensitivity of commercial nanometric SRAMs, operational estimations</a>. IEEE Transactions on Nuclear Science.</li>
+      </ul></div></details>
+      <details class="more"><summary>Latch-up in commercial parts <span>(3)</span></summary><div><ul>
+        <li>J. R. Schwank et al. (2006). <a href="https://doi.org/10.1109/tns.2006.884059">Effects of angle of incidence on proton and neutron-induced single-event latchup</a>. IEEE Transactions on Nuclear Science.</li>
+        <li>S. Vartanian et al. (2020). <a href="https://doi.org/10.1109/redw51883.2020.9325824">Single event latchup results for COTS devices used on SmallSat missions</a>. IEEE Radiation Effects Data Workshop.</li>
+        <li>S. M. Guertin, M. Amrbar and S. Vartanian (2015). <a href="https://doi.org/10.1109/redw.2015.7336730">Radiation test results for common CubeSat microcontrollers and microprocessors</a>. IEEE Radiation Effects Data Workshop.</li>
+      </ul></div></details>
+      <details class="more"><summary>Flash storage and its controller <span>(5)</span></summary><div><ul>
+        <li>S. Gerardin, M. Bagatin, A. Paccagnella et al. (2013). <a href="https://doi.org/10.1109/tns.2013.2254497">Radiation effects in flash memories</a>. IEEE Transactions on Nuclear Science.</li>
+        <li>F. Irom and D. N. Nguyen (2007). <a href="https://doi.org/10.1109/tns.2007.909984">Single event effect characterization of high density commercial NAND and NOR nonvolatile flash memories</a>. IEEE Transactions on Nuclear Science.</li>
+        <li>E. P. Wilcox, M. B. Joplin and M. D. Berg (2023). <a href="https://doi.org/10.1109/redw61050.2023.10265834">Single-event effects response of 96- and 176-layer 3D NAND flash memories</a>. IEEE Radiation Effects Data Workshop.</li>
+        <li>M. Henkel et al. (2024). <a href="https://doi.org/10.1109/aero58975.2024.10521125">Mitigating and recovering from radiation induced faults in non-hardened spacecraft flash memory</a>. IEEE Aerospace Conference.</li>
+        <li>M. Bagatin, S. Gerardin, A. Paccagnella et al. (2018). <a href="https://doi.org/10.1109/tns.2018.2878911">Total ionizing dose effects in 3-D NAND flash memories</a>. IEEE Transactions on Nuclear Science.</li>
+      </ul></div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#recorder">Next, Black-box flight recorder</a></nav></div>
+</div>
+<div class="view" id="research" data-tab="research" data-title="Research">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">Research</p>
+      <p class="when">Lone Star College, Penn State, Rice and Aegis Aerospace. 2023 to now</p>
+      <h1>Research</h1>
+      <p class="lead">Radiation effects and flight computer reliability at Aegis Aerospace, a NASA TechLeap sensor proposal, FPGA clock synchronization at Rice, an interfacial shear rheometer at Penn State and honors research at Lone Star College.</p>
+    </div>
+    <figure><img loading="lazy" src="img/psu-owen-at-rheometer.jpg" alt="Owen in a lab coat at the interfacial shear rheometer he built"><figcaption>At the interfacial shear rheometer I built in the Keim Lab at Penn State.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="drops">
+      <details class="more"><summary>SD card and eMMC failures on orbit</summary><div>
+        <p>On our Linux flight computers outside the space station, the soldered eMMC kept working after the removable microSD cards failed. I first suspected radiation upsets in the card controller, since both parts hold NAND flash behind a small controller.</p>
+        <p>My research didn't support radiation as the main cause. At station altitude the yearly dose is far below where storage parts fail in ground tests, and the cell physics favors a good SLC card over the eMMC. The more likely cause is power quality. An SD card corrupts its internal mapping tables when its supply sags or drops during a write, while eMMC has reliable-write features the Linux kernel uses. The card's spring socket can also lose contact.</p>
+        <p>That set the <a href="#recorder">flight recorder</a> design. The board monitors its own supply, power-cycles each storage device on its own and boots from a known-good image. The test I proposed to confirm the cause is cutting power thousands of times during writes on an eMMC and an industrial SLC card. The full review is on the <a href="#radiation">radiation research page</a>.</p>
+        <figure><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt="Blurred 3D view of the auto-routed recorder board"><figcaption>The flight recorder board, auto-routed. Blurred and representational only.</figcaption></figure>
+      </div></details>
+      <details class="more"><summary>16 nm versus 45 nm</summary><div>
+        <p>The flight computers flying today use a 45 nm processor. I built the recorder around a 16 nm FinFET processor and worked through whether the smaller node raised the upset risk.</p>
+        <p>I found <a href="https://static.asminternational.org/EDFA/201605/files/assets/basic-html/page-21.html">published SRAM data</a> showing about an order of magnitude fewer soft errors on FinFET SRAM than on planar SRAM at the same node, because the charge a particle can deposit in a FinFET drops faster than the charge a bit needs to hold its state. FinFETs are also less prone to latch-up.</p>
+        <p>I also found that very small nodes can be <a href="https://www.osti.gov/pages/servlets/purl/1238670">upset directly by low-energy protons</a>, and that no FinFET SRAM data from low Earth orbit has been published. So I kept error correction, scrubbing and a latch-up limit on every rail of the recorder regardless of node.</p>
+      </div></details>
+      <details class="more"><summary>Upset rate estimation with CREME96</summary><div>
+        <p>I planned an upset rate estimate in CREME96, which needs the particle environment along the orbit and each part's cross-section curve.</p>
+        <p>For the environment I ran the AP8 and AE8 trapped-particle models along the station's orbit at 10-second steps. The station spends about 118 minutes a day in the South Atlantic Anomaly at solar max. For the parts I planned a beam test at the Texas A&amp;M cyclotron, with each candidate card's upsets fit to a Weibull curve and fed into a CREME96 rate. My plan included a tantalum spot shield around a single card, which saves far more mass than thickening the whole enclosure.</p>
+        <div class="strip c2"><figure><img loading="lazy" class="contain" src="img/saa-map-hero.jpg" alt="Map of proton flux above 10 MeV at 420 km with the ISS ground track"><figcaption>Proton flux above 10 MeV at 420 km from my AP8 run, with the ISS ground track. The bright patch is the South Atlantic Anomaly.</figcaption></figure><figure><img loading="lazy" class="contain" src="img/b_flux_vs_time_6h.jpg" alt="Modeled proton and electron flux along the orbit over six hours"><figcaption>Six hours of modeled proton and electron flux along the station's orbit.</figcaption></figure></div>
+      </div></details>
+      <details class="more"><summary>MiniPIX K09 particle detector for MISSE</summary><div>
+        <p>Texas A&amp;M's aerospace medicine group gave Aegis a MiniPIX SPACE detector, unit K09, to fly on a MISSE mission outside the station, and I pushed its integration forward.</p>
+        <p>Flown next to the flight computers, it measures the energy each particle deposits, so each upset and hang can be lined up against measured particle data instead of the AP8 and AE8 models alone.</p>
+      </div></details>
+      <details class="more"><summary>Radiation effects I design around</summary><div>
+        <ul>
+          <li>I use error correction and scheduled scrubbing to fix single-event and multi-bit upsets before a second flip lands in the same word.</li>
+          <li>For functional interrupts that hang a controller or a whole processor, I add an external watchdog and a power switch on each device, so it comes back without help from the ground.</li>
+          <li>For latch-up, which can burn a chip within milliseconds, I give each rail two layers of protection, a fast eFuse that trips on current and a supervisor that cycles power.</li>
+          <li>For total ionizing dose, I derate parts and check the yearly dose instead of buying rad-hard parts, since in low Earth orbit behind normal shielding it rarely limits part life.</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>NASA TechLeap density sensor</summary><div>
+        <p>For NASA's Orbital Clarity Challenge, which asked for low-cost sensors that measure thermospheric density from any commercial satellite, I compared how each existing instrument measures density, including mass spectrometers, ionization gauges, solid-state oxygen sensors and MEMS accelerometers, and built the plan around a commercial ionization gauge with a ram antechamber.</p>
+        <p>I emailed 9 researchers who had flown these instruments, at universities, NASA Goddard and two research institutes, and talked through the design with 3 of them. A call with the Goddard team behind a miniature mass spectrometer confirmed it cost too much to fly across a fleet. Details are in the <a href="#techleap">TechLeap write-up</a>.</p>
+      </div></details>
+      <details class="more"><summary>Literature reviews and outreach</summary><div>
+        <p>For the radiation and TechLeap work I ran literature reviews with <a href="#litlab">LitLab</a>, the review pipeline I built. It searches a topic, screens the results with two AI models and maps the citations between papers. On space memory radiation effects it ranked 12,661 records. I used the map to choose papers and read those papers myself before using any claim.</p>
+        <p>I also built a list of university labs that beam-test memory chips and drafted outreach offering to fly their parts on an ISS payload and send them the orbit data.</p>
+        <figure><img loading="lazy" class="contain" src="img/sw-litmap-graph.jpg" alt="Citation graph of papers colored by topic family"><figcaption>A LitLab citation graph. Each dot is a paper and each color a topic family.</figcaption></figure>
+      </div></details>
+      <details class="more"><summary>FPGA clock synchronization at Rice</summary><div>
+        <p>In spring 2026 I worked in Dr. Rahman Doost-Mohammady's wireless lab at Rice on clock synchronization across RFSoC 4x2 boards. Each board's LMK04828 clock chip locks to its own 10 MHz oscillator by default, so I worked out the configuration that locks it to a shared external reference on CLK_IN0, falls back to the onboard clock if that reference drops and enables the SYSREF outputs that align the converters across boards.</p>
+      </div></details>
+      <details class="more"><summary>Interfacial shear rheometer at Penn State</summary><div>
+        <p>Through an NSF REU in the Keim Lab in summer 2024 I designed and built an interfacial shear rheometer in ten weeks for under $600 of a $4K budget. It drives a probe at a fluid interface with a stepper-driven linear stage and tracks particles through a microscope, and Python solves for the storage and loss moduli. The results went into the lab's NSF grant proposal, and my poster placed 2nd of 300+ at the APS Global Physics Summit. <a href="#pennstate">Full write-up</a>.</p>
+        <div class="strip c3"><figure><img loading="lazy" src="img/psu-probe-hand-built.jpg" alt="A hand-built glass probe over the rheometer frame"><figcaption>Tying a probe through brass tubing by hand.</figcaption></figure><figure><img loading="lazy" class="contain" src="img/psu-decay-fit.jpg" alt="Plot of a damped oscillation fitted for calibration"><figcaption>Calibration data, a damped oscillation fit.</figcaption></figure><figure><img loading="lazy" src="img/psu-poster-owen-blur.jpg" alt="Owen beside his research poster"><figcaption>With my poster at APS in Anaheim, March 2025.</figcaption></figure></div>
+      </div></details>
+      <details class="more"><summary>Lone Star College</summary><div>
+        <p>I wrote two honors research papers, one on smoke taint and one on fractal antennas, and built an Arduino rig that logged a lithium-ion cell's charge, current and temperature across temperatures. I was also deputy lead and CTO of a <a href="#mittic">NASA MITTIC national finalist team</a>.</p>
+        <figure><img loading="lazy" src="img/mittic-team.jpg" alt="Owen with his Lone Star College team at Johnson Space Center"><figcaption>Our MITTIC team at Johnson Space Center.</figcaption></figure>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav class="pager" aria-label="More research"><a href="#radiation">Radiation research in depth</a><a href="#recorder">The flight recorder</a></nav></div>
+</div>
+<div class="view" id="about" data-tab="about" data-title="About">
+<section class="wrap phead">
+  <div class="g">
+    <div>
+      <p class="role">About</p>
+      <p class="when">Rice ECE, class of 2028. Houston, Texas</p>
+      <h1>About</h1>
+      <p class="lead">I study electrical and computer engineering at Rice. Before Rice I earned an A.S. at Lone Star College.</p>
+    </div>
+    <figure><img loading="lazy" src="img/psu-poster-owen-blur.jpg" alt="Owen beside his research poster"><figcaption>My Penn State rheometer poster at the APS Global Physics Summit. It placed 2nd of more than 300.</figcaption></figure>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    <div class="prose">
+      <p>At Lone Star I moved into the Honors College, finished my A.S. magna cum laude with a 3.9 GPA and joined Phi Theta Kappa. I left the Honors College as a mentor in its leadership program. My team reached the <a href="#mittic">NASA MITTIC national finals</a>, and I transferred to Rice on a full scholarship.</p>
+      <p>At Rice I study for a B.S. in Electrical and Computer Engineering with a 3.5 GPA, graduating May 2028. I'm a Berwind Scholar, a Loewenstern Fellow, a Moody International Changemaker and a Moody Global Fellow.</p>
+      <p>In spring 2026 I was Site Leader for ten Rice students on a 14-day Moody Global Fellows trip to Costa Rica, and I was responsible for their safety. When our booked transport fell through on a four-wheel-drive route, I found and vetted a replacement.</p>
+      <p>I work on data engineering and AI, mainly research agents and the servers my own agents run through. I also design circuit boards for spacecraft.</p>
+      <p>I'm a U.S. citizen and an ITAR U.S. person. I speak English and working Spanish, most of it learned on the job in Mexico City from contractors and parts vendors.</p>
+    </div>
+    <div class="drops">
+      <details class="more"><summary>Timeline</summary><div><dl class="rows">
+        <div><dt>Fall 2023</dt><dd><a href="#mittic">NASA MITTIC national finalist</a>, deputy lead and CTO of Team Cygnus</dd></div>
+        <div><dt>Summer 2024</dt><dd><a href="#pennstate">NSF REU at Penn State</a>, building a novel shear rheometer</dd></div>
+        <div><dt>Fall 2024 to spring 2026</dt><dd><a href="#eclipse">Rice Eclipse avionics</a></dd></div>
+        <div><dt>March 2025</dt><dd><a href="#poster">Placed 2nd of 300+ at the APS Global Physics Summit</a></dd></div>
+        <div><dt>May 2025</dt><dd>Moody Global Fellow in Costa Rica</dd></div>
+        <div><dt>Summer 2025</dt><dd><a href="#ensign">Ensign Energy</a>, operations intern, drilling</dd></div>
+        <div><dt>May 2026</dt><dd>Site Leader for ten Rice students in Costa Rica</dd></div>
+        <div><dt>Summer 2026</dt><dd><a href="#isla">Isla Urbana</a>, Embedded Integration Engineer, Mexico City</dd></div>
+        <div><dt>Fall 2026</dt><dd><a href="#aegis">Aegis Aerospace</a>, electrical engineering co-op</dd></div>
+        <div><dt>Fall 2026 to now</dt><dd><a href="#cubesat">Rice CubeSat</a>, hardware co-lead for electronics</dd></div>
+        <div><dt>May 2028</dt><dd>B.S. Electrical and Computer Engineering, Rice University</dd></div>
+      </dl></div></details>
+      <details class="more" id="outside"><summary>Outside of work, a rocket and a 1994 Thunderbird</summary><div>
+        <p>I built my own Level 1 high-power rocket. I'm also mapping and digitizing the engine computer on my 1994 Thunderbird, and I've repaired its dash flex circuit by soldering and fixed its cooling system.</p>
+        <div class="strip c2"><figure><img loading="lazy" src="img/eclipse-lab-owen.jpg" alt="Owen in a respirator building a rocket airframe"><figcaption>Building my rocket's airframe.</figcaption></figure><figure><img loading="lazy" src="img/hob-car.jpg" alt="White 1994 Ford Thunderbird on red dirt"><figcaption>The 1994 Thunderbird.</figcaption></figure></div>
+      </div></details>
+      <details class="more" id="privacy"><summary>Privacy</summary><div>
+        <p>This site counts visits with PostHog, a product analytics service, on its United States servers. It records which pages and tabs are opened, which links are clicked, the page a visitor came from and a rough location worked out from the internet address. Nothing typed is recorded, sessions are not recorded and nothing is sold or shared for advertising. I use it only to see how the portfolio is read.</p>
+        <p>In the European Union, the wider EEA and Switzerland, nothing is counted until you choose. Accept counts your visit with a cookie. Decline still counts your visit, but only anonymously, with no cookies or stored data, through a code on PostHog's servers that changes every day. Elsewhere, including the United States and the United Kingdom, visits are counted with a cookie from the start, and you can opt out at any time. If your browser sends Global Privacy Control or Do Not Track, your visit is counted only anonymously, with no cookies.</p>
+        <p>Opting out or choosing Stop counting in Privacy choices removes the PostHog cookie and stored data from your browser and turns counting off completely. To ask about or delete data from a past visit, email <a href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a>.</p>
+        <p><button type="button" class="share pchoices" onclick="window.pfPrivacy&&window.pfPrivacy()">Privacy choices</button></p>
+      </div></details>
+      <details class="more"><summary>In the news</summary><div><ul>
+        <li>Rice News, October 27, 2026. <a href="https://news.rice.edu/news/2026/moody-international-changemakers-program-aims-solve-global-crises-beyond-classroom">Moody International Changemakers program aims to solve global crises beyond the classroom</a>, on the program that sent me to Isla Urbana.</li>
+        <li>Rice Take Flight, April 1, 2025. <a href="https://takeflightscholars.rice.edu/stories/take-flight-alumnus-wins-research-award">Take Flight alumnus wins research award</a>, on my Penn State rheometer research and the APS award.</li>
+      </ul></div></details>
+    </div>
+  </div>
+</section>
+<section class="wrap phead" style="padding-top:8px">
+  <div class="g solo">
+    <div>
+      <h2>Education</h2>
+          </div>
+  </div>
+  <dl class="rows" style="margin-top:28px">
+    <div><dt>Rice University</dt><dd><b>B.S. in Electrical and Computer Engineering</b>, expected May 2028. GPA 3.5. Moody International Changemaker and Loewenstern Fellow, Moody Global Fellow, Berwind Scholar. Houston, Texas.</dd></div>
+    <div><dt>Lone Star College</dt><dd><b>Associate of Science</b>, May 2024. GPA 3.9, magna cum laude, Honors College, Phi Theta Kappa. NASA MITTIC national finalist as deputy lead and CTO. Houston, Texas.</dd></div>
+    <div><dt>Penn State</dt><dd><b>NSF REU researcher</b> in the Keim Lab, summer 2024. Took 2nd of 300+ presenters at the APS Global Physics Summit. <a href="#pennstate">The rheometer I built</a>.</dd></div>
+  </dl>
+</section>
+
+<section class="band alt" id="coursework">
+  <div class="wrap">
+    <h2>Rice coursework</h2>
+    <p class="muted" style="margin:0 0 8px">The 14 engineering and computing courses on my Rice transcript.</p>
+    <div class="drops" style="margin-top:12px">
+      <details class="more"><summary>Circuits and devices <span>(5)</span></summary><div><dl class="rows">
+        <div><dt>ELEC 240</dt><dd>Fundamentals of Electrical Engineering I Lab. Electronic measurement techniques in a weekly lab.</dd></div>
+        <div><dt>ELEC 244</dt><dd>Analog Circuits Lab. Breadboarding and scope debugging of RLC, diode, transistor, op-amp and comparator circuits, PWM, motors and feedback control.</dd></div>
+        <div><dt>ELEC 261</dt><dd>Introduction to Physical Electronics I. Semiconductor physics, pn junctions, MOS capacitors, MOSFETs and BJTs.</dd></div>
+        <div><dt>ELEC 263</dt><dd>Physical Electronics Lab. Characterizing diodes, transistors and solar cells, and measuring transmission lines and antenna radiation.</dd></div>
+        <div><dt>ELEC 305</dt><dd>Introduction to Physical Electronics II. Transistors and ICs in real systems, EM propagation and transmission lines.</dd></div>
+      </dl></div></details>
+      <details class="more"><summary>Signals and waves <span>(3)</span></summary><div><dl class="rows">
+        <div><dt>ELEC 241</dt><dd>Fundamentals of Electrical Engineering I. Signals in time and frequency, sampling, information theory, digital communication and error-correcting codes.</dd></div>
+        <div><dt>ELEC 242</dt><dd>Signals, Systems and Transforms. LTI systems, convolution, Fourier series and transforms, aliasing, and Laplace poles, zeros and stability.</dd></div>
+        <div><dt>ELEC 262</dt><dd>Introduction to Waves and Photonics. Electromagnetic waves in dielectrics, optical fiber, lasers, nonlinear and Fourier optics.</dd></div>
+      </dl></div></details>
+      <details class="more"><summary>Digital and computing <span>(4)</span></summary><div><dl class="rows">
+        <div><dt>ELEC 220</dt><dd>Fundamentals of Computer Engineering. Transistors and logic up through state machines, instruction sets, interrupts, I/O and assembly.</dd></div>
+        <div><dt>ELEC 326</dt><dd>Digital Logic Design. Combinational and sequential circuits, registers, arithmetic circuits and Verilog.</dd></div>
+        <div><dt>ELEC 378</dt><dd>Machine Learning, Concepts and Techniques. Machine learning from the linear algebra up to working implementations.</dd></div>
+        <div><dt>COMP 140</dt><dd>Computational Thinking. Computational problem solving in Python.</dd></div>
+      </dl></div></details>
+      <details class="more"><summary>Design and team projects <span>(2)</span></summary><div><dl class="rows">
+        <div><dt>ENGI 120</dt><dd>Introduction to Engineering Design. The engineering design process, applied to community problems, built in the Oshman Engineering Design Kitchen.</dd></div>
+        <div><dt>ELEC 491</dt><dd>Vertically Integrated Projects, Rice Electric Vehicle.</dd></div>
+      </dl></div></details>
+      <details class="more"><summary>Projects from Rice classes and clubs</summary><div>
+        <ul>
+          <li>Configuring the LMK04828 clock on an RFSoC 4x2 to sync boards from an external reference, with failover.</li>
+          <li>Wrote and debugged a 16-bit ALU in Verilog with carry and borrow, logic ops and shifts, simulated in Icarus.</li>
+          <li>Schematic and PCB layout for a BeagleBone valve controller board.</li>
+          <li>Built an op-amp and BJT voltage regulator and compared it with an LM7805, tested an LED and photodiode link from 10 kHz to 1 MHz, and characterized solar cells.</li>
+          <li>Built a CAN telemetry link between the Rice EV race and chase vehicles, with safety interlocks, and rewired a Rice Wind turbine generator.</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mittic">
+  <div class="wrap two">
+    <div class="prose">
+      <h2>Before Rice, a NASA MITTIC national finalist</h2>
+      <p class="when">Deputy lead and CTO, Team Cygnus. Fall 2023, at Lone Star College</p>
+      <p>For NASA's MUREP Innovation and Tech Transfer Idea Competition, our six-student team was picked from 1,000+ applicants to build the business case for NASA Glenn's Shape Memory Alloy Rock Splitter.</p>
+      <p>The splitter cracks rock without making dust, so I asked where else dust is the problem and landed on deep-sea mining, where sediment plumes were a key objection. Around our internal deadline I took over as deputy lead and ran the team day to day while our team lead handled submissions. We wrote a technical paper and a financial case, and I produced the pitch video. I built a concept model in Fusion 360 that shows how the splitter works.</p>
+      <p>We pitched to NASA judges at Johnson Space Center, and I led the Q&amp;A.</p>
+    </div>
+    <figure><img loading="lazy" src="img/mittic-team.jpg" alt="Owen with his Lone Star College team in front of a NASA capsule mockup at Johnson Space Center"><figcaption>Our team at Johnson Space Center.</figcaption></figure>
+  </div>
+  <div class="wrap">
+    <div class="drops">
+      <details class="more"><summary>Other work at Lone Star College</summary><div>
+        <ul>
+          <li>Two honors research papers, on smoke taint and on fractal antennas.</li>
+          <li>An Arduino rig logging a Li-ion cell's charge, current and temperature across temperatures.</li>
+          <li>Wrote a NASA L'SPACE NPWEE mission proposal and co-chaired the panel that scored other teams' proposals.</li>
+          <li>As Secretary of the ASME Engineering Club at Lone Star College-CyFair I ran a March 2024 engineering conference, and NASA employees judged its robotics competition.</li>
+          <li>NASA Lunabotics and the Robotics Club.</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+</section>
+<section class="wrap phead" id="skills" style="padding-bottom:16px">
+  <h2>Skills</h2>
+  <p class="lead">Each row links to the work where I used it.</p>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    <dl class="rows">
+      <div><dt>Hardware design</dt><dd>Schematic capture and PCB layout in Altium and KiCad, SPICE simulation, power distribution and protection, power quality, hardware watchdogs, analog signal conditioning, NASA-standard derating, FMEA, radiation effects on memory, Fusion 360 CAD. <span class="small">Used on the <a href="#recorder">flight recorder</a>, <a href="#isla">Isla Urbana</a>, <a href="#eclipse">Rice Eclipse</a> and <a href="#radiation">radiation research</a>.</span></dd></div>
+      <div><dt>Embedded</dt><dd>C and C++ firmware for 16-bit and ARM Cortex-M microcontrollers, embedded Linux on ARM Cortex-A from bootloader and device tree to kernel, board bring-up, register-level debug over JTAG and SWD, hardware and firmware reverse engineering. <span class="small">Used at <a href="#aegis">Aegis</a> and <a href="#isla">Isla Urbana</a>.</span></dd></div>
+      <div><dt>Interfaces</dt><dd>UART, SPI, I2C, CAN, RS-422/485, MIL-STD-1553, USB, SATA, Ethernet, telemetry and commanding, NASA SSPs and ISS ICDs. <span class="small">Used on the <a href="#recorder">flight recorder</a>, <a href="#eclipse">Rice Eclipse</a> and <a href="#cubesat">Rice CubeSat</a>.</span></dd></div>
+      <div><dt>Test, build and quality</dt><dd>Bench test and fault isolation with oscilloscope and DMM, data acquisition and logging, test fixtures, vibration and EMI/EMC test, thermal modeling, soldering and rework, harness design and fabrication, conformal coating, AS9100 procedures (TPS, ECO, MIP, NCR). <span class="small">Used at <a href="#aegis">Aegis</a> and <a href="#pennstate">Penn State</a>.</span></dd></div>
+      <div><dt>Software and AI</dt><dd>Python (pandas, pytest), SQL and SQLite, MATLAB, time-series telemetry data, Git and CI, Bash, PowerShell, Linux, Docker, JavaScript. Agentic AI workflows (Claude Code, LangGraph), RAG and vector databases, MCP servers, browser automation, OCR, test automation. <span class="small">Used in <a href="#software">my software</a> and <a href="#yoteline">Yoteline</a>.</span></dd></div>
+      <div><dt>Field</dt><dd>End-user interviews and training, VFDs, PLC ladder logic, lockout-tagout, heavy equipment, First Aid and CPR, public speaking in English and Spanish. <span class="small">Used at <a href="#ensign">Ensign</a> and <a href="#isla">Isla Urbana</a>.</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+</div>
+<div class="view" id="documents" data-tab="documents" data-title="Documents">
+<section class="wrap phead"><h1>Documents</h1><p class="lead">Read, download or share each one right here.</p></section><section class="band docsec" id="portfolio"><div class="wrap">
+<h2>Full portfolio</h2><p class="muted" style="max-width:62ch;margin:0 0 14px">Every project in one 26-page PDF, with the design decisions, photos and what I would do differently. The screen recordings of my tools are under <a href="#work">Work</a>.</p>
+<div class="viewer" data-pdf="docs/Owen_McCulloch_Portfolio.pdf" data-name="Full portfolio">
+  <div class="vbar"><span class="vtitle">Full portfolio <span class="muted">26 pages, PDF 4.8 MB</span></span>
+    <span class="vact"><a class="btn" href="docs/Owen_McCulloch_Portfolio.pdf" download>Download</a><button type="button" class="btn ghost" data-share="portfolio" data-share-title="Full portfolio, Owen McCulloch">Share</button><a class="btn ghost" href="docs/Owen_McCulloch_Portfolio.pdf" target="_blank" rel="noopener">Open</a></span></div>
+  <div class="vpages"><img loading="lazy" src="img/doc/portfolio-1.jpg" alt="Full portfolio, page 1 of 26"><img loading="lazy" src="img/doc/portfolio-2.jpg" alt="Full portfolio, page 2 of 26"></div>
+</div></div></section><section class="band docsec" id="cv"><div class="wrap">
+<h2>CV</h2><p class="muted" style="max-width:62ch;margin:0 0 14px">My CV. The write-up behind every line is under <a href="#work">Work</a>.</p>
+<div class="viewer" data-pdf="docs/Owen_McCulloch_CV.pdf" data-name="CV">
+  <div class="vbar"><span class="vtitle">CV <span class="muted">1 page, PDF 84 KB</span></span>
+    <span class="vact"><a class="btn" href="docs/Owen_McCulloch_CV.pdf" download>Download</a><button type="button" class="btn ghost" data-share="cv" data-share-title="CV, Owen McCulloch">Share</button><a class="btn ghost" href="docs/Owen_McCulloch_CV.pdf" target="_blank" rel="noopener">Open</a></span></div>
+  <div class="vpages"><img loading="lazy" src="img/doc/cv-1.jpg" alt="CV, page 1 of 1"></div>
+</div></div></section><section class="band docsec" id="poster"><div class="wrap">
+<h2>APS rheometer poster</h2><p class="muted" style="max-width:62ch;margin:0 0 14px">2nd of 300+ presenters at the APS Global Physics Summit, Anaheim, March 2025. The build is under <a href="#pennstate">Penn State</a>.</p>
+<div class="viewer" data-pdf="docs/FlexISR_poster.pdf" data-name="APS rheometer poster">
+  <div class="vbar"><span class="vtitle">APS rheometer poster <span class="muted">1 page, PDF 2.7 MB</span></span>
+    <span class="vact"><a class="btn" href="docs/FlexISR_poster.pdf" download>Download</a><button type="button" class="btn ghost" data-share="poster" data-share-title="APS rheometer poster, Owen McCulloch">Share</button><a class="btn ghost" href="docs/FlexISR_poster.pdf" target="_blank" rel="noopener">Open</a></span></div>
+  <div class="vpages"><img loading="lazy" src="img/doc/poster-1.jpg" alt="APS rheometer poster, page 1 of 1"></div>
+</div></div></section>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <h2>Contact</h2>
+        <p>Houston, Texas. English and working Spanish. U.S. citizen and ITAR U.S. person.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a>
+        <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a>
+        <a href="https://gravatar.com/delicious83b5246fdc">Gravatar</a>
+        <a href="#cv">CV</a>
+        <a href="#portfolio">Full portfolio (PDF)</a>
+        <a href="#privacy">Privacy</a>
+        <button type="button" class="share" data-share="profile" data-share-title="Owen McCulloch, engineering portfolio">Share this profile</button>
+      </div>
+    </div>
+    <div class="bar"><span>Owen McCulloch. Updated December 2026</span></div>
+  </div>
+</footer>
+<script>
+
+// One place to set where the live site lives and the Adobe PDF Embed client ID (free, from Adobe, tied to the live domain).
+var SITE={url:'https://owenmcculloch2004-dev.github.io/portfolio/',adobeClientId:''};
+
+// Share links. Every drop-down gets a stable id, opens itself when its link is visited,
+// and carries a button that copies (or shares) a link straight to it.
+(function(){
+  function slug(t){return t.toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);}
+  function linkTo(id){return SITE.url+'#'+(id||((document.querySelector('.view.on')||{}).id||''));}
+  function share(url,btn,label){
+    var done=function(){var t=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=t;},1800);};
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:document.title,url:url}).catch(function(){});return;}
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('Copy this link',url);});}
+    else{prompt('Copy this link',url);}
+  }
+  var used={};
+  document.querySelectorAll('[id]').forEach(function(e){used[e.id]=1;});
+  document.querySelectorAll('details.more').forEach(function(d){
+    if(!d.id){var s=d.querySelector('summary');var b=slug(s.childNodes[0].textContent||s.textContent)||'item';var id=b,n=2;while(used[id]){id=b+'-'+(n++);}used[id]=1;d.id=id;}
+    var box=d.querySelector(':scope > div'); if(!box) return;
+    var b=document.createElement('button');b.type='button';b.className='share';b.textContent='Share this';
+    b.addEventListener('click',function(){window.ompShare(linkTo(d.id),(d.querySelector('summary').childNodes[0].textContent||'').trim()+', Owen McCulloch',null,b);});
+    box.appendChild(b);
+  });
+  document.querySelectorAll('button[data-share-page]').forEach(function(b){b.addEventListener('click',function(){share(linkTo(''),b);});});
+  function openHash(){return;var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;
+    var d=el.tagName==='DETAILS'?el:el.closest('details');if(d)d.open=true;el.scrollIntoView();}
+  window.addEventListener('hashchange',openHash);openHash();
+})();
+
+
+(function(){
+  document.documentElement.classList.add('js');
+  var views=[].slice.call(document.querySelectorAll('.view'));
+  function show(){
+    var h=decodeURIComponent(location.hash.slice(1))||'home'; if(h==='main')return;
+    if(h==='coyote'){location.replace('#yoteline');return;}
+    var el=document.getElementById(h), v=el?(el.classList.contains('view')?el:el.closest('.view')):null;
+    if(!v){v=document.getElementById('home');el=null;}
+    views.forEach(function(x){x.classList.toggle('on',x===v);});
+    document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+v.dataset.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    document.title=(v.id==='home'?'Owen McCulloch, electrical and computer engineering':v.dataset.title+' | Owen McCulloch');
+    if(el&&el!==v){var d=el.tagName==='DETAILS'?el:el.closest('details');if(d)d.open=true;setTimeout(function(){el.scrollIntoView();},0);}
+    else window.scrollTo(0,0);
+    v.querySelectorAll('video').forEach(function(x){});
+    document.querySelectorAll('.view:not(.on) video').forEach(function(x){x.pause();});
+  }
+  window.addEventListener('hashchange',show); show();
+})();
+
+
+(function(){var still=window.matchMedia('(prefers-reduced-motion: reduce)');if(!('IntersectionObserver' in window))return;
+document.querySelectorAll('video[data-auto]').forEach(function(v){new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting&&!still.matches){var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!e.isIntersecting){v.pause();}});},{threshold:0.4}).observe(v);});})();
+
+(function(){
+  var files={};
+  var UA=navigator.userAgent||'';
+  // Phone or tablet: touch screen with no mouse, or a mobile browser. iPadOS reports itself as a Mac, so check for touch too.
+  var PHONE=(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&matchMedia('(hover:none)').matches)||/Android|iPhone|iPad|iPod|Mobile/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  document.documentElement.classList.add(PHONE?'is-phone':'is-desk');
+  function urlFor(key){return key==='profile'?SITE.url:SITE.url+'#'+key;}
+  function pdfFor(key){var el=document.getElementById(key);var v=el&&el.querySelector('.viewer');return v?v.dataset.pdf:null;}
+  // Fetch the PDFs ahead of time, so a tap can hand the file itself to the phone's share sheet.
+  function prefetch(){if(!PHONE)return;document.querySelectorAll('.viewer').forEach(function(v){var p=v.dataset.pdf;if(files[p]!==undefined)return;files[p]=null;
+    fetch(p).then(function(r){return r.ok?r.blob():null;}).then(function(bl){if(bl)files[p]=new File([bl],p.split('/').pop(),{type:'application/pdf'});}).catch(function(){});});}
+  function docsOpen(){return /^#(documents|cv|portfolio|poster)$/.test(location.hash||'');}
+  window.addEventListener('hashchange',function(){if(docsOpen())prefetch();});
+  if(docsOpen())prefetch();
+  var note,timer;
+  function toast(html,ms){
+    if(!note){note=document.createElement('div');note.className='toast';note.setAttribute('role','status');note.setAttribute('aria-live','polite');document.body.appendChild(note);}
+    note.innerHTML=html;note.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){note.classList.remove('on');},ms||2200);
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function legacyCopy(url){var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();ta.setSelectionRange(0,url.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+  function copyLink(url,done){
+    function yes(){toast('Link copied');if(done)done(true);}
+    function no(){toast('Press and hold to copy<br><span class="tlink">'+esc(url)+'</span>',7000);if(done)done(false);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(yes,function(){if(legacyCopy(url))yes();else no();});}
+    else if(legacyCopy(url))yes(); else no();
+  }
+  // The small share menu, opened next to the button. Desktop uses it always; a phone uses it only when the system sheet is blocked.
+  var menu=null,opener=null;
+  function closeMenu(){if(!menu||menu.hidden)return;menu.hidden=true;if(opener){opener.setAttribute('aria-expanded','false');opener.focus&&opener.focus();}opener=null;}
+  function link(label,href,newTab){var a=document.createElement('a');a.setAttribute('role','menuitem');a.textContent=label;a.href=href;if(newTab){a.target='_blank';a.rel='noopener';}a.addEventListener('click',function(){setTimeout(closeMenu,50);});return a;}
+  function act(label,fn){var b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.textContent=label;b.addEventListener('click',fn);return b;}
+  function openMenu(url,title,pdf,anchor){
+    if(!menu){menu=document.createElement('div');menu.className='smenu';menu.setAttribute('role','menu');menu.hidden=true;document.body.appendChild(menu);
+      document.addEventListener('mousedown',function(e){if(menu&&!menu.hidden&&!menu.contains(e.target)&&e.target!==opener)closeMenu();});
+      document.addEventListener('touchstart',function(e){if(menu&&!menu.hidden&&!menu.contains(e.target)&&e.target!==opener)closeMenu();},{passive:true});
+      document.addEventListener('keydown',function(e){if(!menu||menu.hidden)return;
+        if(e.key==='Escape'){e.preventDefault();closeMenu();return;}
+        if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var it=[].slice.call(menu.querySelectorAll('[role=menuitem]'));var i=it.indexOf(document.activeElement);i=(i+(e.key==='ArrowDown'?1:it.length-1))%it.length;it[i].focus();}});
+      window.addEventListener('resize',closeMenu);window.addEventListener('hashchange',closeMenu);}
+    var e=encodeURIComponent, body=title+'\n\n'+url;
+    menu.textContent='';
+    var head=document.createElement('p');head.className='smhead';head.textContent=url.replace(/^https?:\/\//,'');menu.appendChild(head);
+    var copy=act('Copy link',function(){var b=this;copyLink(url,function(ok){if(ok){b.textContent='Copied';setTimeout(closeMenu,700);}});});
+    menu.appendChild(copy);
+    menu.appendChild(link('LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url),true));
+    if(PHONE)menu.appendChild(link('Text message','sms:?&body='+e(body),false));
+    menu.appendChild(link('Email','mailto:?subject='+e(title)+'&body='+e(body),false));
+    if(!PHONE){
+      menu.appendChild(link('Gmail','https://mail.google.com/mail/?view=cm&fs=1&su='+e(title)+'&body='+e(body),true));
+      menu.appendChild(link('Outlook','https://outlook.office.com/mail/deeplink/compose?subject='+e(title)+'&body='+e(body),true));
+    }
+    if(pdf){var d=link('Download PDF',pdf,false);d.setAttribute('download','');menu.appendChild(d);}
+    if(!PHONE&&navigator.share){menu.appendChild(act('More options',function(){closeMenu();navigator.share({title:title,url:url}).catch(function(){});}));}
+    menu.hidden=false;
+    // Place it under the button, kept on screen; above the button if there is no room below.
+    var r=anchor&&anchor.getBoundingClientRect?anchor.getBoundingClientRect():{left:innerWidth/2-130,right:innerWidth/2+130,top:innerHeight/2,bottom:innerHeight/2};
+    var w=menu.offsetWidth,h=menu.offsetHeight,pad=8;
+    var left=Math.min(Math.max(pad,r.right-w),innerWidth-w-pad);
+    var top=r.bottom+6; if(top+h>innerHeight-pad&&r.top-h-6>pad)top=r.top-h-6; top=Math.max(pad,Math.min(top,innerHeight-h-pad));
+    menu.style.left=left+'px';menu.style.top=top+'px';
+    opener=anchor||null;if(opener&&opener.setAttribute)opener.setAttribute('aria-expanded','true');
+    copy.focus({preventScroll:true});
+  }
+  window.ompShare=function(url,title,pdf,anchor){
+    if(menu&&!menu.hidden&&opener===anchor){closeMenu();return;}
+    if(PHONE&&navigator.share){
+      // The share call happens inside the tap itself, which iPhone and Android require for the system sheet.
+      var data={title:title,url:url};
+      var f=pdf&&files[pdf];
+      if(f&&navigator.canShare){try{if(navigator.canShare({files:[f]}))data={title:title,files:[f]};}catch(x){}}
+      var p;
+      try{p=navigator.share(data);}catch(err){openMenu(url,title,pdf,anchor);return;}
+      if(p&&p.catch)p.catch(function(err){if(err&&err.name==='AbortError')return;openMenu(url,title,pdf,anchor);});
+      return;
+    }
+    openMenu(url,title,pdf,anchor);
+  };
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-share]');if(!t)return;ev.preventDefault();
+    var k=t.dataset.share;window.ompShare(urlFor(k),t.dataset.shareTitle||document.title,pdfFor(k),t);});
+  document.querySelectorAll('[data-share]').forEach(function(b){b.setAttribute('aria-haspopup','menu');b.setAttribute('aria-expanded','false');});
+  // Adobe PDF Embed, only once a client ID is set
+  if(SITE.adobeClientId){
+    var s=document.createElement('script');s.src='https://acrobatservices.adobe.com/view-sdk/viewer.js';document.head.appendChild(s);
+    document.addEventListener('adobe_dc_view_sdk.ready',function(){
+      document.querySelectorAll('.viewer').forEach(function(v,i){var pages=v.querySelector('.vpages');var d=document.createElement('div');d.id='adobe-'+i;d.className='adobe';pages.replaceWith(d);
+        new AdobeDC.View({clientId:SITE.adobeClientId,divId:d.id}).previewFile({content:{location:{url:SITE.url+v.dataset.pdf}},metaData:{fileName:v.dataset.pdf.split('/').pop()}},{embedMode:'SIZED_CONTAINER',showDownloadPDF:true,showPrintPDF:true});});
+    });
+  }
+})();
+
+
+(function(){
+  // In the Claude viewer, files go through the downloads capability. Elsewhere the plain link works.
+  var dl=null;
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){dl=d;},function(){});}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[download]'); if(!a||!dl) return;
+    e.preventDefault();
+    var name=a.getAttribute('href').split('/').pop(), t=a.textContent;
+    a.textContent='Preparing the file...';
+    fetch(a.getAttribute('href')).then(function(r){return r.blob();}).then(function(b){return dl.save({filename:name,data:b});})
+      .then(function(){a.textContent=t;},function(err){a.textContent=t;
+        if(err&&err.code==='host_unavailable'){a.textContent='Open this page in a browser to download';}
+        else if(!err||err.code!=='declined'){location.href=a.getAttribute('href');}});
+  });
+})();
+
+</script>
+<script>/* Yoteline intro: exact trace lengths so the draw has no gap; tap replays it. */(function(){var b=document.getElementById('ylintro');if(!b)return;function fit(r){r.querySelectorAll('polyline').forEach(function(p){p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2)})}fit(b);b.addEventListener('click',function(){var s=b.querySelector('svg'),c=s.cloneNode(true);s.replaceWith(c);fit(c)})})();</script>
+<script>/* Small mute/unmute icon on videos with music; only one video has sound; sound stops when the page changes. */
+(function(){
+var vs=[].slice.call(document.querySelectorAll('video[data-sound]'));if(!vs.length)return;
+var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function label(v){var b=v.__sb;if(!b)return;var on=!v.muted;b.innerHTML=on?ON:OFF;b.setAttribute('aria-label',on?'Mute video':'Unmute video');b.setAttribute('aria-pressed',on?'true':'false');}
+function muteOthers(keep){document.querySelectorAll('video').forEach(function(o){if(o!==keep&&!o.muted)o.muted=true;});vs.forEach(label);}
+vs.forEach(function(v){var w=document.createElement('div');w.className='vwrap';v.parentNode.insertBefore(w,v);w.appendChild(v);
+ var b=document.createElement('button');b.type='button';b.className='soundbtn';w.appendChild(b);v.__sb=b;label(v);
+ b.addEventListener('click',function(){if(v.muted){muteOthers(v);v.muted=false;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}}else{v.muted=true;}label(v);});});
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('volumechange',function(){if(!v.muted)muteOthers(v);label(v);});});
+function stop(){document.querySelectorAll('video').forEach(function(o){o.muted=true;});vs.forEach(label);}
+window.addEventListener('hashchange',stop);document.addEventListener('visibilitychange',function(){if(document.hidden)stop();});
+})();
+</script>
+</body>
+</html>
