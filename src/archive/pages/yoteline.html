@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoteline | Owen McCulloch</title>
-<meta name="description" content="Yoteline, Owen McCulloch’s own project, and Coyote, its checker for each part’s symbol and footprint against its datasheet.">
+<meta name="description" content="Yoteline, Owen McCulloch’s own project, which checks each part’s symbol and footprint against its datasheet.">
 <link rel="stylesheet" href="../css/site.css?v=15">
 <link rel="icon" href="data:,">
 <style>
@@ -39,7 +39,7 @@
 <h2 id="problem">The problem</h2>
 <p>Every part on a circuit board needs a schematic symbol, a footprint and an exact order code. A wrong pin, a pad a fraction of a millimeter off or a different grade of the same chip usually shows up after the board is built. Checking by hand means reading each datasheet line by line.</p>
 <h2 id="what">What I built</h2>
-<p>Yoteline passes a field only on an exact match it can cite. Anything else comes to me flagged, with its datasheet spot boxed in red. Its checking engine is called Coyote.</p>
+<p>Yoteline passes a field only on an exact match it can cite. Anything else comes to me flagged, with its datasheet spot boxed in red.</p>
 </div>
 <div class="tiles"><div><b>8</b><span>design errors caught before fab (plus 71 unorderable or unchecked placements)</span></div><div><b>123 of 125</b><span>parts matched to datasheets through distributor APIs on a real 125-part library</span></div><div><b>6 of 6</b><span>planted library errors caught by its self-test</span></div></div>
 <div class="col">
@@ -52,8 +52,8 @@
 <li>A missing decoupling network, and a slow interrupt line feeding a buffer without Schmitt-trigger inputs.</li>
 </ul>
 <h2 id="selftest">How I test the checker</h2>
-<p>Coyote has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught. It reads back 16 of 16 cells in each of three datasheet table styles, catches all six planted errors and passes 8 regression cases.</p>
-<figure class="shot"><img src="../img/sw-yoteline-after.jpg" alt="Coyote self-test output: table checks, six planted errors caught and eight regression cases passing" loading="lazy"><figcaption>A real self-test run. The planted errors are swapped, renamed and deleted pins, a renumbered pad, a moved pad and a widened pad.</figcaption></figure>
+<p>Yoteline has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught. It reads back 16 of 16 cells in each of three datasheet table styles, catches all six planted errors and passes 8 regression cases.</p>
+<figure class="shot"><img src="../img/sw-yoteline-after.jpg" alt="Yoteline self-test output: table checks, six planted errors caught and eight regression cases passing" loading="lazy"><figcaption>A real self-test run. The planted errors are swapped, renamed and deleted pins, a renumbered pad, a moved pad and a widened pad.</figcaption></figure>
 <h2 id="kicad">Building the schematic</h2>
 <p>The next stage has an agent draw the schematic in KiCad 10 from the checked parts list. I approve each flag. My separate KiCad schematic kit drew a demo ESP32-C3 board from a parts file, and the board passed KiCad’s electrical rules check.</p>
 <figure class="shot"><video muted loop playsinline controls preload="metadata" poster="../vid/yoteline-grid.jpg" aria-label="Yoteline matching each net pin by pin against the netlist from KiCad"><source src="../vid/yoteline-grid.mp4" type="video/mp4"></video><figcaption>Yoteline’s net check on a valve controller from a Rice class project. Each box is one net. All 16 nets match KiCad’s own netlist.</figcaption></figure>

@@ -69,13 +69,13 @@ figcaption code{font-size:.92em}
 <figure class="shot"><img src="../img/sw-litmap-graph.jpg" alt="Citation graph from a finished Literature Mapper run" loading="lazy"><figcaption>The citation graph from the finished run. Each dot is one of the 667 papers, each color is a topic family and each line is a citation.</figcaption></figure>
 </section>
 
-<span id="coyote"></span><section class="proj" id="yoteline">
+<section class="proj" id="yoteline">
 <div class="top"><div><h3><a href="yoteline.html">Yoteline</a></h3><p class="kind">Parts library checker for circuit boards</p>
 <p>A wrong pin or pad in a board&#x27;s parts library usually shows up after the board is built. Checking by hand means reading every datasheet line by line.</p>
 <p>Yoteline takes a netlist and builds the board&#x27;s parts library. It finds each part&#x27;s datasheet, proves the exact order code and checks every pin and pad against it. A field passes only on an exact match it can cite. Anything else comes to me flagged, with the datasheet spot boxed in red.</p>
 <p>It also checks a schematic against a space or automotive rating, with rules such as fusing, tested on errors I planted in known-good boards.</p><p>On a real board I can&#x27;t name, it caught 79 issues before the board was built. Eight were real design catches, including an error in the maker&#x27;s own datasheet. The other 71 were placements with no order code, the wrong symbol or no check. Details are on the <a href="yoteline.html">Yoteline page</a>.</p></div>
 <ul class="nums"><li><b>8</b><span>design errors caught before fab (plus 71 unorderable or unchecked placements)</span></li><li><b>123 of 125</b><span>parts matched to datasheets through distributor APIs on a real 125-part library</span></li><li><b>6 of 6</b><span>planted library errors caught by its self-test</span></li></ul></div>
-<figure class="shot"><img src="../img/sw-yoteline-after.jpg" alt="Coyote self-test output: table checks, six planted errors caught and eight regression cases passing" loading="lazy"><figcaption>A real self-test run of Coyote, the checking engine inside Yoteline. I plant six errors in a made-up library and it has to catch all six.</figcaption></figure>
+<figure class="shot"><img src="../img/sw-yoteline-after.jpg" alt="Yoteline self-test output: table checks, six planted errors caught and eight regression cases passing" loading="lazy"><figcaption>A real self-test run of Yoteline. I plant six errors in a made-up library and it has to catch all six.</figcaption></figure>
 </section>
 
 <span id="mcp"></span><span id="hub"></span><section class="proj" id="agents">

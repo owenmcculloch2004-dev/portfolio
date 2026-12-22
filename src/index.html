@@ -234,7 +234,7 @@ a.btn.ghost,button.btn.ghost{background:transparent;color:var(--accent);border:1
 .vpages{max-height:78vh;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px;display:flex;flex-direction:column;gap:14px;background:var(--ground)}
 .vpages img{border:1px solid var(--rule);border-radius:2px;background:var(--panel)}
 .adobe{height:78vh}
-/* Yoteline animated intro on the Coyote page: traces route in from the pads, the eye snaps on, the name slides in. Tap to replay. */
+/* Yoteline animated intro on the Yoteline page: traces route in from the pads, the eye snaps on, the name slides in. Tap to replay. */
 .ylintro{display:block;width:min(420px,90vw);margin:0 0 22px;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--r);overflow:hidden}
 .ylintro svg{display:block;width:100%;height:auto}
 .ylintro .pad{opacity:0;animation:ylPad .18s steps(1) forwards}
@@ -319,8 +319,9 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
 @media(max-width:640px){.top .tabs{grid-template-columns:repeat(5,auto);justify-content:space-between}}
 @media(max-width:374px){.top .tabs a{font-size:13px}}
 .vwrap{position:relative}
-.soundbtn{position:absolute;top:12px;left:12px;z-index:2;padding:10px 14px;border:1px solid rgba(255,255,255,.35);border-radius:var(--r);background:rgba(21,41,31,.92);color:#fff;font:600 15px/1.2 var(--sans);cursor:pointer}
-.soundbtn:hover{background:var(--deep)}
+.soundbtn{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.soundbtn svg{width:20px;height:20px}
+.soundbtn:hover{background:rgba(0,0,0,.75)}
 </style>
 </head>
 <body>
@@ -346,7 +347,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
 </section>
 
 <section class="band"><div class="wrap"><h2>Selected work</h2><ul class="work"><li>
-        <a href="#recorder" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/coyote-routed-3d.jpg" alt=""></a>
+        <a href="#recorder" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt=""></a>
         <div>
           <h3><a href="#recorder">A black-box flight recorder for the outside of the space station</a></h3>
           <p class="when">Aegis Aerospace, fall 2026</p>
@@ -362,12 +363,12 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
           <p class="go"><a href="#isla">Read more</a></p>
         </div>
       </li><li>
-        <a href="#coyote" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain logo-thumb" src="img/yoteline-lockup.png" alt=""></a>
+        <a href="#yoteline" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain logo-thumb" src="img/yoteline-lockup.png" alt=""></a>
         <div>
-          <h3><a href="#coyote">Coyote</a></h3>
+          <h3><a href="#yoteline">Yoteline</a></h3>
           <p class="when">My own build, 2026 to now</p>
           <p>Checks every part in a circuit board library against its datasheet before layout. On a real board before fab it flagged 79 issues, including a datasheet with the pinout drawn for the wrong package.</p>
-          <p class="go"><a href="#coyote">Read more</a></p>
+          <p class="go"><a href="#yoteline">Read more</a></p>
         </div>
       </li><li>
         <a href="#aegis" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/aegis-owen-flightbox.jpg" alt=""></a>
@@ -413,7 +414,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
 </div>
 <div class="view" id="work" data-tab="work" data-title="Work">
 <section class="wrap phead"><h1>Work</h1><p class="lead">Eleven projects, newest first. Tap one for the full write-up.</p></section><section class="band" style="padding-top:0"><div class="wrap"><ul class="work"><li>
-        <a href="#recorder" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/coyote-routed-3d.jpg" alt=""></a>
+        <a href="#recorder" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt=""></a>
         <div>
           <h3><a href="#recorder">A black-box flight recorder for the outside of the space station</a></h3>
           <p class="when">Aegis Aerospace, fall 2026</p>
@@ -437,12 +438,12 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
           <p class="go"><a href="#isla">Read more</a></p>
         </div>
       </li><li>
-        <a href="#coyote" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain logo-thumb" src="img/yoteline-lockup.png" alt=""></a>
+        <a href="#yoteline" tabindex="-1" aria-hidden="true"><img loading="lazy" class="contain logo-thumb" src="img/yoteline-lockup.png" alt=""></a>
         <div>
-          <h3><a href="#coyote">Coyote</a></h3>
+          <h3><a href="#yoteline">Yoteline</a></h3>
           <p class="when">My own build, 2026 to now</p>
           <p>Checks every part in a circuit board library against its datasheet before layout. On a real board before fab it flagged 79 issues, including a datasheet with the pinout drawn for the wrong package.</p>
-          <p class="go"><a href="#coyote">Read more</a></p>
+          <p class="go"><a href="#yoteline">Read more</a></p>
         </div>
       </li><li>
         <a href="#ensign" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/rig-vfd-bay.jpg" alt=""></a>
@@ -511,7 +512,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
         <h1>Black-box flight recorder for the outside of the space station</h1>
         <p class="lead">A board that records why a payload flight computer failed, keeps a backup of experiment data and restarts a hung computer without commands from the ground. I designed it end to end.</p>
       </div>
-      <figure><img loading="lazy" class="contain" src="img/coyote-routed-3d.jpg" alt="Blurred 3D view of the auto-routed recorder board, watermarked as representational only"><figcaption>The recorder board auto-routed, blurred and representational only.</figcaption></figure>
+      <figure><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt="Blurred 3D view of the auto-routed recorder board, watermarked as representational only"><figcaption>The recorder board auto-routed, blurred and representational only.</figcaption></figure>
     </div>
     <dl class="facts" style="margin-top:32px">
       <div><dt>26</dt><dd>schematic sheets I drew in Altium</dd></div>
@@ -560,7 +561,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
       </div></details>
       <details class="more"><summary>Commercial parts, derated to NASA's rules</summary><div>
         <p>Radiation-hardened parts were too expensive, so I designed the board around commercial parts and made it recover from faults. I favored wide-temperature and automotive-grade versions and only designed in parts that large distributors had in stock.</p>
-        <p>I derated every part against NASA's EEE-INST-002 on the stress that matters for its type, such as voltage on a capacitor and junction temperature on a transistor. I checked the datasheet claims one at a time, and <a href="#coyote">Coyote</a> checked every symbol and footprint against its datasheet.</p>
+        <p>I derated every part against NASA's EEE-INST-002 on the stress that matters for its type, such as voltage on a capacitor and junction temperature on a transistor. I checked the datasheet claims one at a time, and <a href="#yoteline">Yoteline</a> checked every symbol and footprint against its datasheet.</p>
         <p>My reading list on how particles upset parts is under <a href="#reading">Papers to read</a>.</p>
       </div></details>
       <details class="more"><summary>Engineering decisions <span>(9)</span></summary><div>
@@ -805,13 +806,13 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
   </div>
 </section>
 
-<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#coyote">Next, Coyote</a></nav></div>
+<div class="wrap"><nav class="pager" aria-label="More work"><a href="#work">All work</a><a href="#yoteline">Next, Yoteline</a></nav></div>
 </div>
-<div class="view" id="coyote" data-tab="work" data-title="Coyote">
+<div class="view" id="yoteline" data-tab="work" data-title="Yoteline">
 <section class="wrap phead">
   <div class="g solo">
     <div>
-      <button type="button" class="ylintro" id="ylintro" aria-label="Replay the Yoteline logo animation"><svg viewBox="0 0 800 268" role="img" aria-label="Yoteline logo, a coyote head drawn as circuit board traces"><rect width="800" height="268" fill="#EEF1F5"/>
+      <button type="button" class="ylintro" id="ylintro" aria-label="Replay the Yoteline logo animation"><svg viewBox="0 0 800 268" role="img" aria-label="Yoteline logo, an animal head drawn as circuit board traces"><rect width="800" height="268" fill="#EEF1F5"/>
 <g transform="translate(21.63 13.87) scale(0.08983)"><g fill="none" stroke="#1F4E8C" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
 <polyline class="ln" style="--len:6200;--dur:1.6s;--del:.40s" stroke-width="50" points="328.0,1523.5 733.0,1501.5 1054.0,1183.5 1078.0,973.5 1354.0,373.5 1440.0,309.5 1483.0,238.5 1567.0,298.5 1582.0,721.5 1621.0,700.5 1879.0,294.5 1909.0,382.5 1743.0,1031.5 1993.0,1216.5 2074.0,1402.5 2455.0,1606.5 2495.0,1683.5 2494.0,1798.5 2359.0,1900.5 1699.0,1912.5 1414.0,2416.5 790.0,1867.5 332.0,1863.5"/>
 <polyline class="ln" style="--len:2000;--dur:1.0s;--del:.52s" stroke-width="50" points="329.0,1696.5 787.0,1681.5 1282.0,1225.5 1291.0,793.5 1440.0,309.5"/>
@@ -822,13 +823,13 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
 <rect class="pad p2" x="160" y="1658.5" width="150" height="76" fill="#C8902E"/>
 <rect class="pad p3" x="160" y="1825.5" width="150" height="76" fill="#C8902E"/></g>
 <image class="word" href="img/yoteline-wordmark-1600.png" x="280" y="0" width="520" height="268"/></svg></button>
-      <p class="role">Coyote, my own build</p>
-      <p class="when">2026 to now. The checking engine behind Yoteline.</p>
-      <h1>Coyote, a parts library checker</h1>
-      <p class="lead">I built Coyote to check every part in a circuit board's library against its datasheet before layout. It confirms the exact order code and compares the pin table and land pattern to the symbol, footprint and 3D model.</p>
+      <p class="role">Yoteline, my own build</p>
+      <p class="when">2026 to now</p>
+      <h1>Yoteline, a parts library checker</h1>
+      <p class="lead">I built Yoteline to check every part in a circuit board's library against its datasheet before layout. It confirms the exact order code and compares the pin table and land pattern to the symbol, footprint and 3D model.</p>
     </div>
   </div>
-  <figure class="wide"><video data-auto class="contain" poster="vid/coyote-walkthrough-v5.png" controls muted loop playsinline preload="metadata" aria-label="Screen recording of Coyote checking a public library of 67 parts against their datasheets"><source src="vid/coyote-walkthrough-v5.mp4" type="video/mp4"></video><figcaption>Screen recording of Coyote on a public library of 67 parts, with datasheets fetched and pin tables read automatically.</figcaption></figure>
+  <figure class="wide"><video data-auto class="contain" poster="vid/yoteline-walkthrough-v5.png" controls muted loop playsinline preload="metadata" aria-label="Screen recording of Yoteline checking a public library of 67 parts against their datasheets"><source src="vid/yoteline-walkthrough-v5.mp4" type="video/mp4"></video><figcaption>Screen recording of Yoteline on a public library of 67 parts, with datasheets fetched and pin tables read automatically.</figcaption></figure>
   <dl class="facts" style="margin-top:32px">
     <div><dt>79</dt><dd>issues caught on a real board before fab, 8 of them design errors</dd></div>
     <div><dt>123 of 125</dt><dd>parts matched to datasheets through distributor APIs</dd></div>
@@ -841,7 +842,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
   <div class="wrap">
     <div class="prose">
       <h2>Why I built it</h2>
-      <p>I built Coyote to catch the library errors that design rule checks miss, such as a swapped pin, a footprint a size off or a capacitor rated for less voltage than it will see. Any one of them can bring a board back dead, and today an engineer catches them by reading datasheets by hand.</p>
+      <p>I built Yoteline to catch the library errors that design rule checks miss, such as a swapped pin, a footprint a size off or a capacitor rated for less voltage than it will see. Any one of them can bring a board back dead, and today an engineer catches them by reading datasheets by hand.</p>
     </div>
     
   </div>
@@ -850,7 +851,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
 <section class="band alt">
   <div class="wrap">
     <div class="prose">
-      <p>Coyote does the check automatically. It finds each part through the distributor, confirms the datasheet matches the exact order code, and compares the pin table and land pattern to the footprint and 3D model. Every field ends verified or flagged, and a flag goes to a person as a yes or no question with the datasheet spot boxed in red.</p>
+      <p>Yoteline does the check automatically. It finds each part through the distributor, confirms the datasheet matches the exact order code, and compares the pin table and land pattern to the footprint and 3D model. Every field ends verified or flagged, and a flag goes to a person as a yes or no question with the datasheet spot boxed in red.</p>
       <p>It also works as a supply-chain and footprint audit on existing boards before a respin.</p>
     </div>
     <div class="drops">
@@ -868,7 +869,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
         <p>It reads each pin table twice, once from the PDF text and once by OCR, and passes a part only when both reads agree. It also checks a schematic against a space or automotive rating, with rules such as fusing. Once the parts are checked, they freeze into a library so a drafted schematic can go straight to routing.</p>
       </div></details>
       <details class="more"><summary>How I test the checker</summary><div>
-        <p>Coyote has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught. The planted errors are swapped, renamed and deleted pins, a renumbered pad, a moved pad and a widened pad. It reads back 16 of 16 cells in each of three datasheet table styles, catches all six planted errors and passes 8 regression cases.</p>
+        <p>Yoteline has a self-test that needs no network. It builds a made-up library with made-up datasheet tables and confirms the clean version passes. Then it plants errors and checks that each one is caught. The planted errors are swapped, renamed and deleted pins, a renumbered pad, a moved pad and a widened pad. It reads back 16 of 16 cells in each of three datasheet table styles, catches all six planted errors and passes 8 regression cases.</p>
         <p>I also prove it on real boards by planting errors in known-good designs. Every real catch becomes a code rule and a regression test.</p>
       </div></details>
       <details class="more"><summary>Building the schematic</summary><div>
@@ -1041,7 +1042,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
       <details class="more"><summary>Schematic review</summary><div>
         <figure><img loading="lazy" class="contain" src="img/cubesat-review.jpg" alt="Map of the satellite's KiCad schematic sheets with a 3.3 V rail shorted to ground flagged in red"><figcaption>My schematic review flagging a 3.3 V rail shorted to ground.</figcaption></figure>
         <p>I ran a checking agent over the team's KiCad files and netlist. It flagged 75 candidate schematic problems. Two of them were a 3.3 V rail wired to ground on one sheet and two parts both named R9. Every flag goes to the team to confirm against their latest copy before anything changes.</p>
-        <p>That agent is separate from <a href="#coyote">Coyote</a>, my part checker. I then ran Coyote's pin and footprint checks on the same schematics. I lead the electronics rework against NASA SSPs, derating guides and interface standards.</p>
+        <p>That agent is separate from <a href="#yoteline">Yoteline</a>, my part checker. I then ran Yoteline's pin and footprint checks on the same schematics. I lead the electronics rework against NASA SSPs, derating guides and interface standards.</p>
       </div></details>
       <details class="more"><summary>The Discord bot and the chat archiver</summary><div>
         <p>The team plans its work on Discord, so I built a bot that runs every new message through AI to decide whether to add a task or update an existing one. Anyone can still edit tasks by hand in the console.</p>
@@ -1379,7 +1380,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
         <p>On our Linux flight computers outside the space station, the soldered eMMC kept working after the removable microSD cards failed. I first suspected radiation upsets in the card controller, since both parts hold NAND flash behind a small controller.</p>
         <p>My research didn't support radiation as the main cause. At station altitude the yearly dose is far below where storage parts fail in ground tests, and the cell physics favors a good SLC card over the eMMC. The more likely cause is power quality. An SD card corrupts its internal mapping tables when its supply sags or drops during a write, while eMMC has reliable-write features the Linux kernel uses. The card's spring socket can also lose contact.</p>
         <p>That set the <a href="#recorder">flight recorder</a> design. The board monitors its own supply, power-cycles each storage device on its own and boots from a known-good image. The test I proposed to confirm the cause is cutting power thousands of times during writes on an eMMC and an industrial SLC card. The full review is on the <a href="#radiation">radiation research page</a>.</p>
-        <figure><img loading="lazy" class="contain" src="img/coyote-routed-3d.jpg" alt="Blurred 3D view of the auto-routed recorder board"><figcaption>The flight recorder board, auto-routed. Blurred and representational only.</figcaption></figure>
+        <figure><img loading="lazy" class="contain" src="img/recorder-routed-3d.jpg" alt="Blurred 3D view of the auto-routed recorder board"><figcaption>The flight recorder board, auto-routed. Blurred and representational only.</figcaption></figure>
       </div></details>
       <details class="more"><summary>16 nm versus 45 nm</summary><div>
         <p>The flight computers flying today use a 45 nm processor. I built the recorder around a 16 nm FinFET processor and worked through whether the smaller node raised the upset risk.</p>
@@ -1570,7 +1571,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
       <div><dt>Embedded</dt><dd>C and C++ firmware for 16-bit and ARM Cortex-M microcontrollers, embedded Linux on ARM Cortex-A from bootloader and device tree to kernel, board bring-up, register-level debug over JTAG and SWD, hardware and firmware reverse engineering. <span class="small">Used at <a href="#aegis">Aegis</a> and <a href="#isla">Isla Urbana</a>.</span></dd></div>
       <div><dt>Interfaces</dt><dd>UART, SPI, I2C, CAN, RS-422/485, MIL-STD-1553, USB, SATA, Ethernet, telemetry and commanding, NASA SSPs and ISS ICDs. <span class="small">Used on the <a href="#recorder">flight recorder</a>, <a href="#eclipse">Rice Eclipse</a> and <a href="#cubesat">Rice CubeSat</a>.</span></dd></div>
       <div><dt>Test, build and quality</dt><dd>Bench test and fault isolation with oscilloscope and DMM, data acquisition and logging, test fixtures, vibration and EMI/EMC test, thermal modeling, soldering and rework, harness design and fabrication, conformal coating, AS9100 procedures (TPS, ECO, MIP, NCR). <span class="small">Used at <a href="#aegis">Aegis</a> and <a href="#pennstate">Penn State</a>.</span></dd></div>
-      <div><dt>Software and AI</dt><dd>Python (pandas, pytest), SQL and SQLite, MATLAB, time-series telemetry data, Git and CI, Bash, PowerShell, Linux, Docker, JavaScript. Agentic AI workflows (Claude Code, LangGraph), RAG and vector databases, MCP servers, browser automation, OCR, test automation. <span class="small">Used in <a href="#software">my software</a> and <a href="#coyote">Coyote</a>.</span></dd></div>
+      <div><dt>Software and AI</dt><dd>Python (pandas, pytest), SQL and SQLite, MATLAB, time-series telemetry data, Git and CI, Bash, PowerShell, Linux, Docker, JavaScript. Agentic AI workflows (Claude Code, LangGraph), RAG and vector databases, MCP servers, browser automation, OCR, test automation. <span class="small">Used in <a href="#software">my software</a> and <a href="#yoteline">Yoteline</a>.</span></dd></div>
       <div><dt>Field</dt><dd>End-user interviews and training, VFDs, PLC ladder logic, lockout-tagout, heavy equipment, First Aid and CPR, public speaking in English and Spanish. <span class="small">Used at <a href="#ensign">Ensign</a> and <a href="#isla">Isla Urbana</a>.</span></dd></div>
     </dl>
   </div>
@@ -1657,6 +1658,7 @@ var SITE={url:'https://owenmcculloch2004-dev.github.io/portfolio/',adobeClientId
   var views=[].slice.call(document.querySelectorAll('.view'));
   function show(){
     var h=decodeURIComponent(location.hash.slice(1))||'home'; if(h==='main')return;
+    if(h==='coyote'){location.replace('#yoteline');return;}
     var el=document.getElementById(h), v=el?(el.classList.contains('view')?el:el.closest('.view')):null;
     if(!v){v=document.getElementById('home');el=null;}
     views.forEach(function(x){x.classList.toggle('on',x===v);});
@@ -1786,14 +1788,16 @@ if(e.isIntersecting&&!still.matches){var p=v.play();if(p&&p.catch)p.catch(functi
 
 </script>
 <script>/* Yoteline intro: exact trace lengths so the draw has no gap; tap replays it. */(function(){var b=document.getElementById('ylintro');if(!b)return;function fit(r){r.querySelectorAll('polyline').forEach(function(p){p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2)})}fit(b);b.addEventListener('click',function(){var s=b.querySelector('svg'),c=s.cloneNode(true);s.replaceWith(c);fit(c)})})();</script>
-<script>/* Sound button for videos with music: unmutes and restarts; only one video has sound; sound stops when the page changes. */
+<script>/* Small mute/unmute icon on videos with music; only one video has sound; sound stops when the page changes. */
 (function(){
 var vs=[].slice.call(document.querySelectorAll('video[data-sound]'));if(!vs.length)return;
-function label(v){var b=v.__sb;if(!b)return;var on=!v.muted;b.textContent=on?'Turn sound off':'Turn sound on';b.setAttribute('aria-pressed',on?'true':'false');}
+var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function label(v){var b=v.__sb;if(!b)return;var on=!v.muted;b.innerHTML=on?ON:OFF;b.setAttribute('aria-label',on?'Mute video':'Unmute video');b.setAttribute('aria-pressed',on?'true':'false');}
 function muteOthers(keep){document.querySelectorAll('video').forEach(function(o){if(o!==keep&&!o.muted)o.muted=true;});vs.forEach(label);}
 vs.forEach(function(v){var w=document.createElement('div');w.className='vwrap';v.parentNode.insertBefore(w,v);w.appendChild(v);
  var b=document.createElement('button');b.type='button';b.className='soundbtn';w.appendChild(b);v.__sb=b;label(v);
- b.addEventListener('click',function(){if(v.muted){muteOthers(v);v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.muted=true;}label(v);});});
+ b.addEventListener('click',function(){if(v.muted){muteOthers(v);v.muted=false;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}}else{v.muted=true;}label(v);});});
 document.querySelectorAll('video').forEach(function(v){v.addEventListener('volumechange',function(){if(!v.muted)muteOthers(v);label(v);});});
 function stop(){document.querySelectorAll('video').forEach(function(o){o.muted=true;});vs.forEach(label);}
 window.addEventListener('hashchange',stop);document.addEventListener('visibilitychange',function(){if(document.hidden)stop();});
