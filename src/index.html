@@ -516,7 +516,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
   <div class="wrap">
     <div class="prose">
       <p>I designed this board after finding that our flight computers outside the station were failing in orbit without a record of whether firmware or hardware failed first. It sits beside them, logs what happened and brings them back.</p>
-      <p>I built it around embedded Linux on a PocketBeagle 2 Industrial, watched by an MSP430 supervisor that never powers off. I derated every part to NASA EEE-INST-002, gave each circuit its own calculation workbook with SPICE runs and simulated faults to size the fusing. <a href="#radiation">My radiation research</a> set the protection scheme. Storage in orbit mostly fails when its controller hangs, so I made the board power-cycle its storage and keep it under a watchdog.</p>
+      <p>I designed it around embedded Linux on a PocketBeagle 2 Industrial, watched by an MSP430 supervisor that never powers off. I derated every part to NASA EEE-INST-002, gave each circuit its own calculation workbook with SPICE runs and simulated faults to size the fusing. <a href="#radiation">My radiation research</a> set the protection scheme. Storage in orbit mostly fails when its controller hangs, so I made the board power-cycle its storage and keep it under a watchdog.</p>
       <ul>
         <li>FRAM fault log. The supervisor writes every reset and its cause to FRAM, which keeps the record through the reset it describes.</li>
         <li>Boot redundancy. The board boots from images checked by CRC before they run and falls back to a known-good image after repeated failed boots.</li>
@@ -551,7 +551,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
         <p>Boot images are checked by CRC before they run. A boot counter in nonvolatile memory switches the board to a known-good image after too many failed boots. The drive is powered only during copy windows, and each storage device can be power-cycled on its own.</p>
       </div></details>
       <details class="more"><summary>Commercial parts, derated to NASA's rules</summary><div>
-        <p>Radiation-hardened parts were too expensive, so I built the board from commercial parts and designed it to recover from faults. I favored wide-temperature and automotive-grade versions and only designed in parts that large distributors had in stock.</p>
+        <p>Radiation-hardened parts were too expensive, so I designed the board around commercial parts and made it recover from faults. I favored wide-temperature and automotive-grade versions and only designed in parts that large distributors had in stock.</p>
         <p>I derated every part against NASA's EEE-INST-002 on the stress that matters for its type, such as voltage on a capacitor and junction temperature on a transistor. I checked the datasheet claims one at a time, and <a href="#coyote">Coyote</a> checked every symbol and footprint against its datasheet.</p>
         <p>My reading list on how particles upset parts is under <a href="#reading">Papers to read</a>.</p>
       </div></details>
@@ -642,7 +642,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
         
       </div></details>
       <details class="more"><summary>eMMC and SD card radiation research</summary><div>
-        <p>I led research into why soldered eMMC can outlast removable SD cards in orbit. My working answer is that the SD card's controller fails before its flash cells do. I drafted a test plan around opening the parts to measure the controller and watching its supply current, and I wrote the requirements for a drop-in SLC or pSLC replacement card.</p>
+        <p>I led research into why soldered eMMC can outlast removable SD cards in orbit. My working answer is that power quality, not radiation, explains most of the difference, since a card's controller loses its mapping tables when power drops mid-write. I drafted a test plan around opening the parts to measure the controller and watching its supply current, and I wrote the requirements for a drop-in SLC or pSLC replacement card.</p>
         <p>The findings and the papers I would start with are on the <a href="#radiation">radiation research page</a>.</p>
       </div></details>
       <details class="more"><summary>A recorder for live space weather</summary><div>
@@ -758,7 +758,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
       </div></details>
       <details class="more"><summary>The pivot to a standard controller</summary><div>
         <p>I found the custom board was the only part in that cabinet without a datasheet. It was the contractor's custom controller doing a PLC's job, like the PLCs I'd seen on the rigs. I recommended replacing it, because a nonprofit on thin margins can't keep a one-off board alive when the only person who understands it works somewhere else.</p>
-        <p>Isla kept me an extra week and a half, with free housing, so I could write it up. That became a pitch deck and a white paper for a certified industrial controller, with a common off-the-shelf controller as the baseline and a second brand as a backup source. I picked that baseline partly because programmers for it are easy to hire in Mexico.</p>
+        <p>Isla kept me an extra week and a half, with free housing, so I could write it up. That became a pitch deck and a white paper for a certified industrial controller, with a common off-the-shelf controller as the baseline and a second brand as a backup source. Programmers for that controller are easy to hire in Mexico.</p>
         <p>My cost work showed the controller is only 4 to 7% of the whole package, so I argued price shouldn't pick it. I set the bar that local technicians must be able to source, read and repair it. My handover fits on one page. Use a certified controller with each terminal numbered against a released drawing. Run a disclosed pilot of a few units. Bench test each box before it leaves. Hand test the water once a month with a DPD kit, which is the cheapest test there is and recovers most of the safety by itself.</p>
       </div></details>
       <details class="more"><summary>The redesign I handed over</summary><div>
@@ -832,16 +832,10 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <h2>Why it matters</h2>
+      <h2>Why I built it</h2>
       <p>I built Coyote to catch the library errors that design rule checks miss, such as a swapped pin, a footprint a size off or a capacitor rated for less voltage than it will see. Any one of them can bring a board back dead, and today an engineer catches them by reading datasheets by hand.</p>
     </div>
-    <dl class="facts" style="margin-top:24px">
-      <div><dt>58%</dt><dd>of hardware professionals surveyed spend more than 30 hours a month pulling data out of datasheets by hand</dd></div>
-      <div><dt>77%</dt><dd>spend five or more hours a week reading datasheets and comparing parts</dd></div>
-      <div><dt>2.9</dt><dd>respins on the average board design project</dd></div>
-      <div><dt>$50K+</dt><dd>what 46% of those surveyed say a single part change after design freeze costs</dd></div>
-    </dl>
-    <p class="srcnote">Sources. <a href="https://accuristech.com/wp-content/uploads/2026/06/The-Cost-of-Inaction-1-2.pdf" rel="noopener">The Cost of Inaction</a>, Accuris, survey of 439 professionals run by Fuld &amp; Company, March 2026 (58%, 77%, $50K+). Lifecycle Insights study, cited in <a href="https://iconnect007.com/article/125926/cutting-respins-journey-to-the-singlespin-pcb/125929/design" rel="noopener">Cutting Respins</a>, I-Connect007, 2021 (2.9).</p>
+    
   </div>
 </section>
 
@@ -1237,7 +1231,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
 <section class="band alt">
   <div class="wrap">
     <div class="prose">
-      <p>The flight computers I worked on use commercial chips that their makers never radiation-tested. I ran two literature searches to piece together from scattered papers how their memory and storage fail in orbit and how often. What I found shaped the <a href="#recorder">black-box flight recorder</a>.</p>
+      <p>Our flight computers use commercial chips, and their makers don't publish radiation data for them. I ran two literature searches to piece together from scattered papers how their memory and storage fail in orbit and how often. What I found shaped the <a href="#recorder">black-box flight recorder</a>.</p>
     </div>
     <div class="drops">
       <details class="more"><summary>The question I started from</summary><div>
@@ -1248,6 +1242,7 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
         </ul>
       </div></details>
       <details class="more"><summary>What the literature says</summary><div>
+        <p>These are the findings from my review that shaped the recorder.</p>
         <ul>
           <li>Total dose is unlikely to decide it in low Earth orbit. DOSTEL dosimeters inside the station's Columbus module measured absorbed dose up to 286 &micro;Gy a day, about 10 rad a year<sup><a href="#rad-ref-1">1</a></sup>. Storage parts in ground tests failed at thousands of times that. A BeagleBone Black stopped at 17.9 krad when the SD card holding its operating system lost function<sup><a href="#rad-ref-2">2</a></sup>, microSD cards began failing near 40 krad<sup><a href="#rad-ref-3">3</a></sup> and industrial SSDs held between 7 and 55 krad<sup><a href="#rad-ref-4">4</a></sup>.</li>
           <li>SLC flash holds more margin than MLC. In heavy-ion and proton tests of a 3D NAND part, SLC mode was far less sensitive to upsets than MLC, about ten times less near the threshold LET<sup><a href="#rad-ref-5">5</a></sup>.</li>
@@ -1380,11 +1375,11 @@ img.logo{width:min(420px,90vw);height:auto;margin:0 0 22px;border-radius:var(--r
       </div></details>
       <details class="more"><summary>16 nm versus 45 nm</summary><div>
         <p>The flight computers flying today use a 45 nm processor. I built the recorder around a 16 nm FinFET processor and worked through whether the smaller node raised the upset risk.</p>
-        <p>I found <a href="https://static.asminternational.org/EDFA/201605/files/assets/basic-html/page-21.html">published SRAM data</a> showing about an order of magnitude fewer soft errors on FinFET SRAM than on planar SRAM at the same node, because the volume a particle can deposit charge into shrinks faster than the charge a bit needs to hold its state. FinFETs are also less prone to latch-up.</p>
+        <p>I found <a href="https://static.asminternational.org/EDFA/201605/files/assets/basic-html/page-21.html">published SRAM data</a> showing about an order of magnitude fewer soft errors on FinFET SRAM than on planar SRAM at the same node, because the charge a particle can deposit in a FinFET drops faster than the charge a bit needs to hold its state. FinFETs are also less prone to latch-up.</p>
         <p>I also found that very small nodes can be <a href="https://www.osti.gov/pages/servlets/purl/1238670">upset directly by low-energy protons</a>, and that no FinFET SRAM data from low Earth orbit has been published. So I kept error correction, scrubbing and a latch-up limit on every rail of the recorder regardless of node.</p>
       </div></details>
       <details class="more"><summary>Upset rate estimation with CREME96</summary><div>
-        <p>I set up an upset rate estimate in CREME96, which needs the particle environment along the orbit and each part's cross-section curve.</p>
+        <p>I planned an upset rate estimate in CREME96, which needs the particle environment along the orbit and each part's cross-section curve.</p>
         <p>For the environment I ran the AP8 and AE8 trapped-particle models along the station's orbit at 10-second steps. The station spends about 118 minutes a day in the South Atlantic Anomaly at solar max. For the parts I planned a beam test at the Texas A&amp;M cyclotron, with each candidate card's upsets fit to a Weibull curve and fed into a CREME96 rate. My plan included a tantalum spot shield around a single card, which saves far more mass than thickening the whole enclosure.</p>
         <div class="strip c2"><figure><img loading="lazy" class="contain" src="img/saa-map-hero.jpg" alt="Map of proton flux above 10 MeV at 420 km with the ISS ground track"><figcaption>Proton flux above 10 MeV at 420 km from my AP8 run, with the ISS ground track. The bright patch is the South Atlantic Anomaly.</figcaption></figure><figure><img loading="lazy" class="contain" src="img/b_flux_vs_time_6h.jpg" alt="Modeled proton and electron flux along the orbit over six hours"><figcaption>Six hours of modeled proton and electron flux along the station's orbit.</figcaption></figure></div>
       </div></details>
