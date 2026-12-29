@@ -33,7 +33,7 @@ for d, _, files in os.walk(dist):
             moved += k
         else:
             # Early in the head and inline, so a visit counts before the rest of the page has downloaded.
-            tag = "<script>window.__PH=%s;\n%s</script>\n" % (json.dumps(dict(cfg, home=pre + "index.html")), track)
+            tag = "<script>window.__PH=%s;\n%s</script>\n" % (json.dumps(dict(cfg, home="" if os.path.relpath(p, dist) == "index.html" else pre + "index.html")), track)
             html, k = re.subn(r"(<meta charset=[^>]*>)", lambda x: x.group(1) + "\n" + tag, html, count=1, flags=re.I)
             n += k
         if not k:
