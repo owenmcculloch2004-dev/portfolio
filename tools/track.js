@@ -31,7 +31,8 @@
   if(ref) ref=ref.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,64)||null;
   var loaded=false, bar=null, anon=false, replay=false;
   function on(){return window.posthog&&posthog.__loaded&&get()!=='no';}
-  function send(name,props){if(on())try{posthog.capture(name,props,{send_instantly:true,transport:document.hidden?'sendBeacon':undefined});}catch(e){}}
+  // leaving: use a beacon, because the browser cancels an ordinary request when the page goes away.
+  function send(name,props,leaving){if(on())try{posthog.capture(name,props,{send_instantly:true,transport:leaving||document.hidden?'sendBeacon':undefined});}catch(e){}}
   // Time-ordered UUID, the format PostHog uses for visitor and session ids.
   function uuid7(){var b=new Uint8Array(16),t=Date.now(),i;crypto.getRandomValues(b);for(i=5;i>=0;i--){b[i]=t%256;t=Math.floor(t/256);}
     b[6]=b[6]&15|112;b[8]=b[8]&63|128;var h='';for(i=0;i<16;i++){h+=(b[i]+256).toString(16).slice(1);if(i===3||i===5||i===7||i===9)h+='-';}return h;}
@@ -43,7 +44,7 @@
     window.addEventListener('scroll',depth,{passive:true});
     window.addEventListener('hashchange',function(){top=0;send('$pageview');});
     function hide(){if(!seen)return;total+=Date.now()-seen;seen=0;hiddenAt=Date.now();depth();videos(true);
-      if(total-sent>=1000){sent=total;send('visit_progress',{seconds_visible:Math.round(total/1000),max_scroll_percent:top,tab:tab()});}}
+      if(total-sent>=1000){sent=total;send('visit_progress',{seconds_visible:Math.round(total/1000),max_scroll_percent:top,tab:tab()},true);}}
     function back(){if(seen)return;seen=Date.now();
       // A phone keeps the tab open for days. Coming back to it loads nothing, so count it here after 30 minutes.
       if(hiddenAt&&Date.now()-hiddenAt>18e5){total=sent=0;top=0;send('$pageview',{returned_to_open_tab:true});}}
@@ -54,7 +55,7 @@
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/\.pdf([?#]|$)/i.test(a.href))send('file_opened',{file:a.href.split(/[?#]/)[0].split('/').pop(),download:a.hasAttribute('download')});},true);
     document.addEventListener('toggle',function(e){var d=e.target;if(d.tagName==='DETAILS'&&d.open&&d.id)send('section_opened',{section:d.id});},true);
     var clips=[];
-    function videos(flush){clips.forEach(function(c){if((flush||c.v.paused)&&c.s-c.d>=3){c.d=c.s;send('video_watched',{video:c.n,seconds:Math.round(c.s)});}});}
+    function videos(flush){clips.forEach(function(c){if((flush||c.v.paused)&&c.s-c.d>=3){c.d=c.s;send('video_watched',{video:c.n,seconds:Math.round(c.s)},flush);}});}
     function ready(){
       document.querySelectorAll('video').forEach(function(v){var c={v:v,s:0,d:0,t:null,n:(v.currentSrc||v.src||(v.querySelector('source')||{}).src||'').split('/').pop()};clips.push(c);
         v.addEventListener('timeupdate',function(){var x=v.currentTime;if(c.t!==null&&x>c.t&&x-c.t<2)c.s+=x-c.t;c.t=x;if(!c.n)c.n=(v.currentSrc||'').split('/').pop();});
@@ -76,16 +77,22 @@
         document.cookie=n+'=; Max-Age=0; path=/; domain=.'+d;document.cookie=n+'=; Max-Age=0; path=/; domain='+d;}
       document.cookie=n+'=; Max-Age=0; path=/';}});}catch(e){}
   }
+  // The id PostHog already gave this browser, if it has been here before.
+  function visitor(){
+    var k='ph_'+cfg.key+'_posthog',v=null;
+    try{v=(JSON.parse(localStorage.getItem(k))||{}).distinct_id;}catch(e){}
+    if(!v)try{document.cookie.split(';').forEach(function(c){c=c.trim();if(c.indexOf(k+'=')===0)v=(JSON.parse(decodeURIComponent(c.slice(k.length+1)))||{}).distinct_id;});}catch(e){}
+    return v||null;
+  }
   function load(cookieless){
     if(loaded) return; loaded=true; anon=cookieless;
-    var id=uuid7(), sid=uuid7(), early=false;
+    var id=uuid7(), sid=uuid7(), early=false, known=visitor();
     if(!cookieless){ if(ref){try{localStorage.setItem('pf-ref',ref);}catch(e){}} else {try{ref=localStorage.getItem('pf-ref');}catch(e){}} }
     // PostHog loader (standard snippet)
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group alias set_config startSessionRecording stopSessionRecording getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     // Someone who leaves before PostHog has loaded still counts: send the page view by itself on the way out.
     function leave(){
       if(early||cookieless||get()==='no'||(window.posthog&&posthog.__loaded)||!navigator.sendBeacon)return; early=true;
-      var known=null;try{var m=JSON.parse(localStorage.getItem('ph_'+cfg.key+'_posthog'));known=m&&m.distinct_id;}catch(e){}
       var who=mark(),p={distinct_id:known||id,$session_id:sid,$window_id:sid,$host:location.host,$pathname:location.pathname,$current_url:location.href,
         $referrer:document.referrer||'$direct',$referring_domain:document.referrer?new URL(document.referrer).host:'$direct',$raw_user_agent:nav.userAgent,
         $screen_width:screen.width,$screen_height:screen.height,$timezone:tz,$lib:'web',title:document.title,consent_mode:window.__PF_MODE,left_before_load:true};
@@ -112,15 +119,17 @@
       loaded:function(ph){
         if(ref){ph.register({ref:ref});}
         var who=mark(),p={site_version:cfg.version||'',consent_mode:cookieless?'anonymous':window.__PF_MODE};
-        if(via)p.via=via;if(who)p.internal=who;
-        ph.register(p);
+        if(who)p.internal=who;
+        ph.register(p);if(via)ph.register_for_session({via:via});
         if(!cookieless){if(who)ph.setPersonProperties({$internal_or_test_user:true});if(ref)ph.setPersonProperties({ref:ref},{first_ref:ref});}
         // The site is one page with tabs (#work, #recorder and so on), so each tab counts as its own page view.
         watchVisit();
       }
     };
     if(cookieless){opts.cookieless_mode='always';opts.person_profiles='never';opts.persistence='memory';}
-    else{opts.persistence='localStorage+cookie';opts.person_profiles='always';opts.cookie_expiration=395;opts.bootstrap={distinctID:id,sessionID:sid};}
+    else{opts.persistence='localStorage+cookie';opts.person_profiles='always';opts.cookie_expiration=395;
+      // Only for a first visit: a bootstrap id replaces the saved one and would make every return look like a new person.
+      if(!known)opts.bootstrap={distinctID:id,sessionID:sid};}
     posthog.init(cfg.key,opts);
   }
   function mark(){var k='pf-int',v=null;if(pf==='owner'||pf==='test'){if(!anon)try{localStorage.setItem(k,pf);}catch(e){}return pf;}

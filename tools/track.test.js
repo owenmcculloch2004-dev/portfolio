@@ -19,22 +19,23 @@ async function dec(b){if(b==null)return null;if(typeof b==='string')return b;if(
 async function visit(o){
  const evs=[],reqs=[],pend=[];let hidden=false,W;
  class RL extends ResourceLoader{fetch(u){reqs.push(u);if(/static\/array\.js/.test(u)&&!o.noLib)return Promise.resolve(Buffer.from(lib));if(/array/.test(u)&&o.noLib)return new Promise(()=>{});return Promise.resolve(Buffer.from(''));}}
- const take=(url,body)=>{reqs.push(url);if(!/\/(e|i\/v0\/e)\//.test(url)&&!/\/batch/.test(url))return;pend.push((async()=>{let t=await dec(body);if(/^data=/.test(t))t=Buffer.from(decodeURIComponent(t.slice(5)),'base64').toString();let j=JSON.parse(t);j=Array.isArray(j)?j:(j.batch||[j]);j.forEach(e=>evs.push(e));})().catch(e=>evs.push({event:'DECODE_FAIL '+e.message})));};
+ const beacons=[];const take=(url,body,bc)=>{reqs.push(url);if(!/\/(e|i\/v0\/e)\//.test(url)&&!/\/batch/.test(url))return;pend.push((async()=>{let t=await dec(body);if(/^data=/.test(t))t=Buffer.from(decodeURIComponent(t.slice(5)),'base64').toString();let j=JSON.parse(t);j=Array.isArray(j)?j:(j.batch||[j]);j.forEach(e=>{evs.push(e);if(bc)beacons.push(e.event);});})().catch(e=>evs.push({event:'DECODE_FAIL '+e.message})));};
  const vc=new VirtualConsole();const errs=[];vc.on('jsdomError',e=>{if(!/Not implemented|Could not parse CSS|getTotalLength|requestAnimationFrame/.test(e.message))errs.push(e.message)});
  const dom=new JSDOM(html(o.file||'index.html'),{url:'https://owenmcculloch2004-dev.github.io/portfolio/'+(o.path||''),referrer:o.referrer||undefined,runScripts:'dangerously',pretendToBeVisual:false,resources:new RL({userAgent:o.ua||UA.desktop}),virtualConsole:vc,beforeParse(w){W=w;
   Object.defineProperty(w.document,'hidden',{get:()=>hidden,configurable:true});Object.defineProperty(w.document,'visibilityState',{get:()=>hidden?'hidden':'visible',configurable:true});
   const DTF=w.Intl.DateTimeFormat;w.Intl.DateTimeFormat=function(...a){const d=new DTF(...a);const r=d.resolvedOptions.bind(d);d.resolvedOptions=()=>({...r(),timeZone:o.tz===undefined?'America/Denver':o.tz});return d;};
+  if(o.cookie)w.document.cookie=o.cookie.split(';')[0];
   if(o.gpc)Object.defineProperty(w.navigator,'globalPrivacyControl',{value:true});
   for(const k in (o.ls||{}))w.localStorage.setItem(k,o.ls[k]);
   w.Blob.prototype.__w=w;w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}});w.scrollTo=()=>{};
   w.crypto||Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto});
   w.fetch=(u,i)=>{u=String(u.url||u);take(u,i&&i.body);return Promise.resolve(new Response(/config/.test(u)?JSON.stringify({supportedCompression:['gzip-js'],sessionRecording:{endpoint:'/s/'},autocapture_opt_out:false}):'{"status":1}',{status:200,headers:{'content-type':'application/json'}}));};
-  w.navigator.sendBeacon=(u,b)=>{take(String(u),b);return true;};
+  w.navigator.sendBeacon=(u,b)=>{take(String(u),b,1);return true;};
   w.HTMLMediaElement.prototype.pause=()=>{};w.HTMLMediaElement.prototype.play=()=>Promise.resolve();
  }});
  const api={dom,w:W,hide(){hidden=true;W.document.dispatchEvent(new W.Event('visibilitychange',{bubbles:true}));},show(){hidden=false;W.document.dispatchEvent(new W.Event('visibilitychange',{bubbles:true}));},evs,reqs};
  await sleep(o.wait||1200);if(o.act)await o.act(api);await sleep(700);await Promise.all(pend);
- const out={evs,reqs,errs,bar:(W.document.querySelector('[aria-label="Visit counting"]')||{}).textContent,ls:Object.keys(W.localStorage),cookie:W.document.cookie,w:W};return out;}
+ const out={beacons,evs,reqs,errs,bar:(W.document.querySelector('[aria-label="Visit counting"]')||{}).textContent,ls:Object.keys(W.localStorage),cookie:W.document.cookie,w:W};return out;}
 const names=r=>r.evs.map(e=>e.event);const P=(r,n)=>r.evs.filter(e=>e.event===n);
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'PASS ':'FAIL ')+n+(c?'':'  '+JSON.stringify(x)));};
 const btn=(a,t)=>[...a.w.document.querySelectorAll('[aria-label="Visit counting"] button')].find(b=>b.textContent===t).click();
@@ -47,6 +48,12 @@ const btn=(a,t)=>[...a.w.document.querySelectorAll('[aria-label="Visit counting"
  jobs.push(visit({act:async a=>{a.w.location.hash='#recorder';await sleep(300);a.w.location.hash='#documents';}}).then(r=>ok('tabs count',P(r,'$pageview').length===3,names(r))));
  jobs.push(visit({noLib:true,path:'?ref=Dylan',act:async a=>{a.hide();a.w.dispatchEvent(new a.w.Event('pagehide'));}}).then(r=>ok('leaves before load: one direct page view',r.evs.length===1&&r.evs[0].event==='$pageview'&&r.evs[0].properties.left_before_load&&r.evs[0].properties.ref==='dylan'&&r.evs[0].api_key===KEY,r.evs)));
  jobs.push(visit({path:'?ref=dylan'}).then(r=>ok('named link',P(r,'$pageview')[0].properties.ref==='dylan'||P(r,'$pageview').length,P(r,'$pageview').map(e=>e.properties.ref))||console.log('   ref on first page view:',P(r,'$pageview').map(e=>e.properties.ref))));
+ jobs.push((async()=>{const a=await visit({}),id=P(a,'$pageview')[0].properties.distinct_id,ls={};for(const k of a.ls)ls[k]=a.w.localStorage.getItem(k);
+  const b=await visit({ls}),c=await visit({cookie:a.cookie});
+  ok('coming back keeps the same visitor id',P(b,'$pageview')[0].properties.distinct_id===id,[id,P(b,'$pageview')[0].properties.distinct_id]);
+  ok('coming back with only the cookie keeps the id',P(c,'$pageview')[0].properties.distinct_id===id,[id,P(c,'$pageview')[0].properties.distinct_id]);
+  const d=await visit({ls,noLib:true,act:async x=>x.hide()});ok('returning visitor who leaves early keeps the id',d.evs[0]&&d.evs[0].distinct_id===id,d.evs);})());
+ jobs.push(visit({act:async a=>{a.w.dispatchEvent(new a.w.Event('pagehide'));}}).then(r=>ok('closing the page sends progress by beacon',P(r,'visit_progress').length===1&&r.beacons.some(b=>b==='visit_progress'),[names(r),r.beacons])));
  jobs.push(visit({gpc:true}).then(r=>{const e=P(r,'$pageview')[0];ok('GPC: anonymous, nothing stored',e&&e.properties.$cookieless_mode===true&&!r.ls.length&&!r.cookie,[names(r),r.ls,r.cookie,e&&e.properties.$cookieless_mode]);}));
  jobs.push(visit({tz:'Europe/Berlin'}).then(r=>ok('Berlin: nothing before a choice',!r.evs.length&&!r.reqs.some(u=>/posthog/.test(u))&&/Accept/.test(r.bar)&&!r.ls.length,[names(r),r.reqs,r.ls])));
  jobs.push(visit({tz:''}).then(r=>ok('unknown zone: asks first',!r.evs.length&&/Accept/.test(r.bar),names(r))));
