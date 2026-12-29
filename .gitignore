@@ -2,3 +2,4 @@ dist/
 manifest.next.json
 __pycache__/
 .playwright-mcp/
+node_modules/
