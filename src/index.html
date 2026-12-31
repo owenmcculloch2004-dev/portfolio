@@ -525,7 +525,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
   <div class="wrap">
     <div class="prose">
       <p>I designed this board after finding that our flight computers outside the station were failing in orbit without a record of whether firmware or hardware failed first. It sits beside them, logs what happened and brings them back.</p>
-      <p>I designed it around embedded Linux on a PocketBeagle 2 Industrial, watched by an MSP430 supervisor that never powers off. I derated every part to NASA EEE-INST-002, gave each circuit its own calculation workbook with SPICE runs and simulated faults to size the fusing. <a href="#radiation">My radiation research</a> set the protection scheme. Storage in orbit mostly fails when its controller hangs, so I made the board power-cycle its storage and keep it under a watchdog.</p>
+      <p>I designed it around an embedded Linux module with a quad-core 1.4 GHz Arm Cortex-A53 on a 16 nm process, soldered eMMC and a -40 to 85 &deg;C rating. A 16-bit FRAM microcontroller supervises it and never powers off. It runs at up to 16 MHz on about 100 &micro;A per MHz, and its 64 KB of FRAM holds the fault log through radiation upsets and resets. I derated every part to NASA EEE-INST-002, gave each circuit its own calculation workbook with SPICE runs and simulated faults to size the fusing. <a href="#radiation">My radiation research</a> set the protection scheme. Storage in orbit mostly fails when its controller hangs, so I made the board power-cycle its storage and keep it under a watchdog.</p>
       <ul>
         <li>FRAM fault log. The supervisor writes every reset and its cause to FRAM, which keeps the record through the reset it describes.</li>
         <li>Boot redundancy. The board boots from images checked by CRC before they run and falls back to a known-good image after repeated failed boots.</li>
@@ -567,7 +567,7 @@ footer .links a{overflow-wrap:anywhere;max-width:100%}
       <details class="more"><summary>Engineering decisions <span>(9)</span></summary><div>
         <ul>
           <li>Built it around a 16 nm processor instead of the 45 nm chip flying today. Published SRAM data shows about an order of magnitude fewer soft errors on FinFET than on planar SRAM at the same node.</li>
-          <li>Put an MSP430 supervisor with FRAM beside the Linux computer, so the fault log survives the reset it records.</li>
+          <li>Put a 16-bit FRAM microcontroller beside the Linux module as its supervisor, so the fault log survives the reset it records.</li>
           <li>Ended the watchdog chain in hardware. The supervisor watches the Linux computer, a timer with no software watches the supervisor, and an analog timer cuts power after 15 minutes of silence.</li>
           <li>Set the latch-up alarms in firmware instead of fixing them in hardware. Normal current shifts every orbit, so a fixed alarm would either reset healthy hardware or miss a slow micro-latchup.</li>
           <li>Made load shedding a software setting, so the board can be tuned to the station's power rules after it is built.</li>
