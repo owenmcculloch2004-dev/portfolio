@@ -56,13 +56,14 @@ const btn=(a,t)=>[...a.w.document.querySelectorAll('[aria-label="Visit counting"
  jobs.push(visit({act:async a=>{a.w.dispatchEvent(new a.w.Event('pagehide'));}}).then(r=>ok('closing the page sends progress by beacon',P(r,'visit_progress').length===1&&r.beacons.some(b=>b==='visit_progress'),[names(r),r.beacons])));
  jobs.push(visit({gpc:true}).then(r=>{const e=P(r,'$pageview')[0];ok('GPC: anonymous, nothing stored',e&&e.properties.$cookieless_mode===true&&!r.ls.length&&!r.cookie,[names(r),r.ls,r.cookie,e&&e.properties.$cookieless_mode]);}));
  jobs.push(visit({tz:'Europe/Berlin'}).then(r=>ok('Berlin: nothing before a choice',!r.evs.length&&!r.reqs.some(u=>/posthog/.test(u))&&/Accept/.test(r.bar)&&!r.ls.length,[names(r),r.reqs,r.ls])));
+ jobs.push(visit({tz:'Europe/London'}).then(r=>ok('London: nothing before a choice',!r.evs.length&&!r.reqs.some(u=>/posthog/.test(u))&&/Accept/.test(r.bar)&&!r.ls.length,[names(r),r.reqs,r.ls])));
  jobs.push(visit({tz:''}).then(r=>ok('unknown zone: asks first',!r.evs.length&&/Accept/.test(r.bar),names(r))));
  jobs.push(visit({tz:'Europe/Berlin',ls:{'pf-track':'ok'}}).then(r=>ok('Berlin old accept: asked again',!r.evs.length&&/Accept/.test(r.bar),names(r))));
  jobs.push(visit({tz:'Europe/Berlin',act:async a=>{btn(a,'Accept');await sleep(1200);}}).then(r=>ok('Berlin accept: counted, replay on',P(r,'$pageview').length===1&&r.w.posthog.config.disable_session_recording===false,[names(r),r.w.posthog&&r.w.posthog.config&&r.w.posthog.config.disable_session_recording])));
  jobs.push(visit({tz:'Europe/Berlin',act:async a=>{btn(a,'Decline');await sleep(1200);}}).then(r=>ok('Berlin decline: anonymous',P(r,'$pageview').length===1&&P(r,'$pageview')[0].properties.$cookieless_mode===true&&r.ls.join()==='pf-track'&&!r.cookie,[names(r),r.ls])));
  jobs.push(visit({}).then(r=>ok('US before OK: replay off, notice up',r.w.posthog.config.disable_session_recording===true&&/Opt out/.test(r.bar)&&!r.reqs.some(u=>/recorder/.test(u)),[r.bar,r.reqs])));
  jobs.push(visit({act:async a=>{btn(a,'OK');await sleep(500);}}).then(r=>ok('US after OK: replay on',r.w.posthog.config.disable_session_recording===false&&!r.bar&&r.reqs.some(u=>/recorder/.test(u)),r.reqs)));
- jobs.push(visit({ls:{'pf-track':'ok2'}}).then(r=>ok('returning after OK: replay on, no notice',r.w.posthog.config.disable_session_recording===false&&!r.bar,r.bar)));
+ jobs.push(visit({ls:{'pf-track':'ok3'}}).then(r=>ok('returning after OK: replay on, no notice',r.w.posthog.config.disable_session_recording===false&&!r.bar,r.bar)));
  jobs.push(visit({act:async a=>{btn(a,'Opt out');await sleep(300);a.n=a.evs.length;a.w.location.hash='#work';a.hide();await sleep(1500);a.after=a.evs.length;}}).then(r=>ok('opt out: cleaned',r.ls.join()==='pf-track'&&!r.cookie,[r.ls,r.cookie,names(r)])||0));
  jobs.push(visit({ls:{'pf-track':'no'}}).then(r=>ok('opted out: nothing sent',!r.evs.length&&!r.reqs.some(u=>/posthog/.test(u)),names(r))));
  jobs.push(visit({path:'?pf=test'}).then(r=>ok('test visit marked',P(r,'$pageview')[0]&&r.ls.includes('pf-int')&&r.evs.some(e=>JSON.stringify(e).includes('$internal_or_test_user')),r.evs.map(e=>[e.event,e.properties.internal]))));
