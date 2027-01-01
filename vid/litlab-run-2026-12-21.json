@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-21",
+  "topic": "Radiation effects on electronics and memory in space",
+  "fallback_topic_used": false,
+  "fallback_rule": "CubeSat and small satellite systems if under about 15,000 papers; not needed",
+  "source": "OpenAlex works API (free tier, API key, no paid credits)",
+  "query": {
+    "filter": "title_and_abstract.search",
+    "text": "\"single event upset\" OR \"single-event effect\" OR \"single event effects\" OR \"total ionizing dose\" OR \"radiation hardness\" OR \"radiation-hardened\" OR \"radiation hardened\" OR \"radiation tolerant\" OR \"soft error\" OR \"displacement damage\" OR \"single event latchup\" OR \"single-event transient\"",
+    "years": "all"
+  },
+  "counts": {
+    "openalex_matched": 34157,
+    "fetched": 34157,
+    "dropped": {
+      "fusion materials topic": 1934,
+      "record type": 112,
+      "field off topic": 396,
+      "no title": 1
+    },
+    "kept": 31714,
+    "on_map_citation_connected": 22765,
+    "kept_but_not_connected": 8949,
+    "citation_links_in_corpus": 150593,
+    "citation_links_on_map": 150147,
+    "communities_found": 36,
+    "groups_shown": 14,
+    "louvain_modularity": 0.606,
+    "papers_on_map_with_lab": 20870,
+    "distinct_labs_on_map": 3987
+  },
+  "groups": [
+    {
+      "name": "srams · single-event · finfet",
+      "papers": 3237
+    },
+    {
+      "name": "solar cell · active pixel · cmos image sensors",
+      "papers": 3010
+    },
+    {
+      "name": "mos transistors · nmosfet · depleted",
+      "papers": 2898
+    },
+    {
+      "name": "combinational · dram · vlsi",
+      "papers": 2241
+    },
+    {
+      "name": "neural networks · embedded systems · fault injection",
+      "papers": 2240
+    },
+    {
+      "name": "sram-based fpgas · programmable gate array · fault injection",
+      "papers": 2181
+    },
+    {
+      "name": "sram cell · highly reliable · latch",
+      "papers": 1760
+    },
+    {
+      "name": "phase-locked loop · sige hbts · pulsed laser",
+      "papers": 1534
+    },
+    {
+      "name": "gan hemts · sic mosfets · single-event burnout",
+      "papers": 1233
+    },
+    {
+      "name": "floating gate · nand flash memory · resistive random",
+      "papers": 738
+    },
+    {
+      "name": "optical fibers · silicon photonic · bragg grating",
+      "papers": 694
+    },
+    {
+      "name": "lead tungstate · plastic scintillators · scintillation crystals",
+      "papers": 391
+    },
+    {
+      "name": "max phases · high entropy · cubic zirconia",
+      "papers": 176
+    },
+    {
+      "name": "smaller communities",
+      "papers": 432
+    }
+  ],
+  "top_labs": [
+    {
+      "name": "Chinese Academy of Sciences",
+      "papers": 935
+    },
+    {
+      "name": "European Organization for Nuclear Research",
+      "papers": 808
+    },
+    {
+      "name": "Vanderbilt University",
+      "papers": 749
+    },
+    {
+      "name": "Centre National de la Recherche Scientifique",
+      "papers": 720
+    },
+    {
+      "name": "United States Naval Research Laboratory",
+      "papers": 507
+    },
+    {
+      "name": "University of Chinese Academy of Sciences",
+      "papers": 501
+    },
+    {
+      "name": "Sandia National Laboratories",
+      "papers": 471
+    },
+    {
+      "name": "Goddard Space Flight Center",
+      "papers": 453
+    },
+    {
+      "name": "Jet Propulsion Laboratory",
+      "papers": 410
+    },
+    {
+      "name": "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+      "papers": 388
+    },
+    {
+      "name": "Universidade Federal do Rio Grande do Sul",
+      "papers": 354
+    },
+    {
+      "name": "Harbin Institute of Technology",
+      "papers": 301
+    },
+    {
+      "name": "National University of Defense Technology",
+      "papers": 271
+    },
+    {
+      "name": "Politecnico di Torino",
+      "papers": 271
+    },
+    {
+      "name": "University of Padua",
+      "papers": 265
+    }
+  ],
+  "labs_backfill_existing_batch": {
+    "batch": "Radiation Effects and Mitigation in Space Memories (Dec 20)",
+    "records_asked": 811,
+    "records_with_lab": 721,
+    "openalex_calls": 17,
+    "cost_usd_free_allowance": 0.0017
+  },
+  "cost": {
+    "paid_spend_usd": 0.0,
+    "openalex_calls_total": 193,
+    "openalex_calls_breakdown": {
+      "size_probes": 3,
+      "field_topic_breakdown": 2,
+      "big_harvest": 171,
+      "labs_backfill": 17
+    },
+    "openalex_usage_usd_against_free_daily_allowance": 0.1777,
+    "openalex_free_daily_allowance_usd": 1.0,
+    "openalex_prepaid_balance_usd": 0.0,
+    "model_calls": 0,
+    "note": "OpenAlex reports $0.001 per list call against a free $1/day allowance; prepaid balance is $0, so nothing can be billed. No Claude calls in the big run."
+  },
+  "build_seconds": 173,
+  "method": {
+    "filter": "kept OpenAlex primary-topic fields Engineering, Physics and Astronomy, Materials Science, Computer Science, Earth and Planetary Sciences, Energy; dropped the topic 'Fusion materials and technologies', retractions and non-paper record types",
+    "groups": "Louvain communities of the in-corpus citation graph (largest connected component); groups of 150+ papers named by their most distinctive title phrases (tf-idf), the rest pooled",
+    "lab": "a paper's lab is its first listed institution in OpenAlex authorships; all listed institutions are searchable",
+    "layout": "group centres from group-to-group citation counts; each group laid out on its own (DrL / Fruchterman-Reingold) and packed without overlap"
+  },
+  "videos": [
+    {
+      "file": "litlab-walkthrough-v2.mp4",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 54.0,
+      "bytes": 7539133,
+      "crf": 23,
+      "audio": false
+    },
+    {
+      "file": "litlab-groups.mp4",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 88.5,
+      "bytes": 7694461,
+      "crf": 23,
+      "audio": false
+    }
+  ],
+  "recording": {
+    "walkthrough_v2": "recut of the existing real walkthrough; every text screen held at least 4 s by holding real frames from the same footage",
+    "groups": "real Chrome DevTools screencast of the running LitLab map page at 1920x1080 driven by real mouse moves and clicks; a small cursor marker follows the real mouse because headless capture has no OS cursor"
+  }
+}

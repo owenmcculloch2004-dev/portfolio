@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<script>window.__PH={"key": "phc_vysJmF47epvm4axKx8NXdrFeAZ7EfEFZhtb2VYUrwu3Y", "host": "https://us.i.posthog.com", "version": "2026-12-15", "home": "../../index.html"};
+// Visit counting for the public copy of the portfolio. tools/build.py writes this into the head of every page.
+// Three modes, picked in the browser (the site is static, so the time zone stands in for location):
+//  1. Opt-in regions (EU, EEA, United Kingdom, Switzerland and nearby, or a hidden time zone): nothing loads, is stored or is sent until a choice.
+//     Accept turns on full counting and replays. Decline (or a privacy signal) counts the visit only anonymously
+//     with PostHog's cookieless mode. "Stop counting" turns everything off.
+//  2. Everywhere else (US and the rest): visits are counted from the start with a short notice and an
+//     Opt out button. Replays and copied text start only after OK, because US wiretap suits target recording without consent.
+//  3. Browsers sending Global Privacy Control or Do Not Track: counted anonymously with cookieless mode
+//     (no cookies or storage, a server-side hash that changes daily). Needs "Cookieless tracking" on in PostHog.
+// The UK lets plain counting go without a yes since 2026, but not following one visitor from visit to visit (ICO guidance, April 2026).
+// A stored "no" turns everything off.
+// Marking your own visits: open the site once with ?pf=owner (or ?pf=test) in that browser. PostHog's
+// "Internal / Test users" filter then leaves them out. ?pf=anon forces the anonymous mode for one page load.
+(function(){
+  var cfg=window.__PH||{};
+  if(!cfg.key) return;
+  document.documentElement.classList.add('has-pf');
+  var LS='pf-track';
+  var nav=navigator||{};
+  var gpc=nav.globalPrivacyControl===true||nav.doNotTrack==='1'||window.doNotTrack==='1'||nav.msDoNotTrack==='1';
+  var tz=''; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  // Opt-in regions: every Europe/* zone, plus European islands and outermost regions. An unknown zone, or UTC, which browsers that hide it say, counts as opt-in.
+  var OPTIN_EXTRA=/^(UTC|GMT|GB|Etc\/.*|Africa\/Ceuta|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta)|Indian\/(Reunion|Mayotte)|America\/(Guadeloupe|Martinique|Cayenne|St_Barthelemy|Marigot))$/;
+  var optin=!tz||/^Europe\//.test(tz)||OPTIN_EXTRA.test(tz);
+  window.__PF_MODE=optin?'optin':(gpc?'signal':'optout');
+  function get(){try{return localStorage.getItem(LS);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(LS,v);}catch(e){}}
+  var ref=null,pf=null,via=null;
+  try{var q=new URLSearchParams(location.search);ref=q.get('ref');pf=q.get('pf');via=q.get('via');}catch(e){}
+  if(!/^(owner|test|anon|early)$/.test(pf||''))pf=null;
+  if(via)via=via.replace(/[^A-Za-z0-9._\/-]/g,'').slice(0,120)||null;
+  if(ref) ref=ref.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,64)||null;
+  var loaded=false, bar=null, anon=false, replay=false, off=false;
+  // PostHog forgets an opt out once its storage is cleared, so this has the last word: nothing after a no, nothing in full after a Decline.
+  function live(){var g=get();return !off&&g!=='no'&&(anon||g!=='cl');}
+  function on(){return window.posthog&&posthog.__loaded&&live();}
+  // leaving: use a beacon, because the browser cancels an ordinary request when the page goes away.
+  function send(name,props,leaving){if(on())try{posthog.capture(name,props,{send_instantly:true,transport:leaving||document.hidden?'sendBeacon':undefined});}catch(e){}}
+  function more(name,props,leaving){if(!anon)send(name,props,leaving);} // not for visits that are counted anonymously
+  // Time-ordered UUID, the format PostHog uses for visitor and session ids.
+  function uuid7(){var b=new Uint8Array(16),t=Date.now(),i;crypto.getRandomValues(b);for(i=5;i>=0;i--){b[i]=t%256;t=Math.floor(t/256);}
+    b[6]=b[6]&15|112;b[8]=b[8]&63|128;var h='';for(i=0;i<16;i++){h+=(b[i]+256).toString(16).slice(1);if(i===3||i===5||i===7||i===9)h+='-';}return h;}
+  // Phones rarely tell a page that it is closing. Hiding is the last moment that is reliable, so report there.
+  function watchVisit(){
+    var seen=document.hidden?0:Date.now(), total=0, sent=0, hiddenAt=0, top=0, told={};
+    // What this visit came to. It goes along with visit_progress, so that one event tells how much somebody took in.
+    var did=fresh();function fresh(){return {active:0,tabs:{},read:{},files:0,videos:{},clicks:0,away:0,engaged:false};}
+    // The tab, also when the address names a place inside it, such as a footnote.
+    function tab(){var h=location.hash.slice(1),x=h&&document.getElementById(h),v=x&&x.closest&&x.closest('.view');return v?v.id:h||'home';}
+    // Somebody who has not moved, scrolled, pressed or watched anything for five minutes is taken to be gone until they do.
+    var IDLE=3e5, used=Date.now(), pulse=used;
+    function now(){return Math.min(Date.now(),used+IDLE);}
+    function active(){var t=Date.now(),gap=t-used-IDLE;used=t;
+      // Active: the seconds around each move, press or scroll, ten at most for one. Thirty of them make a visit that counts.
+      if(seen&&t-pulse>=500){did.active+=Math.min(1e4,t-pulse)/1000;pulse=t;if(did.active>=30&&!did.engaged){did.engaged=true;more('visit_engaged',{tab:here,tabs_seen:count(did.tabs)});}}
+      if(gap>0&&seen){seen+=gap;since+=gap;Object.keys(reads).forEach(function(id){if(reads[id].t)reads[id].t+=gap;});}}
+    ['pointermove','pointerdown','touchstart','keydown','scroll'].forEach(function(k){window.addEventListener(k,active,{passive:true,capture:true});});
+    function count(o){return Object.keys(o).length;}
+    var here=tab(), since=seen, reads={};did.tabs[here]=1;
+    // Seconds on the tab that is being left, and in each section (3 seconds or more since the last report).
+    function tabTime(leaving){var s=since?Math.round((now()-since)/1000):0;since=document.hidden?0:now();if(s>=1)more('tab_time',{tab:here,seconds:s},leaving);}
+    function readTime(leaving){Object.keys(reads).forEach(function(id){var x=reads[id];if(x.t){x.s+=Math.max(0,now()-x.t)/1000;x.t=document.hidden?0:now();}
+      if(x.s>=3){more('section_time',{section:id,seconds:Math.round(x.s)},leaving);x.s=0;}});}
+    function depth(){var d=document.documentElement,h=d.scrollHeight;if(h)top=Math.max(top,Math.min(100,Math.round(100*(window.pageYOffset+window.innerHeight)/h)));}
+    // The furthest quarter of each tab, each once, and only after somebody has scrolled there.
+    window.addEventListener('scroll',function(){depth();var q=top>=98?100:Math.floor(top/25)*25;if(q>(told[here]||0)&&window.pageYOffset>0){told[here]=q;more('scroll_depth',{tab:here,percent:q});}},{passive:true});
+    window.addEventListener('hashchange',function(){active();tabTime();here=tab();top=0;did.tabs[here]=1;send('$pageview');});
+    function hide(){if(!seen)return;total+=Math.max(0,now()-seen);seen=0;did.away++;if(!anon&&live())seenBefore();hiddenAt=Date.now();depth();videos(true);tabTime(true);readTime(true);since=0;
+      if(total-sent>=1000){sent=total;var p={seconds_visible:Math.round(total/1000),max_scroll_percent:top,tab:tab()};
+        if(!anon){p.active_seconds=Math.round(did.active);p.tabs_seen=count(did.tabs);p.sections_read=count(did.read);p.files_opened=did.files;p.videos_watched=count(did.videos);p.clicks=did.clicks;p.times_left=did.away;}
+        send('visit_progress',p,true);}}
+    function back(){if(seen)return;seen=since=used=pulse=Date.now();Object.keys(reads).forEach(function(id){if(reads[id].on)reads[id].t=seen;});
+      // A phone keeps the tab open for days. Coming back to it loads nothing, so count it here after 30 minutes.
+      if(hiddenAt&&Date.now()-hiddenAt>18e5){total=sent=0;top=0;told={};did=fresh();did.tabs[here]=1;if(!anon)try{posthog.register(seenBefore());}catch(e){}send('$pageview',{returned_to_open_tab:true});}}
+    document.addEventListener('visibilitychange',function(){document.hidden?hide():back();});
+    window.addEventListener('pagehide',hide);
+    window.addEventListener('pageshow',function(e){if(e.persisted)back();});
+    // Files, opened sections, sections read for two seconds and videos watched.
+    document.addEventListener('click',function(e){did.clicks++;var t=e.target.closest?e.target:null,b;
+      // Sharing: which button, and which way in the small menu. Our own words on both, never an address.
+      if(t&&(b=t.closest('.smenu [role=menuitem]')))more('share_used',{how:b.textContent.toLowerCase().slice(0,30),tab:here},true);
+      else if(t&&(b=t.closest('button.share:not(.pchoices),[data-share]')))more('share_opened',{what:b.getAttribute('data-share')||(b.closest('details')||{}).id||here,tab:here});
+      tried(t);
+      var a=t&&t.closest('a[href]');if(!a)return;
+      if(/^(mailto:[^?]+@|tel:)/.test(a.href))more('contact_clicked',{how:a.protocol.slice(0,-1)},true);
+      else if(/^https?:/.test(a.protocol)&&a.host!==location.host)more(/(^|\.)linkedin\.com\/in\//.test(a.hostname+a.pathname)?'contact_clicked':'outbound_click',{how:a.hostname.replace(/^www\./,''),to:a.hostname+a.pathname},true);
+      if(/\.pdf([?#]|$)/i.test(a.href)&&++did.files)send('file_opened',{file:a.href.split(/[?#]/)[0].split('/').pop(),download:a.hasAttribute('download')});},true);
+    document.addEventListener('toggle',function(e){var d=e.target;if(d.tagName==='DETAILS'&&d.open&&d.id)send('section_opened',{section:d.id});},true);
+    // Only with a yes, like replays, and only text of the page, never out of a field.
+    document.addEventListener('copy',function(){var f=document.activeElement,t=replay&&!(f&&/^(INPUT|TEXTAREA)$/.test(f.tagName))?String(window.getSelection()||'').trim():'';if(t)more('text_copied',{text:t.slice(0,200),tab:tab()});});
+    window.addEventListener('afterprint',function(){more('page_printed',{tab:tab()});});
+    // The dosing simulator: each of its controls once. Sliders moved by touch or key send no click.
+    var sim=null;function tried(t){var b=sim&&t&&t.closest&&t.closest('button[id],input[id],select[id]');if(b&&!sim[b.id]){sim[b.id]=1;more('simulator_used',{control:b.id,controls_used:count(sim)});}}
+    document.addEventListener('input',function(e){tried(e.target);},true);
+    var clips=[];
+    function videos(flush){clips.forEach(function(c){if((flush||c.v.paused)&&c.s-c.d>=3){c.d=c.s;did.videos[c.n]=1;send('video_watched',{video:c.n,seconds:Math.round(c.s),percent:!anon&&c.v.duration>0&&isFinite(c.v.duration)?Math.min(100,Math.round(100*c.s/c.v.duration)):undefined,sound:anon?undefined:!!c.a},flush);}});}
+    // The start of a video (two seconds of it), then each quarter of it that was really watched.
+    function quarter(c){var l=c.v.duration,q=l>0&&isFinite(l)?Math.min(100,Math.floor((100*c.s/l+1)/25)*25):0;
+      if(!c.q&&c.s>=2){c.q=1;more('video_started',{video:c.n,sound:!!c.a,by_itself:c.auto&&c.v.muted,tab:here});}
+      if(c.q&&q>c.q){c.q=q;more(q===100?'video_finished':'video_progress',{video:c.n,percent:q,sound:!!c.a,by_itself:c.auto&&c.v.muted});}}
+    // How fast this page came, and how: opened, reloaded, or back from another page.
+    function speed(){var n,p=window.performance;try{n=p.getEntriesByType('navigation')[0];}catch(e){}if(!n||!(n.loadEventEnd>0))return;
+      var kb=0;p.getEntriesByType('resource').forEach(function(x){kb+=x.transferSize||0;});
+      more('page_speed',{first_byte_ms:Math.round(n.responseStart),ready_ms:Math.round(n.domContentLoadedEventEnd),loaded_ms:Math.round(n.loadEventEnd),kilobytes:Math.round((kb+(n.transferSize||0))/1024),arrived_by:n.type});}
+    if(document.readyState==='complete')setTimeout(speed,0);else window.addEventListener('load',function(){setTimeout(speed,1500);});
+    function ready(){here=tab();if(document.getElementById('scene')&&document.getElementById('wxSlider'))sim={};
+      document.querySelectorAll('video').forEach(function(v){var c={v:v,s:0,d:0,t:null,auto:v.hasAttribute('data-auto'),n:(v.currentSrc||v.src||(v.querySelector('source')||{}).src||'').split('/').pop()};clips.push(c);
+        v.addEventListener('timeupdate',function(){var x=v.currentTime;if(c.t!==null&&x>c.t&&x-c.t<2){c.s+=x-c.t;if(!c.auto||!v.muted)active();if(!c.n)c.n=(v.currentSrc||'').split('/').pop();quarter(c);if(!v.muted&&v.volume>0)c.a=true;}c.t=x;if(!c.n)c.n=(v.currentSrc||'').split('/').pop();});
+        v.addEventListener('pause',function(){videos(false);});
+        function full(){if(document.fullscreenElement===v||v.webkitDisplayingFullscreen)more('video_fullscreen',{video:c.n});}
+        v.addEventListener('fullscreenchange',full);v.addEventListener('webkitbeginfullscreen',full);});
+      if(!('IntersectionObserver' in window))return;
+      var timers={},done={};
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id,x=reads[id]=reads[id]||{s:0,t:0};
+        if(e.isIntersecting&&!x.on){x.on=true;x.t=document.hidden?0:now();}else if(!e.isIntersecting&&x.on){if(x.t)x.s+=Math.max(0,now()-x.t)/1000;x.on=false;x.t=0;}
+        if(done[id])return;
+        if(e.isIntersecting&&!timers[id])timers[id]=setTimeout(function(){timers[id]=0;if(document.hidden||done[id])return;done[id]=1;did.read[id]=1;send('section_read',{section:id});},2000);
+        else if(!e.isIntersecting&&timers[id]){clearTimeout(timers[id]);timers[id]=0;}});},{rootMargin:'-35% 0px -35% 0px'});
+      document.querySelectorAll('section[id],article[id],details[id]').forEach(function(x){if(x.id!=='privacy')io.observe(x);});
+      // Pages of the documents that are shown here, each after two seconds in view.
+      document.querySelectorAll('.viewer').forEach(function(w){var all=w.querySelectorAll('.vpages img'),file=(w.getAttribute('data-pdf')||'').split('/').pop();
+        var eye=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target,k=file+x.__page;clearTimeout(timers[k]);
+          if(e.isIntersecting&&!done[k])timers[k]=setTimeout(function(){if(document.hidden||done[k])return;done[k]=1;more('document_page_read',{file:file,page:x.__page,pages_shown:all.length});},2000);});},{rootMargin:'-35% 0px -35% 0px'});
+        [].forEach.call(all,function(x,i){x.__page=i+1;eye.observe(x);});});
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+  }
+  function wipe(){
+    try{Object.keys(localStorage).forEach(function(k){if(/^ph_|^__ph|posthog|^pf-(ref|seen)$/i.test(k))localStorage.removeItem(k);});}catch(e){}
+    try{Object.keys(sessionStorage).forEach(function(k){if(/^ph_|^__ph|posthog/i.test(k))sessionStorage.removeItem(k);});}catch(e){}
+    try{document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^ph_|posthog/i.test(n)){
+      var h=location.hostname.split('.');for(var i=0;i<h.length-1;i++){var d=h.slice(i).join('.');
+        document.cookie=n+'=; Max-Age=0; path=/; domain=.'+d;document.cookie=n+'=; Max-Age=0; path=/; domain='+d;}
+      document.cookie=n+'=; Max-Age=0; path=/';}});}catch(e){}
+  }
+  // The id PostHog already gave this browser, if it has been here before.
+  function visitor(){
+    var k='ph_'+cfg.key+'_posthog',v=null;
+    try{v=(JSON.parse(localStorage.getItem(k))||{}).distinct_id;}catch(e){}
+    if(!v)try{document.cookie.split(';').forEach(function(c){c=c.trim();if(c.indexOf(k+'=')===0)v=(JSON.parse(decodeURIComponent(c.slice(k.length+1)))||{}).distinct_id;});}catch(e){}
+    return v||null;
+  }
+  // Which visit of this browser it is, and how many days after its first one. A new visit begins after 30 minutes.
+  function seenBefore(){
+    var k='pf-seen',v=null,t=Date.now();try{v=JSON.parse(localStorage.getItem(k));}catch(e){}
+    if(!v||!(v.first>0)||!(v.n>0))v={first:t,n:0,last:0};
+    if(t-v.last>18e5)v.n++;v.last=t;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+    return {visit_number:v.n,days_since_first_visit:Math.floor((t-v.first)/864e5)};
+  }
+  function device(){var c=nav.connection||{},m=function(q){try{return window.matchMedia(q).matches;}catch(e){return undefined;}};
+    var app=/\b(Instagram|FBAN|FBAV|Snapchat|TikTok|LinkedInApp|Twitter|Discord|GSA|Slack|Reddit)(?![a-zA-Z])/.exec(nav.userAgent||'');
+    return {opened_in_app:app?{FBAN:'Facebook',FBAV:'Facebook',LinkedInApp:'LinkedIn',GSA:'Google'}[app[1]]||app[1]:undefined,portrait:m('(orientation: portrait)'),cpu_cores:nav.hardwareConcurrency,memory_gb:nav.deviceMemory,connection:c.effectiveType,saves_data:c.saveData||undefined,touch:nav.maxTouchPoints>0,pixel_ratio:window.devicePixelRatio,dark_mode:m('(prefers-color-scheme: dark)'),reduced_motion:m('(prefers-reduced-motion: reduce)'),languages:(nav.languages||[]).join(',').slice(0,80)};}
+  function load(cookieless){
+    if(loaded) return; loaded=true; anon=cookieless;
+    var id=uuid7(), sid=uuid7(), early=false, known=visitor();
+    if(!cookieless){ if(ref){try{localStorage.setItem('pf-ref',ref);}catch(e){}} else {try{ref=localStorage.getItem('pf-ref');}catch(e){}} }
+    // PostHog loader (standard snippet)
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group alias set_config startSessionRecording stopSessionRecording getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    // Someone who leaves before PostHog has loaded still counts: send the page view by itself on the way out.
+    function leave(){
+      if(early||cookieless||!live()||(window.posthog&&posthog.__loaded)||!navigator.sendBeacon)return; early=true;
+      var who=mark(),p={distinct_id:known||id,$session_id:sid,$window_id:sid,$host:location.host,$pathname:location.pathname,$current_url:location.href,
+        $referrer:document.referrer||'$direct',$referring_domain:document.referrer?new URL(document.referrer).host:'$direct',$raw_user_agent:nav.userAgent,
+        $screen_width:screen.width,$screen_height:screen.height,$timezone:tz,$lib:'web',title:document.title,consent_mode:window.__PF_MODE,left_before_load:true};
+      if(ref)p.ref=ref;if(via)p.via=via;if(who){p.internal=who;p.$set={$internal_or_test_user:true};}
+      navigator.sendBeacon((cfg.host||'https://us.i.posthog.com')+'/i/v0/e/',new Blob([JSON.stringify({api_key:cfg.key,event:'$pageview',distinct_id:p.distinct_id,properties:p,timestamp:new Date().toISOString()})],{type:'text/plain'}));
+    }
+    document.addEventListener('visibilitychange',function(){if(document.hidden)leave();});
+    window.addEventListener('pagehide',leave);
+    if(pf==='early')return;
+    var opts={
+      api_host:cfg.host||'https://us.i.posthog.com',
+      capture_pageview:true,
+      capture_pageleave:true,             // carries max scroll depth for each page view
+      autocapture:true,
+      capture_exceptions:!cookieless,     // errors of the page, for PostHog's error tracking
+      rageclick:true,
+      capture_dead_clicks:!cookieless,
+      enable_heatmaps:!cookieless,
+      capture_performance:{web_vitals:true},
+      request_queue_config:{flush_interval_ms:250}, // a phone can drop the page before the usual 3 seconds
+      disable_session_recording:!replay,
+      session_recording:{maskAllInputs:true},
+      before_send:function(e){if(!live())return null;if(early&&e&&e.event==='$pageview'){early=false;return null;}return e;},
+      disable_surveys:true,
+      loaded:function(ph){
+        if(!live())return;
+        if(ref){ph.register({ref:ref});}
+        var who=mark(),p={site_version:cfg.version||'',consent_mode:cookieless?'anonymous':window.__PF_MODE};
+        if(who)p.internal=who;
+        if(!cookieless){var d=Object.assign(seenBefore(),device());for(var k in d)if(d[k]!==undefined)p[k]=d[k];}
+        ph.register(p);if(via)ph.register_for_session({via:via});
+        if(!cookieless){if(who)ph.setPersonProperties({$internal_or_test_user:true});if(ref)ph.setPersonProperties({ref:ref},{first_ref:ref});}
+        // The site is one page with tabs (#work, #recorder and so on), so each tab counts as its own page view.
+        watchVisit();
+      }
+    };
+    if(cookieless){opts.cookieless_mode='always';opts.person_profiles='never';opts.persistence='memory';}
+    else{opts.persistence='localStorage+cookie';opts.person_profiles='always';opts.cookie_expiration=395;
+      // Only for a first visit: a bootstrap id replaces the saved one and would make every return look like a new person.
+      if(!known)opts.bootstrap={distinctID:id,sessionID:sid};}
+    posthog.init(cfg.key,opts);
+  }
+  function mark(){var k='pf-int',v=null;if(pf==='owner'||pf==='test'){if(!anon)try{localStorage.setItem(k,pf);}catch(e){}return pf;}
+    if(pf)return 'test';if(anon)return null;try{v=localStorage.getItem(k);}catch(e){}return v;}
+  function agree(){set('ok4');replay=true;if(!loaded){load(false);return;}if(window.posthog&&posthog.startSessionRecording)try{posthog.startSessionRecording();}catch(e){}}
+  function stop(){
+    off=true;set('no');
+    if(window.posthog){try{posthog.stopSessionRecording();}catch(e){}try{posthog.opt_out_capturing();}catch(e){}try{posthog.set_config({persistence:'memory',disable_persistence:true});}catch(e){}}
+    // PostHog can write its storage once more as it shuts down, so clear again after that and when the page goes away.
+    wipe(); setTimeout(wipe,300); setTimeout(wipe,1500); window.addEventListener('pagehide',wipe);
+  }
+  function show(text,buttons){
+    if(bar){bar.remove();bar=null;}
+    bar=document.createElement('div');
+    bar.setAttribute('role','region');bar.setAttribute('aria-label','Visit counting');
+    bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#15291f;border:1px solid #c9cfc8;font:15px/1.45 system-ui,sans-serif;padding:14px 16px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18)';
+    var p=document.createElement('p');p.style.cssText='margin:0 0 10px';
+    p.innerHTML=text+' <a href="'+(cfg.home||'')+'#privacy" style="color:#1f6b4a">Privacy</a>';
+    var row=document.createElement('div');row.style.cssText='display:flex;gap:10px';
+    buttons.forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];
+      x.style.cssText='flex:1 1 0;border:1px solid #15291f;border-radius:6px;padding:9px 12px;font:600 15px system-ui,sans-serif;cursor:pointer;background:#15291f;color:#fff';
+      x.onclick=function(){b[1]();if(bar){bar.remove();bar=null;}};row.appendChild(x);});
+    bar.appendChild(p);bar.appendChild(row);
+    (document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r);})).then(function(){if(bar)document.body.appendChild(bar);});
+  }
+  function decline(){ replay=false; wipe(); set('cl'); load(true); }
+  function askOptin(){
+    show('May I count your visit with PostHog analytics? Accept sets a cookie and records the pages you open, what you click, read and copy, your type of device and a replay of how you move through the site, never what you type. If you decline, your visit is counted only anonymously, with no cookies. Nothing is sold or used for ads.',
+      [['Accept',function(){agree();}],['Decline',function(){decline();}]]);
+  }
+  function noticeOptout(){
+    show('This site counts visits with PostHog analytics, using a cookie, to see how it is read and on what device. OK also lets me see what you copy and replay how you move through it, never what you type. Nothing is sold or used for ads.',
+      [['OK',function(){agree();}],['Opt out',function(){stop();}]]);
+  }
+  function noticeSignal(){
+    show('Your browser sends a privacy signal, so this site counts your visit only anonymously, with no cookies.',
+      [['OK',function(){}],['Stop counting',function(){stop();}]]);
+  }
+  // Reopened by the "Privacy choices" button on the page.
+  window.pfPrivacy=function(){
+    var c=get();
+    if(window.__PF_MODE==='optin'){
+      if(c==='no'){ show('You chose Stop counting, so nothing is counted.',[['Count anonymously',function(){set('cl');location.reload();}],['Keep it off',function(){}]]); return; }
+      if(gpc){ noticeSignal(); return; }
+      if(c==='cl'){ show('Your visit is counted only anonymously, with no cookies.',[['Accept full counting',function(){set('ok4');location.reload();}],['Stop counting',function(){stop();}]]); return; }
+      show('Your visit is counted with a cookie because you chose Accept.',[['Count anonymously',function(){decline();location.reload();}],['Stop counting',function(){stop();}]]); return;
+    }
+    if(c==='no'){ show('You opted out, so nothing is counted.',[['Count my visits',function(){try{localStorage.removeItem(LS);}catch(e){}location.reload();}],['Keep opted out',function(){}]]); return; }
+    if(window.__PF_MODE==='signal') noticeSignal();
+    else if(c==='cl') show('Your visit is counted only anonymously, with no cookies.',[['Accept full counting',function(){set('ok4');location.reload();}],['Stop counting',function(){stop();}]]);
+    else noticeOptout();
+  };
+  var c=get(); replay=c==='ok4';
+  if(c==='no'){ wipe(); return; }
+  if(pf==='anon'){ load(true); return; }
+  if(window.__PF_MODE==='optin'){
+    if(gpc||c==='cl'){ wipe(); load(true); return; }
+    if(replay){ load(false); return; }
+    askOptin();   // also asked again of anyone who accepted (ok, ok2, ok3) before all of this was part of it
+    return;
+  }
+  if(window.__PF_MODE==='signal'||c==='cl'){ load(true); return; }   // a Decline given in Europe holds elsewhere too
+  load(false);
+  if(!replay) noticeOptout();
+})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis Aerospace | Owen McCulloch</title>
+<meta name="description" content="Owen McCulloch at Aegis Aerospace: a flight recorder board, a NASA TechLeap density-sensor proposal, and AI work in a controlled-data environment.">
+<link rel="stylesheet" href="../css/site.css?v=15">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div style="background:#15291f;color:#eeefea;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center">This is my older portfolio, kept as an archive. <a style="color:#8fd3b3" href="../../">See the current one</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="id"><a class="me" href="../index.html">Owen McCulloch</a><span class="ct"><a href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a></span></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist"><li><a href="projects.html">Projects</a></li><li><a href="software.html">Software</a></li><li><a href="field.html">Field engineering</a></li><li><a href="radiation.html">Radiation research</a></li><li><a href="skills.html">Skills</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li class="cta first"><a class="pill" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></li></ul>
+</header>
+<main id="main">
+<section class="pband">
+  <div class="txt">
+    <p class="crumb"><a href="projects.html#aegis">Projects</a></p>
+    <h1>Aegis Aerospace</h1>
+    <div class="rule"></div>
+    <p class="role">Electrical Engineering Co-op, Space Flight Systems, at Aegis Aerospace, a NASA contractor flying research payloads on the outside of the International Space Station</p>
+    <p class="when">September 14 to November 20, 2026, Webster, Texas</p>
+  </div>
+  <figure class="ph"><img class="pos-50-40" src="../img/aegis-owen-flightbox.jpg" alt="Owen in a clean room suit working on SSTEF hardware"><figcaption class="cap">Me in the Aegis clean room, gowned up to work on SSTEF, flight hardware headed to the Moon</figcaption></figure>
+</section><div class="article"><div class="tiles"><div><b>26</b><span>schematic sheets I drew for a black-box flight recorder and took through critical design review</span></div><div><b>12</b><span>EMI test-load fixtures I sized with my own simulations and documented for the build</span></div><div><b>8</b><span>flight boards through a two-day, three-axis vibration test I wrote the procedure for</span></div><div><b>35</b><span>live space-weather feeds my pipeline recorded over a five-week span, with data on 27 of the 35 days</span></div></div><div class="col"><p class="note">For ten weeks I was one of about five electrical engineers on a team that builds and flies experiments outside the ISS. My main job was a board that records why a flight computer failed and brings it back. I also built test hardware and ran a vibration campaign. I fixed flight computer bugs down to the device tree. I ran a NASA proposal. Details covered by NDA are left out.</p>
+<h2 id="board">A black-box flight recorder</h2><p>On one payload, the fault logs couldn’t show whether firmware or hardware failed first. I designed a black-box flight recorder to fix that, end to end. It keeps its own log of what the flight computer was doing when it failed, and it is designed to bring a hung computer back without help from the ground.</p>
+<p>I drew the full 26-sheet schematic in Altium and took it through critical design review, where I presented the derating. The board had not been built when I left.</p>
+<h3>Latch-up drove the design</h3>
+<p>In a latch-up, one particle turns on a parasitic path inside a chip and the chip shorts its own supply. Only removing power stops it. Every power branch on my board has its own current sensing, which reports to a small supervisor processor. When a branch draws too much, the supervisor cuts it, waits for the capacitors to drain and turns it back on.</p>
+<p>A rail that still holds charge keeps the latched part alive, so I calculated the drain time. The ground can also command a branch off.</p>
+<h3>Current alarms that can move</h3>
+<p>Normal current shifts with temperature every orbit and creeps up as radiation dose builds, so a fixed alarm level either resets healthy hardware or misses the fault. I made the levels adjustable in software so they can follow what normal looks like on orbit.</p>
+<h3>Protection that still works in the cold</h3>
+<p>A resettable fuse trips by heating itself up. The colder it is, the more current it takes to trip. In a cold enough box that can be more current than the supply can give, and the fuse never opens. I paired the resettable fuses with fast electronic breakers. The breaker does the work and the fuse is the backup.</p>
+<h3>A watchdog chain that ends in hardware</h3>
+<p>The supervisor listens for a heartbeat from the main computer and resets it when the heartbeat stops. The supervisor runs code too, so a plain hardware timer watches the supervisor. That last link has no software for a particle to upset. The fault log sits in memory that survives the reset, and the computer boots from redundant storage.</p>
+<h3>Commercial parts, derated to NASA’s rules</h3>
+<p>Radiation-hardened parts were too expensive, so the board uses commercial parts and recovers from faults. I favored wide-temperature and automotive-grade versions and only designed in parts that large distributors had in stock.</p>
+<p>NASA’s EEE-INST-002 sets how far below its rating each type of part may run, and which stress counts, such as voltage for a capacitor or junction temperature for a transistor. I derated every part against it and checked the datasheet claims one at a time. Each circuit got its own calculation workbook with SPICE runs, and I simulated faults to size the fusing.</p>
+<p>The papers I would start with on how particles upset parts are listed under <a href="radiation.html#reading">Papers to read</a>.</p>
+<span id="hardware"></span><span id="emi"></span><h2 id="test">EMI fixtures and vibration test</h2><p>I engineered 12 test-load fixtures for EMI testing. Each one stands in for real hardware by drawing power, and all of that power turns to heat. I sized them with my own power and thermal simulations. Each high-power resistor sits on an aluminum plate that spreads the heat. Then I froze the design and wrote the pull list, the machining instructions and a build sheet with a drilling template and torque steps.</p>
+<p>I wrote the procedure for a two-day, three-axis vibration test of 8 flight boards and ran the campaign. Boards got a functional check between runs, and a powered board sent live data during every run. I kept the record in run order with each photo matched to its run.</p>
+<span id="uart"></span><h2 id="firmware">Debugging down to the registers</h2><p>I identified and fixed bugs on flight computers we built in house, down to the Linux kernel and the CPU registers. One was a dead UART link. A processor pin can do several jobs, and the kernel’s device tree tells it which one. I followed the link down to the pin settings and found one receive pin left off, so no data got through. Turning it on brought the link back.</p>
+<span id="payload"></span><span id="misse"></span><h2 id="build">Flight hardware assembly</h2><p>I assembled and harnessed flight hardware for a university ISS experiment in an AS9100D / ISO 9001:2015 certified shop. I masked boards for conformal coat, staked parts and redlined drawings. I wrote my own test procedures (TPSs) for the work and put in my own purchase requisitions.</p>
+<span id="tools"></span><h2 id="ai">AI inside a controlled environment</h2><p>Aegis handles export-controlled data, so most AI tools aren’t allowed near the work. I led the group’s effort to find where AI could still help inside those rules, and I taught engineers to use it on their own code and fault tracing.</p>
+<p>Any cloud service that touches that data has to meet CMMC, the Defense Department’s security standard for contractors, so a commercial chatbot can’t see a drawing. An AI tool is allowed only if it runs inside the company’s approved government cloud tenant.</p>
+<p>I created agentic software inside that CMMC-controlled environment that audited parts lists and workbooks against the released drawings. The agents ran only inside the company&#x27;s Azure Government tenant, under read and write limits I set, and only counts and pass or fail summaries left the machine.</p>
+<p>On one 500-line bill of materials, the agents worked down through the levels of the assembly drawings, rebuilt the indentured parts list and sorted every needed line change by cause. That set what to buy and what to pull from the shelf before any parts were ordered.</p>
+<p>I also prototyped RAG workflows for searching engineering documents. Plain code handled the steps with one right answer. It pulled out the text, split it along the document’s own sections and matched part numbers exactly. Many files were scans, so OCR had to be part of the plan. It stayed a prototype and was never deployed.</p>
+<h2 id="techleap">A NASA TechLeap proposal</h2><p>NASA’s TechLeap Orbital Clarity Challenge asked for low-cost ways to measure thermospheric density, pressure or drag in low Earth orbit. The sensors had to be cheap enough to fly as hosted payloads across the commercial fleet. Density sets drag, which sets where a satellite will be a day from now.</p><p>The sensors already exist. Mass spectrometers have flown on cubesats, but each one is a custom research instrument. NASA puts a single density sensor at $1 million to $10 million. Off-the-shelf ionization gauges and MEMS accelerometers have measured density too, but only on sounding rockets for a few minutes at a time. Nobody I found had packaged a cheap gauge as a drop-in payload that any host satellite could carry.</p></div>
+<figure class="inline" id="gapfig"><div class="gap-m"><h3>Already flown in orbit</h3><p><b>Mini mass spectrometer</b>Custom research instrument. NASA Goddard, two cubesats, 560 g, 1.8 W peak.</p><p><b>Solid-state oxygen sensor</b>Custom research instrument. TU Dresden, two nanosatellites.</p><h3>Flown only on sounding rockets, for minutes</h3><p><b>Off-the-shelf ionization gauges</b>Commercial parts.</p><p><b>MEMS accelerometers and a gauge</b>Commercial parts. Embry-Riddle rocket, 2022, density within 10% of the model.</p><h3>The gap I went after</h3><p class="gap"><b>Off-the-shelf parts, in orbit</b>A gauge packaged as a drop-in payload for any host satellite. I found none.</p></div><svg class="gapsvg" viewBox="0 0 760 440" role="img" aria-labelledby="gapt gapd">
+<title id="gapt">Where thermospheric density sensors sit</title><desc id="gapd">A grid with where a sensor has flown across the bottom and what it is built from up the side. Custom research instruments sit at top right, in orbit. Off-the-shelf gauges and accelerometers sit at bottom left, on sounding rockets. The bottom right, off-the-shelf parts flown in orbit on any host satellite, is empty and marked as the gap.</desc>
+<rect x="150" y="20" width="590" height="340" fill="#fbfbf8" stroke="#c9d2dd"/>
+<line x1="445" y1="20" x2="445" y2="360" stroke="#c9d2dd"/><line x1="150" y1="190" x2="740" y2="190" stroke="#c9d2dd"/>
+<text x="297" y="386" text-anchor="middle" font-size="14" fill="#4f5a68">Sounding rocket, minutes of data</text>
+<text x="592" y="386" text-anchor="middle" font-size="14" fill="#4f5a68">Orbit, months of data</text>
+<text x="445" y="420" text-anchor="middle" font-size="15" fill="#1a2330" font-weight="600">Where it has flown</text>
+<text x="138" y="101" text-anchor="end" font-size="14" fill="#4f5a68">Custom research</text><text x="138" y="119" text-anchor="end" font-size="14" fill="#4f5a68">instrument</text>
+<text x="138" y="266" text-anchor="end" font-size="14" fill="#4f5a68">Off-the-shelf</text><text x="138" y="284" text-anchor="end" font-size="14" fill="#4f5a68">parts</text>
+<text x="22" y="190" text-anchor="middle" font-size="15" fill="#1a2330" font-weight="600" transform="rotate(-90 22 190)">Built from</text>
+<circle cx="463" cy="66" r="8" fill="#14243c"/><text x="478" y="62" font-size="14" fill="#1a2330">Mini mass spectrometer</text><text x="478" y="80" font-size="12.5" fill="#4f5a68">NASA Goddard · two cubesats</text><text x="478" y="96" font-size="12.5" fill="#4f5a68">560 g, 1.8 W peak</text>
+<circle cx="463" cy="138" r="8" fill="#14243c"/><text x="478" y="134" font-size="14" fill="#1a2330">Solid-state oxygen sensor</text><text x="478" y="152" font-size="12.5" fill="#4f5a68">TU Dresden · two nanosatellites</text>
+<circle cx="168" cy="232" r="8" fill="#14243c"/><text x="183" y="228" font-size="14" fill="#1a2330">Off-the-shelf ionization gauges</text><text x="183" y="246" font-size="12.5" fill="#4f5a68">Flown on sounding rockets</text>
+<circle cx="168" cy="300" r="8" fill="#14243c"/><text x="183" y="296" font-size="14" fill="#1a2330">MEMS accelerometers and a gauge</text><text x="183" y="314" font-size="12.5" fill="#4f5a68">Embry-Riddle rocket, 2022</text><text x="183" y="330" font-size="12.5" fill="#4f5a68">Density within 10% of the model</text>
+<rect x="465" y="215" width="255" height="120" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-dasharray="7 6" rx="6"/>
+<text x="592" y="260" text-anchor="middle" font-size="15" fill="#1a2330" font-weight="600">The gap I went after</text>
+<text x="592" y="283" text-anchor="middle" font-size="13" fill="#4f5a68">An off-the-shelf gauge packaged</text><text x="592" y="301" text-anchor="middle" font-size="13" fill="#4f5a68">as a drop-in payload for</text><text x="592" y="319" text-anchor="middle" font-size="13" fill="#4f5a68">any host satellite</text>
+</svg><figcaption>Where today’s density sensors sit. Positions are by category, not to scale. Sources are NASA Goddard, TU Dresden and Embry-Riddle publications.</figcaption></figure><div class="col"><p>For the literature review I worked out how each instrument gets density. A mass spectrometer ionizes the gas that rams into it, sorts the ions by mass and counts each species, so it gives composition as well as density. An ionization gauge ionizes the gas without sorting it. Its ion current scales with how many molecules are in its chamber, so it reads total density once the ram compression into the inlet is modeled. A solid-state oxygen sensor pumps oxygen through a heated zirconia electrolyte, and the current tracks atomic oxygen, the main gas at these heights. A MEMS accelerometer measures drag deceleration, and density comes out of the drag equation once the host’s mass, area and drag coefficient are known. Drag-based methods do the same from orbit tracking with no sensor at all, but they give an average over hours.</p>
+<p>I weighed them on size, power, flight heritage and unit cost at fleet quantity. A call with the Goddard team behind the miniature mass spectrometer settled that it cost far too much to fly on many satellites, and that species data was more than the challenge needed. Commercial ionization gauges were cheap and had sounding-rocket heritage, so a gauge with a ram antechamber became my lead. I also ruled out any sensor that couldn’t sample fast enough to resolve density along the orbit.</p>
+<p>I ran the proposal for Aegis. I built the market case and a literature review of every density instrument I could find. Then, over two rounds of outreach, I cold-emailed nine researchers who had flown these instruments on rockets and satellites, at universities, NASA Goddard and two research institutes, and talked through the problem with three of them. I drafted the work plan around a sensor built from commercial parts, with most of the cost in certification and integration instead of hardware. Phase 1 closed on November 11, 2026. Our entry didn’t go forward to submission.</p>
+<p>From late September to that deadline I acted as my own capture manager on the entry. I set the bid strategy. Aegis would integrate and fly a partner lab’s sensor instead of building one, and I approached one lab at a time in ranked order. I mapped the challenge’s phases and scoring into a briefing paper and deck for the partner PI, wrote the statement-of-work items and phase schedule for the partner, and kept the work on the team’s go/no-go dates.</p>
+<h2 id="storage">eMMC and SD card radiation research</h2>
+<p>I led research into why soldered eMMC can outlast removable SD cards in orbit. My working answer is that the SD card’s controller fails before its flash cells do. I drafted a test plan around opening the parts to measure the controller and watching its supply current, and I wrote the requirements for a drop-in SLC or pSLC replacement card. The findings are on the <a href="radiation.html">Radiation research</a> page.</p>
+<p>The page also lists the papers I would start with, found with my literature review pipeline.</p>
+<h2 id="feeds">A recorder for live space weather</h2>
+<p>I developed a Python pipeline that recorded 35 live satellite and ISS instrument feeds over a five-week span, with data on 27 of the 35 days. It saves each raw file untouched with a SHA-256 fingerprint and logs every fetch, so any number can be traced back to its source. File layouts are pinned. A format change upstream raises a flag instead of quietly corrupting the data.</p>
+<p>A scheduled job restarts the recorder if it dies, and another compacts the archive each night. A viewer can be set to any past moment and redraws its screens only from the saved files. Details are on the <a href="software.html#feeds">Software</a> page.</p>
+<span id="vacuum"></span><h2 id="smaller">Smaller work</h2><ul class="res"><li>Built an AI auditor that checked the company’s quoting workbook and found formula errors in it.</li><li>Wrote a script that turns a purchase request into the file the purchasing system imports.</li><li>Built the flight harness for a suborbital locker experiment.</li><li>Characterized a donated vacuum pump rig and wrote a condition report.</li></ul></div></div>
+</main>
+<section class="contact-solo" id="contact" aria-labelledby="contact-h">
+  <div class="inner">
+    <h2 id="contact-h">Contact</h2>
+    <p class="role hook">Email me or message me on LinkedIn.</p>
+    <div class="rule"></div>
+    <div class="links"><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a><a class="big" href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a><a class="big" href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+    <p class="small">Houston, Texas.</p>
+  </div>
+</section>
+<div class="foot-bar"><span>Owen McCulloch, Houston, Texas</span><span><a href="mailto:owenmcculloch2004@gmail.com">owenmcculloch2004@gmail.com</a> · <a href="https://www.linkedin.com/in/owen-d-mcculloch/">LinkedIn</a> · <a href="../docs/Owen_McCulloch_Resume.pdf" target="_blank" rel="noopener">Resume</a></span><span>Updated December 2026</span></div>
+<script src="../js/site.js?v=15"></script>
+</body>
+</html>
