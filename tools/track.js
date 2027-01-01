@@ -42,53 +42,86 @@
     b[6]=b[6]&15|112;b[8]=b[8]&63|128;var h='';for(i=0;i<16;i++){h+=(b[i]+256).toString(16).slice(1);if(i===3||i===5||i===7||i===9)h+='-';}return h;}
   // Phones rarely tell a page that it is closing. Hiding is the last moment that is reliable, so report there.
   function watchVisit(){
-    var seen=document.hidden?0:Date.now(), total=0, sent=0, hiddenAt=0, top=0;
+    var seen=document.hidden?0:Date.now(), total=0, sent=0, hiddenAt=0, top=0, told={};
+    // What this visit came to. It goes along with visit_progress, so that one event tells how much somebody took in.
+    var did=fresh();function fresh(){return {active:0,tabs:{},read:{},files:0,videos:{},clicks:0,away:0,engaged:false};}
     // The tab, also when the address names a place inside it, such as a footnote.
     function tab(){var h=location.hash.slice(1),x=h&&document.getElementById(h),v=x&&x.closest&&x.closest('.view');return v?v.id:h||'home';}
     // Somebody who has not moved, scrolled, pressed or watched anything for five minutes is taken to be gone until they do.
-    var IDLE=3e5, used=Date.now();
+    var IDLE=3e5, used=Date.now(), pulse=used;
     function now(){return Math.min(Date.now(),used+IDLE);}
-    function active(){var t=Date.now(),gap=t-used-IDLE;used=t;if(gap>0&&seen){seen+=gap;since+=gap;Object.keys(reads).forEach(function(id){if(reads[id].t)reads[id].t+=gap;});}}
+    function active(){var t=Date.now(),gap=t-used-IDLE;used=t;
+      // Active: the seconds around each move, press or scroll, ten at most for one. Thirty of them make a visit that counts.
+      if(seen&&t-pulse>=500){did.active+=Math.min(1e4,t-pulse)/1000;pulse=t;if(did.active>=30&&!did.engaged){did.engaged=true;more('visit_engaged',{tab:here,tabs_seen:count(did.tabs)});}}
+      if(gap>0&&seen){seen+=gap;since+=gap;Object.keys(reads).forEach(function(id){if(reads[id].t)reads[id].t+=gap;});}}
     ['pointermove','pointerdown','touchstart','keydown','scroll'].forEach(function(k){window.addEventListener(k,active,{passive:true,capture:true});});
-    var here=tab(), since=seen, reads={};
+    function count(o){return Object.keys(o).length;}
+    var here=tab(), since=seen, reads={};did.tabs[here]=1;
     // Seconds on the tab that is being left, and in each section (3 seconds or more since the last report).
     function tabTime(leaving){var s=since?Math.round((now()-since)/1000):0;since=document.hidden?0:now();if(s>=1)more('tab_time',{tab:here,seconds:s},leaving);}
     function readTime(leaving){Object.keys(reads).forEach(function(id){var x=reads[id];if(x.t){x.s+=Math.max(0,now()-x.t)/1000;x.t=document.hidden?0:now();}
       if(x.s>=3){more('section_time',{section:id,seconds:Math.round(x.s)},leaving);x.s=0;}});}
     function depth(){var d=document.documentElement,h=d.scrollHeight;if(h)top=Math.max(top,Math.min(100,Math.round(100*(window.pageYOffset+window.innerHeight)/h)));}
-    window.addEventListener('scroll',depth,{passive:true});
-    window.addEventListener('hashchange',function(){active();tabTime();here=tab();top=0;send('$pageview');});
-    function hide(){if(!seen)return;total+=Math.max(0,now()-seen);seen=0;if(!anon&&live())seenBefore();hiddenAt=Date.now();depth();videos(true);tabTime(true);readTime(true);since=0;
-      if(total-sent>=1000){sent=total;send('visit_progress',{seconds_visible:Math.round(total/1000),max_scroll_percent:top,tab:tab()},true);}}
-    function back(){if(seen)return;seen=since=used=Date.now();Object.keys(reads).forEach(function(id){if(reads[id].on)reads[id].t=seen;});
+    // The furthest quarter of each tab, each once, and only after somebody has scrolled there.
+    window.addEventListener('scroll',function(){depth();var q=top>=98?100:Math.floor(top/25)*25;if(q>(told[here]||0)&&window.pageYOffset>0){told[here]=q;more('scroll_depth',{tab:here,percent:q});}},{passive:true});
+    window.addEventListener('hashchange',function(){active();tabTime();here=tab();top=0;did.tabs[here]=1;send('$pageview');});
+    function hide(){if(!seen)return;total+=Math.max(0,now()-seen);seen=0;did.away++;if(!anon&&live())seenBefore();hiddenAt=Date.now();depth();videos(true);tabTime(true);readTime(true);since=0;
+      if(total-sent>=1000){sent=total;var p={seconds_visible:Math.round(total/1000),max_scroll_percent:top,tab:tab()};
+        if(!anon){p.active_seconds=Math.round(did.active);p.tabs_seen=count(did.tabs);p.sections_read=count(did.read);p.files_opened=did.files;p.videos_watched=count(did.videos);p.clicks=did.clicks;p.times_left=did.away;}
+        send('visit_progress',p,true);}}
+    function back(){if(seen)return;seen=since=used=pulse=Date.now();Object.keys(reads).forEach(function(id){if(reads[id].on)reads[id].t=seen;});
       // A phone keeps the tab open for days. Coming back to it loads nothing, so count it here after 30 minutes.
-      if(hiddenAt&&Date.now()-hiddenAt>18e5){total=sent=0;top=0;if(!anon)try{posthog.register(seenBefore());}catch(e){}send('$pageview',{returned_to_open_tab:true});}}
+      if(hiddenAt&&Date.now()-hiddenAt>18e5){total=sent=0;top=0;told={};did=fresh();did.tabs[here]=1;if(!anon)try{posthog.register(seenBefore());}catch(e){}send('$pageview',{returned_to_open_tab:true});}}
     document.addEventListener('visibilitychange',function(){document.hidden?hide():back();});
     window.addEventListener('pagehide',hide);
     window.addEventListener('pageshow',function(e){if(e.persisted)back();});
     // Files, opened sections, sections read for two seconds and videos watched.
-    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    document.addEventListener('click',function(e){did.clicks++;var t=e.target.closest?e.target:null,b;
+      // Sharing: which button, and which way in the small menu. Our own words on both, never an address.
+      if(t&&(b=t.closest('.smenu [role=menuitem]')))more('share_used',{how:b.textContent.toLowerCase().slice(0,30),tab:here},true);
+      else if(t&&(b=t.closest('button.share:not(.pchoices),[data-share]')))more('share_opened',{what:b.getAttribute('data-share')||(b.closest('details')||{}).id||here,tab:here});
+      tried(t);
+      var a=t&&t.closest('a[href]');if(!a)return;
       if(/^(mailto:[^?]+@|tel:)/.test(a.href))more('contact_clicked',{how:a.protocol.slice(0,-1)},true);
       else if(/^https?:/.test(a.protocol)&&a.host!==location.host)more(/(^|\.)linkedin\.com\/in\//.test(a.hostname+a.pathname)?'contact_clicked':'outbound_click',{how:a.hostname.replace(/^www\./,''),to:a.hostname+a.pathname},true);
-      if(/\.pdf([?#]|$)/i.test(a.href))send('file_opened',{file:a.href.split(/[?#]/)[0].split('/').pop(),download:a.hasAttribute('download')});},true);
+      if(/\.pdf([?#]|$)/i.test(a.href)&&++did.files)send('file_opened',{file:a.href.split(/[?#]/)[0].split('/').pop(),download:a.hasAttribute('download')});},true);
     document.addEventListener('toggle',function(e){var d=e.target;if(d.tagName==='DETAILS'&&d.open&&d.id)send('section_opened',{section:d.id});},true);
     // Only with a yes, like replays, and only text of the page, never out of a field.
     document.addEventListener('copy',function(){var f=document.activeElement,t=replay&&!(f&&/^(INPUT|TEXTAREA)$/.test(f.tagName))?String(window.getSelection()||'').trim():'';if(t)more('text_copied',{text:t.slice(0,200),tab:tab()});});
     window.addEventListener('afterprint',function(){more('page_printed',{tab:tab()});});
+    // The dosing simulator: each of its controls once. Sliders moved by touch or key send no click.
+    var sim=null;function tried(t){var b=sim&&t&&t.closest&&t.closest('button[id],input[id],select[id]');if(b&&!sim[b.id]){sim[b.id]=1;more('simulator_used',{control:b.id,controls_used:count(sim)});}}
+    document.addEventListener('input',function(e){tried(e.target);},true);
     var clips=[];
-    function videos(flush){clips.forEach(function(c){if((flush||c.v.paused)&&c.s-c.d>=3){c.d=c.s;send('video_watched',{video:c.n,seconds:Math.round(c.s),percent:!anon&&c.v.duration>0&&isFinite(c.v.duration)?Math.min(100,Math.round(100*c.s/c.v.duration)):undefined,sound:anon?undefined:!!c.a},flush);}});}
-    function ready(){here=tab();
-      document.querySelectorAll('video').forEach(function(v){var c={v:v,s:0,d:0,t:null,n:(v.currentSrc||v.src||(v.querySelector('source')||{}).src||'').split('/').pop()};clips.push(c);
-        v.addEventListener('timeupdate',function(){var x=v.currentTime;if(c.t!==null&&x>c.t&&x-c.t<2){c.s+=x-c.t;active();if(!v.muted&&v.volume>0)c.a=true;}c.t=x;if(!c.n)c.n=(v.currentSrc||'').split('/').pop();});
-        v.addEventListener('pause',function(){videos(false);});});
+    function videos(flush){clips.forEach(function(c){if((flush||c.v.paused)&&c.s-c.d>=3){c.d=c.s;did.videos[c.n]=1;send('video_watched',{video:c.n,seconds:Math.round(c.s),percent:!anon&&c.v.duration>0&&isFinite(c.v.duration)?Math.min(100,Math.round(100*c.s/c.v.duration)):undefined,sound:anon?undefined:!!c.a},flush);}});}
+    // The start of a video (two seconds of it), then each quarter of it that was really watched.
+    function quarter(c){var l=c.v.duration,q=l>0&&isFinite(l)?Math.min(100,Math.floor((100*c.s/l+1)/25)*25):0;
+      if(!c.q&&c.s>=2){c.q=1;more('video_started',{video:c.n,sound:!!c.a,by_itself:c.auto&&c.v.muted,tab:here});}
+      if(c.q&&q>c.q){c.q=q;more(q===100?'video_finished':'video_progress',{video:c.n,percent:q,sound:!!c.a,by_itself:c.auto&&c.v.muted});}}
+    // How fast this page came, and how: opened, reloaded, or back from another page.
+    function speed(){var n,p=window.performance;try{n=p.getEntriesByType('navigation')[0];}catch(e){}if(!n||!(n.loadEventEnd>0))return;
+      var kb=0;p.getEntriesByType('resource').forEach(function(x){kb+=x.transferSize||0;});
+      more('page_speed',{first_byte_ms:Math.round(n.responseStart),ready_ms:Math.round(n.domContentLoadedEventEnd),loaded_ms:Math.round(n.loadEventEnd),kilobytes:Math.round((kb+(n.transferSize||0))/1024),arrived_by:n.type});}
+    if(document.readyState==='complete')setTimeout(speed,0);else window.addEventListener('load',function(){setTimeout(speed,1500);});
+    function ready(){here=tab();if(document.getElementById('scene')&&document.getElementById('wxSlider'))sim={};
+      document.querySelectorAll('video').forEach(function(v){var c={v:v,s:0,d:0,t:null,auto:v.hasAttribute('data-auto'),n:(v.currentSrc||v.src||(v.querySelector('source')||{}).src||'').split('/').pop()};clips.push(c);
+        v.addEventListener('timeupdate',function(){var x=v.currentTime;if(c.t!==null&&x>c.t&&x-c.t<2){c.s+=x-c.t;if(!c.auto||!v.muted)active();if(!c.n)c.n=(v.currentSrc||'').split('/').pop();quarter(c);if(!v.muted&&v.volume>0)c.a=true;}c.t=x;if(!c.n)c.n=(v.currentSrc||'').split('/').pop();});
+        v.addEventListener('pause',function(){videos(false);});
+        function full(){if(document.fullscreenElement===v||v.webkitDisplayingFullscreen)more('video_fullscreen',{video:c.n});}
+        v.addEventListener('fullscreenchange',full);v.addEventListener('webkitbeginfullscreen',full);});
       if(!('IntersectionObserver' in window))return;
       var timers={},done={};
       var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id,x=reads[id]=reads[id]||{s:0,t:0};
         if(e.isIntersecting&&!x.on){x.on=true;x.t=document.hidden?0:now();}else if(!e.isIntersecting&&x.on){if(x.t)x.s+=Math.max(0,now()-x.t)/1000;x.on=false;x.t=0;}
         if(done[id])return;
-        if(e.isIntersecting&&!timers[id])timers[id]=setTimeout(function(){timers[id]=0;if(document.hidden||done[id])return;done[id]=1;send('section_read',{section:id});},2000);
+        if(e.isIntersecting&&!timers[id])timers[id]=setTimeout(function(){timers[id]=0;if(document.hidden||done[id])return;done[id]=1;did.read[id]=1;send('section_read',{section:id});},2000);
         else if(!e.isIntersecting&&timers[id]){clearTimeout(timers[id]);timers[id]=0;}});},{rootMargin:'-35% 0px -35% 0px'});
       document.querySelectorAll('section[id],article[id],details[id]').forEach(function(x){if(x.id!=='privacy')io.observe(x);});
+      // Pages of the documents that are shown here, each after two seconds in view.
+      document.querySelectorAll('.viewer').forEach(function(w){var all=w.querySelectorAll('.vpages img'),file=(w.getAttribute('data-pdf')||'').split('/').pop();
+        var eye=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target,k=file+x.__page;clearTimeout(timers[k]);
+          if(e.isIntersecting&&!done[k])timers[k]=setTimeout(function(){if(document.hidden||done[k])return;done[k]=1;more('document_page_read',{file:file,page:x.__page,pages_shown:all.length});},2000);});},{rootMargin:'-35% 0px -35% 0px'});
+        [].forEach.call(all,function(x,i){x.__page=i+1;eye.observe(x);});});
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
   }
@@ -115,7 +148,8 @@
     return {visit_number:v.n,days_since_first_visit:Math.floor((t-v.first)/864e5)};
   }
   function device(){var c=nav.connection||{},m=function(q){try{return window.matchMedia(q).matches;}catch(e){return undefined;}};
-    return {cpu_cores:nav.hardwareConcurrency,memory_gb:nav.deviceMemory,connection:c.effectiveType,saves_data:c.saveData||undefined,touch:nav.maxTouchPoints>0,pixel_ratio:window.devicePixelRatio,dark_mode:m('(prefers-color-scheme: dark)'),reduced_motion:m('(prefers-reduced-motion: reduce)'),languages:(nav.languages||[]).join(',').slice(0,80)};}
+    var app=/\b(Instagram|FBAN|FBAV|Snapchat|TikTok|LinkedInApp|Twitter|Discord|GSA|Slack|Reddit)(?![a-zA-Z])/.exec(nav.userAgent||'');
+    return {opened_in_app:app?{FBAN:'Facebook',FBAV:'Facebook',LinkedInApp:'LinkedIn',GSA:'Google'}[app[1]]||app[1]:undefined,portrait:m('(orientation: portrait)'),cpu_cores:nav.hardwareConcurrency,memory_gb:nav.deviceMemory,connection:c.effectiveType,saves_data:c.saveData||undefined,touch:nav.maxTouchPoints>0,pixel_ratio:window.devicePixelRatio,dark_mode:m('(prefers-color-scheme: dark)'),reduced_motion:m('(prefers-reduced-motion: reduce)'),languages:(nav.languages||[]).join(',').slice(0,80)};}
   function load(cookieless){
     if(loaded) return; loaded=true; anon=cookieless;
     var id=uuid7(), sid=uuid7(), early=false, known=visitor();
@@ -169,7 +203,7 @@
   }
   function mark(){var k='pf-int',v=null;if(pf==='owner'||pf==='test'){if(!anon)try{localStorage.setItem(k,pf);}catch(e){}return pf;}
     if(pf)return 'test';if(anon)return null;try{v=localStorage.getItem(k);}catch(e){}return v;}
-  function agree(){set('ok3');replay=true;if(!loaded){load(false);return;}if(window.posthog&&posthog.startSessionRecording)try{posthog.startSessionRecording();}catch(e){}}
+  function agree(){set('ok4');replay=true;if(!loaded){load(false);return;}if(window.posthog&&posthog.startSessionRecording)try{posthog.startSessionRecording();}catch(e){}}
   function stop(){
     off=true;set('no');
     if(window.posthog){try{posthog.stopSessionRecording();}catch(e){}try{posthog.opt_out_capturing();}catch(e){}try{posthog.set_config({persistence:'memory',disable_persistence:true});}catch(e){}}
@@ -209,21 +243,21 @@
     if(window.__PF_MODE==='optin'){
       if(c==='no'){ show('You chose Stop counting, so nothing is counted.',[['Count anonymously',function(){set('cl');location.reload();}],['Keep it off',function(){}]]); return; }
       if(gpc){ noticeSignal(); return; }
-      if(c==='cl'){ show('Your visit is counted only anonymously, with no cookies.',[['Accept full counting',function(){set('ok3');location.reload();}],['Stop counting',function(){stop();}]]); return; }
+      if(c==='cl'){ show('Your visit is counted only anonymously, with no cookies.',[['Accept full counting',function(){set('ok4');location.reload();}],['Stop counting',function(){stop();}]]); return; }
       show('Your visit is counted with a cookie because you chose Accept.',[['Count anonymously',function(){decline();location.reload();}],['Stop counting',function(){stop();}]]); return;
     }
     if(c==='no'){ show('You opted out, so nothing is counted.',[['Count my visits',function(){try{localStorage.removeItem(LS);}catch(e){}location.reload();}],['Keep opted out',function(){}]]); return; }
     if(window.__PF_MODE==='signal') noticeSignal();
-    else if(c==='cl') show('Your visit is counted only anonymously, with no cookies.',[['Accept full counting',function(){set('ok3');location.reload();}],['Stop counting',function(){stop();}]]);
+    else if(c==='cl') show('Your visit is counted only anonymously, with no cookies.',[['Accept full counting',function(){set('ok4');location.reload();}],['Stop counting',function(){stop();}]]);
     else noticeOptout();
   };
-  var c=get(); replay=c==='ok3';
+  var c=get(); replay=c==='ok4';
   if(c==='no'){ wipe(); return; }
   if(pf==='anon'){ load(true); return; }
   if(window.__PF_MODE==='optin'){
     if(gpc||c==='cl'){ wipe(); load(true); return; }
     if(replay){ load(false); return; }
-    askOptin();   // also asked again of anyone who accepted (ok, ok2) before all of this was part of it
+    askOptin();   // also asked again of anyone who accepted (ok, ok2, ok3) before all of this was part of it
     return;
   }
   if(window.__PF_MODE==='signal'||c==='cl'){ load(true); return; }   // a Decline given in Europe holds elsewhere too
